@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 670" width="960" height="670" style="background:#FFFFFF;font-family:'Roboto', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5F6368"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="24" y="34" font-size="18" font-weight="700" fill="#202124">Private Recipients (B2C): Search Options, 5→3 Dialog Tabs &amp; Invoice Capture (DE vs. LU)</text>
+  <text x="24" y="54" font-size="12" fill="#5F6368">RecipientView (/recipients) filtering, CONSUMER dialog adaptation, and InvoiceEntryPane capture differences (synthetic datagen examples)</text>
+
+  <!-- SECTION 1: RecipientView (/recipients) -->
+  <rect x="24" y="72" width="912" height="234" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="24" y="72" width="912" height="34" rx="8" fill="#1E293B"/>
+  <rect x="24" y="96" width="912" height="10" fill="#1E293B"/>
+  <text x="40" y="94" font-size="13" font-weight="700" fill="#FFFFFF">1. RecipientView (/recipients) — Toolbar Search, Type Filter &amp; CONSUMER Dialog (5 → 3 Tabs)</text>
+  <text x="720" y="94" font-size="11" fill="#94A3B8">RecipientGridComposer + RecipientDialogSections</text>
+
+  <!-- Toolbar Mockup -->
+  <rect x="40" y="118" width="440" height="32" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="52" y="138" font-size="11.5" fill="#475569">Search: Name, Recipient No., Short Hash, City ...</text>
+  <rect x="336" y="123" width="136" height="22" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="344" y="138" font-size="10" font-weight="600" fill="#1D4ED8">AND/OR token LIKE</text>
+
+  <!-- Type Filter Dropdown -->
+  <rect x="492" y="118" width="248" height="32" rx="5" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="504" y="138" font-size="11.5" font-weight="600" fill="#0F766E">Type: [ Alle | Gewerblich | Privat ]</text>
+
+  <!-- + New Button -->
+  <rect x="752" y="118" width="168" height="32" rx="5" fill="#1A73E8"/>
+  <text x="794" y="138" font-size="12" font-weight="700" fill="#FFFFFF">+ Neu (Recipient)</text>
+
+  <!-- Mini Grid Table -->
+  <rect x="40" y="162" width="585" height="130" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <!-- Grid Header -->
+  <rect x="40" y="162" width="585" height="26" rx="5" fill="#F1F5F9"/>
+  <rect x="40" y="180" width="585" height="8" fill="#F1F5F9"/>
+  <text x="50" y="179" font-size="10.5" font-weight="700" fill="#334155">Recip. No. ▲</text>
+  <text x="135" y="179" font-size="10.5" font-weight="700" fill="#334155">Name ▲</text>
+  <text x="275" y="179" font-size="10.5" font-weight="700" fill="#334155">City / Country ▲</text>
+  <text x="400" y="179" font-size="10.5" font-weight="700" fill="#334155">Hash</text>
+  <text x="455" y="179" font-size="10.5" font-weight="700" fill="#334155">Type</text>
+  <text x="530" y="179" font-size="10.5" font-weight="700" fill="#334155">Action</text>
+
+  <!-- Row 1: DE Private Customer -->
+  <line x1="40" y1="188" x2="625" y2="188" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="50" y="210" font-size="11" fill="#1E293B">K-2026-014</text>
+  <text x="135" y="210" font-size="11" font-weight="600" fill="#0F172A">Thomas Becker</text>
+  <text x="275" y="210" font-size="11" fill="#334155">Trier, DE</text>
+  <text x="400" y="210" font-size="10.5" fill="#64748B">tbe8a</text>
+  <rect x="452" y="197" width="66" height="18" rx="4" fill="#CCFBF1"/>
+  <text x="460" y="210" font-size="10" font-weight="700" fill="#0F766E">CONSUMER</text>
+  <rect x="528" y="196" width="88" height="20" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="535" y="210" font-size="10" font-weight="600" fill="#1D4ED8">Create Invoice</text>
+
+  <!-- Row 2: LU Private Customer -->
+  <line x1="40" y1="224" x2="625" y2="224" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="50" y="246" font-size="11" fill="#1E293B">K-2026-019</text>
+  <text x="135" y="246" font-size="11" font-weight="600" fill="#0F172A">Sabine Weber</text>
+  <text x="275" y="246" font-size="11" fill="#334155">Luxembourg, LU</text>
+  <text x="400" y="246" font-size="10.5" fill="#64748B">swe4c</text>
+  <rect x="452" y="233" width="66" height="18" rx="4" fill="#CCFBF1"/>
+  <text x="460" y="246" font-size="10" font-weight="700" fill="#0F766E">CONSUMER</text>
+  <rect x="528" y="232" width="88" height="20" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="535" y="246" font-size="10" font-weight="600" fill="#1D4ED8">Create Invoice</text>
+
+  <!-- Grid Footer Note -->
+  <line x1="40" y1="260" x2="625" y2="260" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="50" y="279" font-size="10" fill="#64748B">Allowlist sort: customerNumber, name, billingCity, contactPerson • RecipientTypeFilter: ALL | BUSINESS | CONSUMER</text>
+
+  <!-- Right Box: CONSUMER Dialog Adaptation -->
+  <rect x="640" y="162" width="280" height="130" rx="5" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="654" y="181" font-size="11.5" font-weight="700" fill="#115E59">CONSUMER Dialog (3 of 5 Tabs Active)</text>
+  <text x="654" y="198" font-size="10" font-weight="600" fill="#1D4ED8">Active: Identität • Adresse • Steuer &amp; Recht</text>
+  <text x="654" y="214" font-size="10.5" fill="#1E293B">• Required: First &amp; Last Name, E-Mail, Address</text>
+  <text x="654" y="230" font-size="10.5" fill="#B91C1C">• Hidden &amp; Cleared: E-Rechnung &amp; B2B-Profil tabs,</text>
+  <text x="664" y="245" font-size="10.5" fill="#B91C1C">VAT ID / VIES, IBAN, BT-46/47/49, contactPerson</text>
+  <text x="654" y="262" font-size="10.5" fill="#0F766E">• Shown: sendXmlAttachmentByDefault (false)</text>
+  <text x="654" y="278" font-size="10" fill="#475569">• Language/Format preselected by billing country</text>
+
+  <!-- Arrows down to Section 2 -->
+  <line x1="250" y1="306" x2="250" y2="336" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <line x1="710" y1="306" x2="710" y2="336" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+  <!-- SECTION 2: Private Invoice Capture (DE vs LU) -->
+  <!-- Left Card: DE Private Customer -->
+  <rect x="24" y="340" width="444" height="240" rx="8" fill="#EFF6FF" stroke="#1A73E8" stroke-width="1.5"/>
+  <rect x="24" y="340" width="444" height="40" rx="8" fill="#1A73E8"/>
+  <rect x="24" y="370" width="444" height="10" fill="#1A73E8"/>
+  <text x="40" y="361" font-size="13" font-weight="700" fill="#FFFFFF">2a. Private Invoice — Domestic (DE → DE)</text>
+  <text x="40" y="375" font-size="10.5" fill="#DBEAFE">Thomas Becker (Trier, DE) • Roof repair at own home</text>
+
+  <!-- Tabs mockup -->
+  <rect x="40" y="392" width="110" height="22" rx="4" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="54" y="407" font-size="10.5" font-weight="700" fill="#1D4ED8">[ Rechnung ]</text>
+  <rect x="158" y="392" width="145" height="22" rx="4" fill="#E2E8F0" stroke="#CBD5E1" stroke-dasharray="3 2"/>
+  <text x="166" y="407" font-size="10" fill="#64748B">E-Rechnung tab hidden</text>
+  <text x="312" y="407" font-size="10" fill="#64748B">Guided hint off</text>
+
+  <text x="40" y="433" font-size="11" fill="#1E293B">• <tspan font-weight="700">BT-10 Buyer Ref:</tspan> PRIVATKUNDE (auto sentinel)</text>
+  <text x="40" y="451" font-size="11" fill="#1E293B">• <tspan font-weight="700">Reverse Charge:</tspan> Hidden &amp; locked <tspan font-weight="600" fill="#B91C1C">false</tspan></text>
+  <text x="40" y="469" font-size="11" fill="#1E293B">• <tspan font-weight="700">Zero-Overhead DE → DE:</tspan> TaxSupplyType hidden; DE VAT ID shown</text>
+  <text x="40" y="487" font-size="11" fill="#1E293B">• <tspan font-weight="700">WorkSite (HANDWERK):</tspan> Open &amp; prefilled from recipient address</text>
+  <text x="40" y="505" font-size="11" fill="#1E293B">• <tspan font-weight="700">Craft-Trade Notice:</tspan> Auto 2-yr retention note (ConsumerNotePolicy)</text>
+  <rect x="40" y="520" width="412" height="44" rx="4" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="50" y="538" font-size="10.5" font-weight="700" fill="#1D4ED8">Result: 19% DE VAT • PDF/A-3 + Factur-X XML (BT-22 notice)</text>
+  <text x="50" y="554" font-size="10" fill="#475569">sendXmlAttachment = false → Mail sends PDF only (XML opt-in checkbox)</text>
+
+  <!-- Right Card: LU Private Customer -->
+  <rect x="492" y="340" width="444" height="240" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+  <rect x="492" y="340" width="444" height="40" rx="8" fill="#0D9488"/>
+  <rect x="492" y="370" width="444" height="10" fill="#0D9488"/>
+  <text x="508" y="361" font-size="13" font-weight="700" fill="#FFFFFF">2b. Private Invoice — Cross-Border (DE → LU)</text>
+  <text x="508" y="375" font-size="10.5" fill="#CCFBF1">Sabine Weber (Luxembourg, LU) • Goods, Digital or Property</text>
+
+  <!-- Tabs mockup -->
+  <rect x="508" y="392" width="110" height="22" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="522" y="407" font-size="10.5" font-weight="700" fill="#0F766E">[ Rechnung ]</text>
+  <rect x="626" y="392" width="145" height="22" rx="4" fill="#E2E8F0" stroke="#CBD5E1" stroke-dasharray="3 2"/>
+  <text x="634" y="407" font-size="10" fill="#64748B">E-Rechnung tab hidden</text>
+  <text x="780" y="407" font-size="10" fill="#0F766E">BT-10: PRIVATKUNDE</text>
+
+  <text x="508" y="433" font-size="11" fill="#1E293B">• <tspan font-weight="700">Reverse Charge:</tspan> Hidden &amp; locked <tspan font-weight="600" fill="#B91C1C">false</tspan> (even in EU)</text>
+  <text x="508" y="451" font-size="11" fill="#1E293B">• <tspan font-weight="700">TaxSupplyType (4 modes):</tspan> Default from SenderProfile or profile</text>
+  <text x="508" y="469" font-size="11" fill="#1E293B">• <tspan font-weight="700">Goods / Digital (OSS &gt; 10k):</tspan> euThreshold = false → <tspan font-weight="700" fill="#0F766E">17% LU VAT</tspan></text>
+  <text x="508" y="487" font-size="11" fill="#1E293B">• <tspan font-weight="700">Property in Trier (DE):</tspan> BG-15 / BT-70 → <tspan font-weight="700" fill="#0F766E">19% DE VAT</tspan></text>
+  <text x="508" y="505" font-size="11" fill="#1E293B">• <tspan font-weight="700">Property in LU (no LU VAT ID):</tspan> <tspan fill="#B91C1C">Blocked by TAX.ON_SITE_B2C_REG</tspan></text>
+  <rect x="508" y="520" width="412" height="44" rx="4" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="518" y="538" font-size="10.5" font-weight="700" fill="#0F766E">Result: pinfoBox prints DE + matching foreign VAT IDs</text>
+  <text x="518" y="554" font-size="10" fill="#475569">PDF-only fallback if XML prerequisites absent; MailSendGate non-blocking</text>
+
+  <!-- Bottom Comparison Strip -->
+  <rect x="24" y="594" width="912" height="58" rx="6" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.2"/>
+  <text x="40" y="616" font-size="12" font-weight="700" fill="#854D0E">Key Contrast vs. B2B (CustomerType.BUSINESS) Capture</text>
+  <text x="40" y="635" font-size="11" fill="#334155">B2B keeps all 5 recipient tabs + E-Rechnung invoice tab, Leitweg-ID (BT-10), B2B profile overrides, Reverse Charge (AE 0% EU) / Intra-Community Supply (K 0%), mandatory PDF+XML mail, and blocking XML gate.</text>
+</svg>

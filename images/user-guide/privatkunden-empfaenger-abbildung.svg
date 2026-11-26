@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 580" width="940" height="580" style="background:#FFFFFF;font-family:'Roboto', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A73E8"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="24" y="34" font-size="18" font-weight="700" fill="#202124">Abbildung von Privatkunden-Empfängern (Privatperson) in Stammdaten und Beleg</text>
+  <text x="24" y="54" font-size="12" fill="#5F6368">Schlanke 3-Reiter-Maske, gezielte Filterung in der Empfängerliste und automatische Vorbelegung neuer Rechnungen</text>
+
+  <!-- TOP ROW: Comparison Unternehmen (5 Tabs) vs Privatperson (3 Tabs) -->
+  <!-- Left Box: Unternehmen (B2B) -->
+  <rect x="24" y="74" width="432" height="238" rx="8" fill="#EFF6FF" stroke="#1A73E8" stroke-width="1.5"/>
+  <rect x="24" y="74" width="432" height="38" rx="8" fill="#1A73E8"/>
+  <rect x="24" y="102" width="432" height="10" fill="#1A73E8"/>
+  <text x="40" y="98" font-size="13.5" font-weight="700" fill="#FFFFFF">Rechnungsempfängerart: Unternehmen (B2B)</text>
+
+  <text x="40" y="132" font-size="11.5" font-weight="700" fill="#1E3A8A">Alle 5 Registerkarten sichtbar:</text>
+  <rect x="40" y="141" width="400" height="26" rx="4" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="48" y="158" font-size="10.5" font-weight="700" fill="#1D4ED8">Identität  |  Adresse  |  Steuer &amp; Recht  |  E-Rechnung  |  B2B-Profil</text>
+
+  <text x="40" y="188" font-size="11" fill="#1E293B">• <tspan font-weight="700">Pflichtangaben:</tspan> Firmenname, Anschrift, E-Mail, USt-IdNr.</text>
+  <text x="40" y="207" font-size="11" fill="#1E293B">• <tspan font-weight="700">Steuer &amp; Recht:</tspan> USt-IdNr. mit 1-Klick-VIES-Prüfung, IBAN, RC-Vorgabe</text>
+  <text x="40" y="226" font-size="11" fill="#1E293B">• <tspan font-weight="700">E-Rechnung &amp; B2B:</tspan> Leitweg-ID (BT-10), Kennungen (BT-46/47/49), Profil</text>
+  <text x="40" y="245" font-size="11" fill="#1E293B">• <tspan font-weight="700">Mail-Vorgabe:</tspan> PDF + separater XML-Anhang immer fest aktiv</text>
+  <rect x="40" y="260" width="400" height="36" rx="4" fill="#DBEAFE"/>
+  <text x="50" y="282" font-size="10.5" font-weight="600" fill="#1E3A8A">Filter in /recipients: „Gewerblich“ • Für Unternehmen &amp; Behörden (B2G)</text>
+
+  <!-- Right Box: Privatperson (B2C) -->
+  <rect x="484" y="74" width="432" height="238" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+  <rect x="484" y="74" width="432" height="38" rx="8" fill="#0D9488"/>
+  <rect x="484" y="102" width="432" height="10" fill="#0D9488"/>
+  <text x="500" y="98" font-size="13.5" font-weight="700" fill="#FFFFFF">Rechnungsempfängerart: Privatperson (B2C)</text>
+
+  <text x="500" y="132" font-size="11.5" font-weight="700" fill="#115E59">Reduziert auf 3 fokussierte Registerkarten:</text>
+  <rect x="500" y="141" width="256" height="26" rx="4" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="510" y="158" font-size="10.5" font-weight="700" fill="#0F766E">Identität  |  Adresse  |  Steuer &amp; Recht</text>
+  <rect x="762" y="141" width="138" height="26" rx="4" fill="#E2E8F0" stroke="#CBD5E1" stroke-dasharray="3 2"/>
+  <text x="770" y="158" font-size="9.5" fill="#64748B">2 B2B-Reiter ausgeblendet</text>
+
+  <text x="500" y="188" font-size="11" fill="#1E293B">• <tspan font-weight="700">Pflichtangaben:</tspan> Vor- und Nachname, vollständige Anschrift, E-Mail</text>
+  <text x="500" y="207" font-size="11" fill="#B91C1C">• <tspan font-weight="700">Ausgeblendet &amp; gesperrt:</tspan> USt-IdNr./VIES, Leitweg-ID, Peppol, IBAN</text>
+  <text x="500" y="226" font-size="11" fill="#0F766E">• <tspan font-weight="700">Neu eingeblendet:</tspan> „Separaten XML-Anhang standardmäßig mitsenden“</text>
+  <text x="500" y="245" font-size="11" fill="#1E293B">• <tspan font-weight="700">Sprache &amp; Format:</tspan> Automatisch nach Land vorbelegt (DE/AT/CH/LI = Deutsch)</text>
+  <rect x="500" y="260" width="400" height="36" rx="4" fill="#CCFBF1"/>
+  <text x="510" y="282" font-size="10.5" font-weight="700" fill="#115E59">Filter in /recipients: „Privat“ • 1-Klick-Start über „Rechnung erstellen“</text>
+
+  <!-- Arrow Down from Privatperson to Workflow -->
+  <line x1="700" y1="312" x2="700" y2="346" stroke="#0D9488" stroke-width="2" marker-end="url(#arr-t)"/>
+  <text x="712" y="334" font-size="10.5" font-weight="700" fill="#0F766E">Übernahme in neuen Rechnungsentwurf</text>
+
+  <!-- BOTTOM BAND: Was passiert automatisch bei Auswahl einer Privatperson? -->
+  <rect x="24" y="350" width="892" height="206" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="24" y="350" width="892" height="34" rx="8" fill="#1E293B"/>
+  <rect x="24" y="374" width="892" height="10" fill="#1E293B"/>
+  <text x="40" y="372" font-size="13" font-weight="700" fill="#FFFFFF">Automatische Folgesteuerung für Privatkunden-Empfänger entlang des Rechnungsablaufs</text>
+
+  <!-- Step Card 1 -->
+  <rect x="40" y="398" width="276" height="142" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="54" y="419" font-size="12" font-weight="700" fill="#0F766E">1. Empfängerliste (/recipients)</text>
+  <text x="54" y="439" font-size="10.5" fill="#334155">• Kombinierbare Token-Suche über Name,</text>
+  <text x="54" y="454" font-size="10.5" fill="#334155">  Empfänger-Nr., Kennung und Wohnort</text>
+  <text x="54" y="473" font-size="10.5" fill="#334155">• Typfilter: Alle | Gewerblich | Privat</text>
+  <text x="54" y="492" font-size="10.5" fill="#334155">• Zeilenaktion „Rechnung erstellen“ öffnet</text>
+  <text x="54" y="507" font-size="10.5" fill="#334155">  direkt den Dialog mit gewählter Person</text>
+  <text x="54" y="526" font-size="10" font-weight="600" fill="#64748B">Bsp.: Sabine Weber (Luxembourg, LU)</text>
+
+  <line x1="316" y1="469" x2="330" y2="469" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arr-t)"/>
+
+  <!-- Step Card 2 -->
+  <rect x="332" y="398" width="276" height="142" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="346" y="419" font-size="12" font-weight="700" fill="#0F766E">2. Rechnungskopf &amp; Baustelle</text>
+  <text x="346" y="439" font-size="10.5" fill="#334155">• Reiter „E-Rechnung“ &amp; Reverse Charge</text>
+  <text x="346" y="454" font-size="10.5" fill="#334155">  automatisch ausgeblendet und gesperrt</text>
+  <text x="346" y="473" font-size="10.5" fill="#334155">• Referenz BT-10 intern auf PRIVATKUNDE</text>
+  <text x="346" y="492" font-size="10.5" fill="#334155">• Sektion „Baustelle“ offen &amp; vorbelegt</text>
+  <text x="346" y="511" font-size="10.5" fill="#334155">• Handwerk: 2-Jahres-Hinweis eingefügt</text>
+  <text x="346" y="526" font-size="10" font-weight="600" fill="#64748B">Auslandsbaustelle prüft lokale USt-IdNr.</text>
+
+  <line x1="608" y1="469" x2="622" y2="469" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arr-t)"/>
+
+  <!-- Step Card 3 -->
+  <rect x="624" y="398" width="276" height="142" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="638" y="419" font-size="12" font-weight="700" fill="#0F766E">3. DIN 5008 PDF &amp; E-Mail-Versand</text>
+  <text x="638" y="439" font-size="10.5" fill="#334155">• Festschreiben friert Empfängerdaten,</text>
+  <text x="638" y="454" font-size="10.5" fill="#334155">  Baustelle (BG-15/BT-70) &amp; Hinweis ein</text>
+  <text x="638" y="473" font-size="10.5" fill="#334155">• PDF mit GiroCode &amp; bis zu 3 Zeilen</text>
+  <text x="638" y="488" font-size="10.5" fill="#334155">  Leistungsort in der grauen Info-Box</text>
+  <text x="638" y="507" font-size="10.5" fill="#334155">• Versand standardmäßig nur mit PDF;</text>
+  <text x="638" y="522" font-size="10.5" fill="#334155">  separater XML-Anhang optional wählbar</text>
+</svg>

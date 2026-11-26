@@ -66,7 +66,7 @@
             <div class="lt-brand-bar__subtitle">X-Invoice</div>
           </div>
           <div class="lt-brand-bar__badges">
-            <span class="lt-brand-badge">v0.9.64-SNAPSHOT</span>
+            <span class="lt-brand-badge">v0.9.80-SNAPSHOT</span>
             <span class="lt-brand-badge lt-brand-badge--preview">Developer Preview</span>
           </div>
         </div>
@@ -948,8 +948,8 @@
 <h1>Little Trotter X-Invoice — Praxishandbuch</h1>
 <div class="details">
 <span id="author" class="author">Projektleitung (https://github.com/eifel42[eifel42])</span><br>
-<span id="revnumber">version 0.9.64-SNAPSHOT,</span>
-<span id="revdate">2026-11-07</span>
+<span id="revnumber">version 0.9.80-SNAPSHOT,</span>
+<span id="revdate">2026-11-26</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Inhaltsverzeichnis</div>
@@ -980,7 +980,14 @@
 <li><a href="#_eigener_anbieterstamm_mit_mehrfach_ust_idnr_beliebige_eu_konstellationen_am_beispiel_luxemburg">3.1. Eigener Anbieterstamm mit Mehrfach-USt-IdNr. (Beliebige EU-Konstellationen am Beispiel Luxemburg)</a></li>
 <li><a href="#_geschäftspartner_empfänger_anlegen">3.2. Geschäftspartner und Empfänger anlegen</a></li>
 <li><a href="#_rechnungsempfänger_übersicht_funktionen">3.3. Rechnungsempfänger-Übersicht und Funktionen</a></li>
-<li><a href="#_integrierte_ust_idnr_prüfung_vies_für_de_eu">3.4. Integrierte USt-IdNr.-Prüfung (VIES) für DE und EU</a></li>
+<li><a href="#_privatkunden_empfänger_abbildung_stammdaten">3.4. Privatkunden als Rechnungsempfänger: Stammdaten, Filterung und Belegübernahme</a>
+<ul class="sectlevel3">
+<li><a href="#_gegenüberstellung_im_empfängerstamm_unternehmen_vs_privatperson">3.4.1. Gegenüberstellung im Empfängerstamm: Unternehmen vs. Privatperson</a></li>
+<li><a href="#_anlegen_und_pflegen_eines_privatkunden_empfängers">3.4.2. Anlegen und Pflegen eines Privatkunden-Empfängers</a></li>
+<li><a href="#_gezieltes_filtern_und_direkte_rechnungserstellung_für_privatkunden">3.4.3. Gezieltes Filtern und direkte Rechnungserstellung für Privatkunden</a></li>
+</ul>
+</li>
+<li><a href="#_integrierte_ust_idnr_prüfung_vies_für_de_eu">3.5. Integrierte USt-IdNr.-Prüfung (VIES) für DE und EU</a></li>
 </ul>
 </li>
 <li><a href="#_leistungsverzeichnis_artikelstamm_branchen_begrifflichkeiten">4. Leistungsverzeichnis, Artikelstamm und Branchen-Begrifflichkeiten</a>
@@ -993,9 +1000,18 @@
 <li><a href="#_stammdatenpflege_am_rechnungsaussteller">4.2.3. Stammdatenpflege am Rechnungsaussteller</a></li>
 <li><a href="#_bearbeitung_im_belegentwurf_rechnungskopf">4.2.4. Bearbeitung im Belegentwurf (Rechnungskopf)</a></li>
 <li><a href="#_beleg_pdf_und_e_rechnungsdatensatz_din_5008_xml">4.2.5. Beleg-PDF und E-Rechnungsdatensatz (DIN 5008 / XML)</a></li>
+<li><a href="#_privatkundenrechnungen_versand_mit_pdf_und_optionalem_xml">4.2.6. Privatkundenrechnungen: Versand mit PDF und optionalem XML</a></li>
+<li><a href="#_validierung_bei_privatkunden">4.2.7. Validierung bei Privatkunden</a></li>
 </ul>
 </li>
 <li><a href="#_rechnungen_ins_ausland">4.3. Rechnungen ins Ausland</a></li>
+<li><a href="#_leistungsort_baustelle_leistungsarten">4.4. Leistungsort, Baustellenadresse (BG-15) und Leistungsarten</a>
+<ul class="sectlevel3">
+<li><a href="#_zero_overhead_im_inland_vs_vier_leistungsarten_bei_auslandsbezug">4.4.1. Zero-Overhead im Inland vs. vier Leistungsarten bei Auslandsbezug</a></li>
+<li><a href="#_abweichender_leistungsort_objektname_bt_70_und_pdf_xml_ausgabe">4.4.2. Abweichender Leistungsort, Objektname (BT-70) und PDF-/XML-Ausgabe</a></li>
+<li><a href="#_praxisbeispiele_aus_dem_betriebsalltag_synthetische_daten">4.4.3. Praxisbeispiele aus dem Betriebsalltag (synthetische Daten)</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li><a href="#_angebote">5. Angebote <span class="small">(Alpha)</span></a>
@@ -1134,7 +1150,7 @@
 <div class="quoteblock abstract">
 <div class="title">Zusammenfassung</div>
 <blockquote>
-Dieses Praxishandbuch führt durch sämtliche Arbeitsabläufe in Little Trotter X-Invoice: von der Stammdatenerfassung, Mandantenkonfiguration (inkl. Mehrfach-USt-IdNr. für grenzüberschreitende Tätigkeit) und VIES-Prüfung über die Erfassung von Angeboten und B2B-Rechnungen, Leistungsverzeichnissen, Reisekosten und Belegpools bis hin zur asynchronen Generierung von E-Rechnungen (ZUGFeRD/Factur-X, XRechnung), dem Rechnungsversand per E-Mail samt Vorlagenverwaltung und Versandverlauf sowie Rechnungs-Audit-Journal, Rechnungsstatistiken und kaufmännischen Excel-Exporten.
+Dieses Praxishandbuch führt durch sämtliche Arbeitsabläufe in Little Trotter X-Invoice: von der Stammdatenerfassung, Mandantenkonfiguration (inkl. Mehrfach-USt-IdNr. für grenzüberschreitende Tätigkeit) und VIES-Prüfung über die Erfassung von Angeboten, B2B- und Privatkundenrechnungen (B2C) samt abweichendem Leistungsort/Baustelle (BG-15/BT-70), Leistungsverzeichnissen, Reisekosten und Belegpools bis hin zur asynchronen Generierung von E-Rechnungen (ZUGFeRD/Factur-X, XRechnung), dem Rechnungsversand per E-Mail samt Vorlagenverwaltung und Versandverlauf sowie Rechnungs-Audit-Journal, Rechnungsstatistiken und kaufmännischen Excel-Exporten.
 </blockquote>
 </div>
 <div class="admonitionblock note">
@@ -1222,7 +1238,7 @@ Dieses Praxishandbuch führt durch sämtliche Arbeitsabläufe in Little Trotter 
 <p>Die Anwendung ist anschließend unter <code><a href="http://localhost:8080" class="bare">http://localhost:8080</a></code> erreichbar. <code>make dev-down</code> stoppt die Container ohne Datenverlust.</p>
 </div>
 <div class="paragraph">
-<p>Das Gesamtsystem besteht aus sieben lokal ausgeführten Container-Diensten:</p>
+<p>Das Gesamtsystem besteht aus acht lokal ausgeführten Container-Diensten:</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -1272,6 +1288,11 @@ Dieses Praxishandbuch führt durch sämtliche Arbeitsabläufe in Little Trotter 
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Valkey</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Valkey (In-Memory)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Schnelle Sitzungsverwaltung und temporäre Cache-Abfragen.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>PDF/A-Prüfdienst (veraPDF)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">veraPDF REST (Java)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Isolierte Konformitätsprüfung der erzeugten PDF/A-3b-Dokumente im Hintergrund.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1619,6 +1640,9 @@ Prüfen und scannen Sie den erzeugten GiroCode vor dem ersten produktiven Rechnu
 <p><strong>Hauptsitz in Deutschland</strong>: Primäre deutsche Steuernummer und deutsche USt-IdNr. (<code>DE&#8230;&#8203;</code>). Beide bleiben Pflichtangaben und werden immer gedruckt.</p>
 </li>
 <li>
+<p><strong>Standard-Leistungsart je Ausstellerprofil</strong>: Im Feld <strong>Standard-Leistungsart</strong> hinterlegen Sie optional die typische Leistungsart des jeweiligen Ausstellerprofils (<strong>Inland / Standard-Leistung</strong>, <strong>Montage vor Ort</strong>, <strong>EU-Warenversand (Fernverkauf)</strong> oder <strong>Digitale Leistung</strong>). Neue Rechnungen unter diesem Ausstellerprofil übernehmen diese Vorbelegung automatisch; bleibt das Feld leer, greift die Vorgabe des gewählten Branchenprofils.</p>
+</li>
+<li>
 <p><strong>Beliebige EU-Zusatzregistrierungen</strong>: Direkte Erfassung zusätzlicher EU-USt-IdNr. (z. B. <code>LU&#8230;&#8203;</code>, <code>FR&#8230;&#8203;</code>, <code>BE&#8230;&#8203;</code>, <code>NL&#8230;&#8203;</code>, <code>AT&#8230;&#8203;</code>) unter <span class="menuseq"><b class="menu">Steuer &amp; Recht</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Zusätzliche EU-USt-IdNrn</b></span>.</p>
 </li>
 <li>
@@ -1677,58 +1701,162 @@ Prüfen und scannen Sie den erzeugten GiroCode vor dem ersten produktiven Rechnu
 <div class="sect2">
 <h3 id="_geschäftspartner_empfänger_anlegen"><a class="anchor" href="#_geschäftspartner_empfänger_anlegen"></a><a class="link" href="#_geschäftspartner_empfänger_anlegen">3.2. Geschäftspartner und Empfänger anlegen</a></h3>
 <div class="paragraph">
-<p>Beim Anlegen eines Empfängers führt ein strukturierter Dialog durch sechs übersichtliche Registerkarten:</p>
+<p>Beim Anlegen eines Rechnungsempfängers führt ein strukturierter Dialog durch fünf übersichtliche Registerkarten (bei Privatpersonen automatisch reduziert auf drei Registerkarten, siehe <a href="#_privatkunden_empfänger_abbildung_stammdaten">Privatkunden als Rechnungsempfänger: Stammdaten, Filterung und Belegübernahme</a>):</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><strong>Identität &amp; Adresse</strong>: Kundenart (<strong>Unternehmen</strong> für B2B bzw. <strong>Privatperson</strong> für Privathaushalte/B2C — steuert u. a. die automatische Aussteuerung der <a href="#_rechnungen_an_privatkunden_handwerk">Privatkunden-Hinweise im Handwerk</a>), Firmen- bzw. Personenname, Rechtsform, Anschrift nach postalischen Richtlinien.</p>
+<p><strong>Identität</strong>: Automatisch vorgeschlagene <strong>Empfängernummer</strong>, Firmen- bzw. Vor- und Nachname, <strong>Kontaktperson</strong> sowie die schreibgeschützte technische <strong>Kennung</strong>.</p>
 </li>
 <li>
-<p><strong>Steuer &amp; Recht</strong>: USt-IdNr. (inklusive direkter VIES-Prüfung), Steuernummer, Steuerbefreiungsgründe.</p>
+<p><strong>Adresse</strong>: Vollständige Rechnungsanschrift (<strong>Straße</strong>, <strong>PLZ</strong>, <strong>Ort</strong>, <strong>Land</strong>) sowie <strong>E-Mail</strong> (Pflichtfeld für den Belegversand) und <strong>Telefon</strong>.</p>
 </li>
 <li>
-<p><strong>E-Rechnung</strong>: Leitweg-ID (BT-10), behördliche Rechnungsempfänger-Referenz, elektronische Adressierung sowie Vorbelegung der <strong>Rechnungsart</strong> (Dokumentenfamilie Deutsch vs. International; für Empfänger außerhalb von DE/AT/CH/LI wird automatisch „International“ vorausgewählt).</p>
+<p><strong>Steuer &amp; Recht</strong>: <strong>Rechnungsempfängerart</strong> (<strong>Unternehmen</strong> für B2B/B2G bzw. <strong>Privatperson</strong> für Privathaushalte/B2C), <strong>Rechnungsart</strong> (Deutsch vs. International), <strong>Dokumentsprache</strong> (Deutsch vs. Englisch), Reverse-Charge-Voreinstellung, <strong>USt-IdNr.</strong> inklusive direkter VIES-Prüfung, Prüfvermerk und <strong>IBAN</strong> (bzw. bei Privatpersonen die Vorgabe für den separaten XML-Mailanhang).</p>
 </li>
 <li>
-<p><strong>B2B-Profil &amp; Lieferadresse</strong>: Zuordnung eines B2B-Profils, Zahlungskonditionen, Standard-Skonto sowie eine abweichende Lieferanschrift.</p>
+<p><strong>E-Rechnung</strong> (nur bei <strong>Unternehmen</strong>): <strong>Leitweg-ID</strong> (<code>BT-10</code>), Kennung (<code>BT-46</code>), Registerkennung (<code>BT-47</code>) sowie elektronische Adresse (<code>BT-49</code> / Peppol).</p>
+</li>
+<li>
+<p><strong>B2B-Profil</strong> (nur bei <strong>Unternehmen</strong>): Zuordnung eines B2B-Profils samt empfängerbezogener Zusatzfelder.</p>
 </li>
 </ul>
 </div>
+<div class="paragraph">
+<p>Fehlt beim Speichern eine Pflichtangabe auf einem gerade nicht geöffneten Reiter, wechselt der Dialog automatisch auf den betroffenen Reiter und fokussiert das markierte Eingabefeld.</p>
+</div>
 <div class="imageblock">
 <div class="content">
-<img src="images/user-guide/02-empfaenger-anlegen.png" alt="Erfassungsdialog für Empfänger mit den Registern Identität" width="100%" height="Steuer & Recht">
+<img src="images/user-guide/02-empfaenger-anlegen.png" alt="Erfassungsdialog für Empfänger mit den fünf Registern Identität" width="100%" height="Steuer & Recht">
 </div>
-<div class="title">Abbildung 4. Empfänger-Erfassungsdialog mit den Registern Identität, Adresse, Steuer &amp; Recht, E-Rechnung, B2B-Profil und Lieferadresse</div>
+<div class="title">Abbildung 4. Empfänger-Erfassungsdialog (Unternehmen) mit den fünf Registern Identität, Adresse, Steuer &amp; Recht, E-Rechnung und B2B-Profil</div>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_rechnungsempfänger_übersicht_funktionen"><a class="anchor" href="#_rechnungsempfänger_übersicht_funktionen"></a><a class="link" href="#_rechnungsempfänger_übersicht_funktionen">3.3. Rechnungsempfänger-Übersicht und Funktionen</a></h3>
 <div class="paragraph">
-<p>Die Empfängerliste (<code>/recipients</code>) fasst alle aktiven Geschäftspartner übersichtlich zusammen:</p>
+<p>Die Empfängerliste (<code>/recipients</code>) fasst alle Rechnungsempfangenden übersichtlich zusammen:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><strong>Schnellfilter und Suchfeld</strong>: Sofortiges Auffinden von Rechnungsempfangenden über Empfänger-Nr., Name, Ort, Kontaktperson oder Kurzname.</p>
+<p><strong>Kombinierbare Schnellsuche und Typfilter</strong>: Mehrere Suchbegriffe im Suchfeld wirken als UND-Verknüpfung über <strong>Name</strong>, <strong>Empfängernummer</strong>, technische <strong>Kennung</strong> und <strong>Ort</strong>. Daneben grenzt das Auswahlfeld den Bestand gezielt auf <strong>Alle</strong>, <strong>Gewerblich</strong> (<code>Unternehmen</code>) oder <strong>Privat</strong> (<code>Privatperson</code>) ein.</p>
 </li>
 <li>
-<p><strong>Tabellenspalten und Details</strong>: Die Liste zeigt <strong>Empfänger-Nr.</strong>, <strong>Name</strong>, <strong>Ort / Land</strong>, <strong>Kontaktperson</strong> und <strong>Kurzname</strong>. Weiterführende Angaben wie VIES-Prüfstatus, B2B-Profil und Leitweg-ID pflegen und prüfen Sie direkt im Empfänger-Dialog.</p>
+<p><strong>Tabellenspalten und Sortierung</strong>: Die Tabelle zeigt <strong>Empfänger-Nr.</strong>, <strong>Name</strong>, <strong>Ort / Land</strong>, <strong>Kontaktperson</strong> und <strong>Kurzname</strong> mit serverseitiger Sortierung nach Nummer, Name, Ort und Kontaktperson. Ein Klick auf eine Zeile öffnet direkt das Empfängerprofil.</p>
 </li>
 <li>
-<p><strong>Direktaktionen je Zeile</strong>: Über <b class="button">Neue Rechnung</b> starten Sie unmittelbar aus der Zeile einen neuen Rechnungsentwurf für die gewählte Empfängerseite; weitere Verwaltungsaktionen (Bearbeiten, Deaktivieren) stehen daneben bereit.</p>
+<p><strong>Direktaktion „Rechnung erstellen“ je Zeile</strong>: Über das Beleg-Symbol rechts in der Zeile öffnen Sie unmittelbar den Dialog <strong>Rechnung erstellen</strong> mit vorausgewähltem Rechnungsempfänger — ohne das Empfängerprofil öffnen zu müssen.</p>
 </li>
 </ul>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="images/user-guide/20-rechnungsempfaenger-uebersicht-funktionen.png" alt="Empfängerliste mit Schnellsuche" width="100%">
+<img src="images/user-guide/20-rechnungsempfaenger-uebersicht-funktionen.png" alt="Empfängerliste mit Schnellsuche" width="100%" height="Kontaktdaten und der Direktaktion Rechnung erstellen">
 </div>
-<div class="title">Abbildung 5. Rechnungsempfänger-Übersicht mit Schnellsuche und Direktaktion „Neue Rechnung“</div>
+<div class="title">Abbildung 5. Rechnungsempfänger-Übersicht mit Schnellsuche, Typfilter (Alle / Gewerblich / Privat) und Direktaktion „Rechnung erstellen“</div>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_integrierte_ust_idnr_prüfung_vies_für_de_eu"><a class="anchor" href="#_integrierte_ust_idnr_prüfung_vies_für_de_eu"></a><a class="link" href="#_integrierte_ust_idnr_prüfung_vies_für_de_eu">3.4. Integrierte USt-IdNr.-Prüfung (VIES) für DE und EU</a></h3>
+<h3 id="_privatkunden_empfänger_abbildung_stammdaten"><a class="anchor" href="#_privatkunden_empfänger_abbildung_stammdaten"></a><a class="link" href="#_privatkunden_empfänger_abbildung_stammdaten">3.4. Privatkunden als Rechnungsempfänger: Stammdaten, Filterung und Belegübernahme</a></h3>
+<div class="paragraph">
+<p>Privatpersonen und Privathaushalte (<strong>Privatperson</strong> / B2C) stellen im Tagesgeschäft andere Anforderungen als Unternehmen oder Behörden: Sie besitzen weder eine Umsatzsteuer-Identifikationsnummer noch eine Leitweg-ID oder ein B2B-Profil und erwarten eine übersichtliche PDF-Rechnung statt technischer XML-Dateien. Little Trotter X-Invoice bildet Privatkunden daher durchgängig als eigene Empfängerart von den Stammdaten bis zum E-Mail-Versand ab.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/user-guide/privatkunden-empfaenger-abbildung.svg" alt="Schematische Übersicht der Abbildung von Privatkunden-Empfängern mit Vergleich zwischen Unternehmen (5 Reiter) und Privatperson (3 Reiter)" width="100%">
+</div>
+<div class="title">Abbildung 6. Abbildung von Privatkunden-Empfängern: 3-Reiter-Stammdatenmaske, Typfilter und automatische Belegsteuerung</div>
+</div>
+<div class="sect3">
+<h4 id="_gegenüberstellung_im_empfängerstamm_unternehmen_vs_privatperson"><a class="anchor" href="#_gegenüberstellung_im_empfängerstamm_unternehmen_vs_privatperson"></a><a class="link" href="#_gegenüberstellung_im_empfängerstamm_unternehmen_vs_privatperson">3.4.1. Gegenüberstellung im Empfängerstamm: Unternehmen vs. Privatperson</a></h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 37.5%;">
+<col style="width: 37.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Merkmal</th>
+<th class="tableblock halign-left valign-top">Unternehmen (B2B / B2G)</th>
+<th class="tableblock halign-left valign-top">Privatperson (Privatkunde / B2C)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Sichtbare Registerkarten im Dialog</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5 Reiter: <strong>Identität</strong>, <strong>Adresse</strong>, <strong>Steuer &amp; Recht</strong>, <strong>E-Rechnung</strong>, <strong>B2B-Profil</strong>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3 Reiter: <strong>Identität</strong>, <strong>Adresse</strong>, <strong>Steuer &amp; Recht</strong> (die Reiter <strong>E-Rechnung</strong> und <strong>B2B-Profil</strong> werden automatisch ausgeblendet).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Pflichtangaben</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Empfängernummer, Firmenname, vollständige Rechnungsanschrift, E-Mail, gültige USt-IdNr.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Empfängernummer, <strong>Vor- und Nachname</strong> (mindestens zwei Namensteile), vollständige Rechnungsanschrift, E-Mail.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Steuer- und E-Rechnungsfelder</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">USt-IdNr. mit 1-Klick-VIES-Prüfung, IBAN, Leitweg-ID (<code>BT-10</code>), Kennungen (<code>BT-46</code>/<code>BT-47</code>/<code>BT-49</code>) und B2B-Profil.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">USt-IdNr., VIES-Prüfung, IBAN, Kontaktperson, Leitweg-ID, Peppol-Endpunkt und B2B-Profil werden ausgeblendet und beim Speichern geleert; <code>BT-10</code> erhält intern den festen Wert <code>PRIVATKUNDE</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Reverse-Charge-Vorgabe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wählbar (<strong>Immer nachfragen</strong>, <strong>Immer</strong>, <strong>Nie</strong>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fest auf <strong>Nie</strong> gesperrt — Steuerschuldumkehr ist bei Privatpersonen ausgeschlossen.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>E-Mail-Anhang-Vorgabe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Immer <strong>PDF + separater XML-Anhang</strong> (nicht abwählbar).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kontrollkästchen <strong>„Separaten XML-Anhang standardmäßig mitsenden“</strong> (Standard: <strong>aus</strong> → Versand nur mit PDF; bei Bedarf je Privatperson oder je Rechnung aktivierbar).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Sprache und Rechnungsart</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vorbelegung nach Rechnungsland (<code>DE</code>/<code>AT</code>/<code>CH</code>/<code>LI</code> → Deutsch, sonst International/Englisch), frei anpassbar.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identische automatische Vorbelegung nach Wohnsitzland (<code>DE</code>/<code>AT</code>/<code>CH</code>/<code>LI</code> → Deutsch, übrige Staaten → International/Englisch), frei anpassbar.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_anlegen_und_pflegen_eines_privatkunden_empfängers"><a class="anchor" href="#_anlegen_und_pflegen_eines_privatkunden_empfängers"></a><a class="link" href="#_anlegen_und_pflegen_eines_privatkunden_empfängers">3.4.2. Anlegen und Pflegen eines Privatkunden-Empfängers</a></h4>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Öffnen Sie unter <span class="menuseq"><b class="menu">Stammdaten</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Rechnungsempfänger</b></span> (<code>/recipients</code>) über <b class="button">+ Neu</b> den Dialog <strong>Neues Empfängerprofil</strong>.</p>
+</li>
+<li>
+<p>Tragen Sie im Reiter <strong>Identität</strong> den vollständigen <strong>Vor- und Nachnamen</strong> ein (z. B. <code>Sabine Weber</code> oder <code>Thomas Becker</code>). Die vorgeschlagene Empfängernummer passt sich automatisch an.</p>
+</li>
+<li>
+<p>Erfassen Sie im Reiter <strong>Adresse</strong> Straße, Postleitzahl, Ort, Land sowie die <strong>E-Mail-Adresse</strong> für den späteren Rechnungsversand. Anhand des gewählten Landes belegt das System Rechnungsart und Dokumentsprache bereits passend vor.</p>
+</li>
+<li>
+<p>Wechseln Sie in den Reiter <strong>Steuer &amp; Recht</strong> und stellen Sie die <strong>Rechnungsempfängerart</strong> auf <strong>Privatperson</strong>. Die Oberfläche blendet sofort die Reiter <strong>E-Rechnung</strong> und <strong>B2B-Profil</strong> sowie USt-IdNr., VIES-Schaltfläche und IBAN aus und zeigt stattdessen die Vorgabe <strong>„Separaten XML-Anhang standardmäßig mitsenden“</strong> (standardmäßig deaktiviert):</p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/user-guide/41-privatkunde-empfaenger-steuer-recht.png" alt="Dialog Empfängerprofil bearbeiten für eine Privatperson im Reiter Steuer &amp; Recht mit den drei Reitern Identität" width="100%">
+</div>
+<div class="title">Abbildung 7. Empfängerprofil einer Privatperson im Reiter „Steuer &amp; Recht“: Reduzierte 3-Reiter-Ansicht ohne B2B-Ballast</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_gezieltes_filtern_und_direkte_rechnungserstellung_für_privatkunden"><a class="anchor" href="#_gezieltes_filtern_und_direkte_rechnungserstellung_für_privatkunden"></a><a class="link" href="#_gezieltes_filtern_und_direkte_rechnungserstellung_für_privatkunden">3.4.3. Gezieltes Filtern und direkte Rechnungserstellung für Privatkunden</a></h4>
+<div class="paragraph">
+<p>In der Empfängerliste (<code>/recipients</code>) wählen Sie im Typfilter rechts neben dem Suchfeld den Eintrag <strong>Privat</strong>, um ausschließlich Privatpersonen anzuzeigen. Das Suchfeld lässt sich frei mit dem Typfilter kombinieren (etwa Suche nach Wohnort <code>Trier</code> oder <code>Luxembourg</code> innerhalb aller Privatkunden). Über das Symbol <strong>Rechnung erstellen</strong> am Zeilenende starten Sie mit einem Klick einen neuen Rechnungsentwurf für diese Privatperson:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/user-guide/42-rechnungsempfaenger-filter-privat.png" alt="Rechnungsempfänger-Übersicht mit aktivem Filter Privat" width="100%">
+</div>
+<div class="title">Abbildung 8. Rechnungsempfänger-Übersicht gefiltert auf „Privat“ mit Direktstart in die Rechnungserstellung</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_integrierte_ust_idnr_prüfung_vies_für_de_eu"><a class="anchor" href="#_integrierte_ust_idnr_prüfung_vies_für_de_eu"></a><a class="link" href="#_integrierte_ust_idnr_prüfung_vies_für_de_eu">3.5. Integrierte USt-IdNr.-Prüfung (VIES) für DE und EU</a></h3>
 <div class="paragraph">
 <p>Falsche oder erloschene Umsatzsteuer-Identifikationsnummern führen bei Betriebsprüfungen zu empfindlichen Steuernachforderungen. Little Trotter löst das mit einem einzigen Klick:</p>
 </div>
@@ -1786,7 +1914,7 @@ Prüfen und scannen Sie den erzeugten GiroCode vor dem ersten produktiven Rechnu
 <div class="content">
 <img src="images/user-guide/14-wording-option-branche.png" alt="Systemeinstellungen mit Auswahl der branchenspezifischen Begrifflichkeit Handwerk" width="100%">
 </div>
-<div class="title">Abbildung 6. Branchenspezifische Begrifflichkeiten in den Systemeinstellungen (Handwerk / Handel / Beratung)</div>
+<div class="title">Abbildung 9. Branchenspezifische Begrifflichkeiten in den Systemeinstellungen (Handwerk / Handel / Beratung)</div>
 </div>
 </div>
 <div class="sect2">
@@ -1889,6 +2017,12 @@ Privathaushalte können Handwerkerleistungen für Renovierungs-, Erhaltungs- und
 </li>
 </ul>
 </div>
+<div class="imageblock">
+<div class="content">
+<img src="images/user-guide/43-privatkunden-rechnung-kopf-baustelle.png" alt="Bearbeitungsansicht einer Privatkundenrechnung mit ausgeblendetem Reiter E-Rechnung" width="100%" height="Auswahl XML-Anhang beifügen und vorbelegtem Hinweis für Privatkunden">
+</div>
+<div class="title">Abbildung 10. Bearbeitungsansicht einer Privatkundenrechnung: Ausgeblendeter Reiter „E-Rechnung“, offene Sektion „Baustelle“, Option für den XML-Anhang und Privatkunden-Hinweis</div>
+</div>
 </div>
 <div class="sect3">
 <h4 id="_beleg_pdf_und_e_rechnungsdatensatz_din_5008_xml"><a class="anchor" href="#_beleg_pdf_und_e_rechnungsdatensatz_din_5008_xml"></a><a class="link" href="#_beleg_pdf_und_e_rechnungsdatensatz_din_5008_xml">4.2.5. Beleg-PDF und E-Rechnungsdatensatz (DIN 5008 / XML)</a></h4>
@@ -1904,6 +2038,64 @@ Privathaushalte können Handwerkerleistungen für Renovierungs-, Erhaltungs- und
 <p><strong>Unveränderbarkeit und Storno</strong>: Sobald die Rechnung festgeschrieben ist (<code>ISSUED</code>), ist der Hinweistext dauerhaft unveränderbar fixiert. Bei einem Rechnungskorrekturbeleg (Storno, Typ 384) wird der Hinweis automatisch und identisch aus der Originalrechnung übernommen.</p>
 </li>
 </ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_privatkundenrechnungen_versand_mit_pdf_und_optionalem_xml"><a class="anchor" href="#_privatkundenrechnungen_versand_mit_pdf_und_optionalem_xml"></a><a class="link" href="#_privatkundenrechnungen_versand_mit_pdf_und_optionalem_xml">4.2.6. Privatkundenrechnungen: Versand mit PDF und optionalem XML</a></h4>
+<div class="imageblock">
+<div class="content">
+<img src="images/user-guide/b2c-pdf-vs-b2b-versand.svg" alt="Gegenüberstellung von B2B- und Privatkundenrechnungen bei Stammdaten" width="100%" height="PDF-Erzeugung und E-Mail-Versand">
+</div>
+<div class="title">Abbildung 11. B2B (Unternehmen) vs. B2C (Privatperson): Stammdaten, Steuer, PDF-Ausgabe und E-Mail-Versand</div>
+</div>
+<div class="paragraph">
+<p>Bei Rechnungen an Privatkunden (Empfängerart <strong>Privatperson</strong>) greift ein schlanker, klar abgegrenzter Ablauf:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Stammdaten und Referenzen</strong>: Bei Privatpersonen sind Vor- und Nachname Pflicht; USt-IdNr., Leitweg-ID und Peppol-Endpunkt sind unzulässig und in der Oberfläche ausgeblendet (siehe <a href="#_privatkunden_empfänger_abbildung_stammdaten">Privatkunden als Rechnungsempfänger: Stammdaten, Filterung und Belegübernahme</a>). Im Bearbeitungsdialog der Rechnung entfällt zudem der Reiter <strong>E-Rechnung</strong>; für die Käuferreferenz (<code>BT-10</code>) setzt das System automatisch den internen Platzhalter <code>PRIVATKUNDE</code>.</p>
+</li>
+<li>
+<p><strong>Keine Steuerschuldumkehr (Reverse Charge)</strong>: Privatpersonen können niemals Steuerschuldner im Reverse-Charge-Verfahren sein. Das Auswahlfeld <strong>Reverse Charge</strong> ist bei Privatkunden ausgeblendet und fest gesperrt.</p>
+</li>
+<li>
+<p><strong>Mehrere Absender-USt-IdNr. bei Auslandsbezug</strong>: Hat eine Privatkundenrechnung Auslandsbezug (Empfängerland oder Leistungsort außerhalb Deutschlands), druckt das PDF im Infoblock (<code>pinfoBox</code>) automatisch die deutsche USt-IdNr. des Ausstellers sowie vorhandene passende Auslands-USt-IdNr. für Leistungsort und Empfängerland.</p>
+</li>
+<li>
+<p><strong>Standard-Versand</strong>: Die Rechnung wird standardmäßig nur mit <strong>PDF-Anhang</strong> versendet. Das PDF enthält eingebettetes Rechnungs-XML (Factur-X / ZUGFeRD), sofern die XML-Erzeugung erfolgreich war.</p>
+</li>
+<li>
+<p><strong>Optionaler XML-Anhang</strong>: Sowohl im Rechnungskopf (<strong>„XML-Anhang (E-Rechnung) beifügen“</strong>) als auch direkt im Versanddialog kann der separate <strong>XML-Anhang</strong> zugeschaltet werden. Die Wahl wird auf der Rechnung gespeichert und bei späteren Versandversuchen übernommen.</p>
+</li>
+<li>
+<p><strong>B2B</strong>: Rechnungen an Unternehmen (<strong>Unternehmen</strong>) erhalten weiterhin <strong>PDF und XML</strong> als Anhänge. Die Abwahl des separaten XML-Anhangs ist bei B2B nicht möglich.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Hinweis</div>
+</td>
+<td class="content">
+<div class="paragraph">
+<div class="title">Technischer Hintergrund: Einheitliche PDF- und XML-Erzeugung</div>
+<p>Das System erzeugt intern weiterhin PDF und XML für alle Rechnungen — auch bei Privatkunden. Die Versandpräferenz beeinflusst nur die Auswahl der separaten Mailanhänge, nicht die Erzeugung, Validierung oder Archivierung. Das PDF kann eingebettetes XML enthalten, auch wenn kein separater XML-Anhang versendet wird.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_validierung_bei_privatkunden"><a class="anchor" href="#_validierung_bei_privatkunden"></a><a class="link" href="#_validierung_bei_privatkunden">4.2.7. Validierung bei Privatkunden</a></h4>
+<div class="paragraph">
+<p>Validierungsbefunde (z. B. XML-Validierungsfehler) blockieren den Versand bei Privatkunden nicht. Technische Fehler wie fehlendes PDF oder Integritätsfehler bleiben Sperren für alle Empfängertypen.</p>
+</div>
+<div class="paragraph">
+<p>Falls fehlende E-Rechnungsangaben (z. B. keine GLN, keine USt-IdNr.) die XML-Erzeugung verhindern, wird für Privatkunden dennoch ein PDF erzeugt (PDF-only Fallback). In diesem Fall enthält das PDF kein eingebettetes XML.</p>
 </div>
 </div>
 </div>
@@ -1927,6 +2119,140 @@ Privathaushalte können Handwerkerleistungen für Renovierungs-, Erhaltungs- und
 <p>Zur Steuerschuldumkehr bei Auftraggebenden im EU-Ausland siehe <a href="#_internationale_rechnung_steuerschuldumkehr_reverse_charge">Internationale Rechnungen, Rechnungsarten und Steuerschuldumkehr (Reverse Charge)</a>.</p>
 </li>
 </ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_leistungsort_baustelle_leistungsarten"><a class="anchor" href="#_leistungsort_baustelle_leistungsarten"></a><a class="link" href="#_leistungsort_baustelle_leistungsarten">4.4. Leistungsort, Baustellenadresse (BG-15) und Leistungsarten</a></h3>
+<div class="paragraph">
+<p>Little Trotter X-Invoice trennt präzise zwischen <strong>allgemeinen Dienstleistungen</strong>, <strong>Vor-Ort- und Grundstücksleistungen (Belegenheitsort)</strong>, <strong>grenzüberschreitendem Warenversand (Fernverkauf)</strong> und <strong>digitalen Leistungen</strong> — ohne die tägliche Erfassung von Inlandsrechnungen mit Zusatzfeldern zu überfrachten (<strong>Zero-Overhead-Prinzip</strong>).</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/user-guide/b2c-leistungsort-entscheidungsbaum.svg" alt="Entscheidungsbaum für die vier Leistungsarten, Leistungsort BG-15, Lieferort BG-13 und Besteuerung im Inland sowie EU-Ausland" width="100%">
+</div>
+<div class="title">Abbildung 12. Entscheidungsbaum: Leistungsart, Leistungsort (BG-15 / BG-13) und steuerliche Behandlung</div>
+</div>
+<div class="sect3">
+<h4 id="_zero_overhead_im_inland_vs_vier_leistungsarten_bei_auslandsbezug"><a class="anchor" href="#_zero_overhead_im_inland_vs_vier_leistungsarten_bei_auslandsbezug"></a><a class="link" href="#_zero_overhead_im_inland_vs_vier_leistungsarten_bei_auslandsbezug">4.4.1. Zero-Overhead im Inland vs. vier Leistungsarten bei Auslandsbezug</a></h4>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Rein inländische Rechnungen (<code>DE → DE</code>)</strong>: Das Auswahlfeld <strong>Leistungsart</strong> bleibt ausgeblendet; abgerechnet wird mit regulärer Inlandssteuer (19 % / 7 % USt bzw. Kleinunternehmerregelung). Im Branchenprofil <strong>Handwerk</strong> steht unter den Rechnungspartnern direkt der geöffnete Bereich <strong>Baustelle</strong> bereit, automatisch vorbelegt mit Name und Rechnungsanschrift des Empfängers und jederzeit für einen abweichenden Einsatzort überschreibbar.</p>
+</li>
+<li>
+<p><strong>EU-Auslandsbezug (<code>Empfängerland ≠ DE</code> oder <code>Baustelle ≠ DE</code>)</strong>: Sobald ein Empfänger im EU-Ausland gewählt wird, erscheint bündig neben <strong>Eigene USt-IdNr.</strong> das Auswahlfeld <strong>Leistungsart</strong> (vorbelegt aus der <strong>Standard-Leistungsart</strong> des gewählten Ausstellerprofils bzw. dem Branchenprofil):</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Inland / Standard-Leistung</strong> (Handel: <strong>Inland / Standard-Lieferung</strong>, Beratung: <strong>Standard-Leistung (Deutschland)</strong>): Allgemeine Leistung ohne Grundstücksbezug. B2B in der EU löst Reverse Charge (<code>AE</code>, 0 %) aus; B2C in der EU wird am Sitz des leistenden Betriebs mit 19 % deutscher USt abgerechnet.</p>
+</li>
+<li>
+<p><strong>Montage vor Ort</strong> (Handel: <strong>Lieferung mit Montage</strong>, Beratung: <strong>Leistung vor Ort</strong>): Maßgeblich ist der physische Belegenheitsort des Grundstücks oder Bauwerks (<code>BG-15</code>). Bei B2C im Ausland wählt das System automatisch die passende ausländische USt-IdNr. des Ausstellers vor; fehlt eine lokale Registrierung im Objektland, sperrt eine Prüfmeldung die Festschreibung.</p>
+</li>
+<li>
+<p><strong>EU-Warenversand (Fernverkauf)</strong>: Maßgeblich ist das Transportziel (<code>BG-13</code>) — bei B2B als steuerfreie innergemeinschaftliche Lieferung (<code>K</code>, 0 %), bei B2C als Fernverkauf (mit bestätigter Einhaltung der jährlichen 10.000-EUR-Schwelle mit 19 % DE-USt, sonst über das One-Stop-Shop-Verfahren OSS mit dem Steuersatz des Bestimmungslandes unter deutscher USt-IdNr.).</p>
+</li>
+<li>
+<p><strong>Digitale Leistung</strong>: Elektronische Dienstleistungen an EU-Empfänger — bei B2B mit Reverse Charge (<code>AE</code>, 0 %), bei Privatpersonen unter derselben EU-weiten 10.000-EUR-Schwelle wie der Fernverkauf (darunter 19 % DE-USt, darüber Bestimmungsland-USt über OSS).</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_abweichender_leistungsort_objektname_bt_70_und_pdf_xml_ausgabe"><a class="anchor" href="#_abweichender_leistungsort_objektname_bt_70_und_pdf_xml_ausgabe"></a><a class="link" href="#_abweichender_leistungsort_objektname_bt_70_und_pdf_xml_ausgabe">4.4.2. Abweichender Leistungsort, Objektname (BT-70) und PDF-/XML-Ausgabe</a></h4>
+<div class="paragraph">
+<p>Im direkt sichtbaren Abschnitt <strong>Baustelle</strong> (Branchenprofil <strong>Handwerk</strong>) bzw. <strong>Leistungsort</strong> (<strong>Handel</strong> / <strong>Beratung</strong>) erfassen Sie bei B2B und B2C einheitlich den Einsatzort:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Automatische Vorbelegung &amp; Komfort-Aktionen</strong>: Beim ersten Einblenden übernimmt das Formular automatisch Name und Rechnungsanschrift des gewählten Empfängers. Über <b class="button">Kundenadresse übernehmen</b> stellen Sie diese Vorbelegung jederzeit wieder her; <b class="button">Vorbelegung löschen</b> leert sämtliche Felder.</p>
+</li>
+<li>
+<p><strong>Objekt-/Filialname (<code>BT-70</code>)</strong>: Vollbreites Feld <strong>Name (Filiale / Werk / Objekt)</strong> (z. B. <code>Ferienhaus Eifelblick</code> oder <code>Nordbau GmbH c/o Werk 2</code>, bis 100 Zeichen).</p>
+</li>
+<li>
+<p><strong>PDF-Darstellung</strong>: Weicht der Leistungsort ab, druckt <code>standard-invoice.typ</code> ihn als letzten Eintrag in der ersten grauen Info-Box (<code>invoiceInfo</code>) über bis zu drei umgebrochene Zeilen (<code>Name</code>, <code>Straße</code>, <code>PLZ Ort (Land)</code>) vollständig und ohne Abschneiden (<code>…</code>).</p>
+</li>
+<li>
+<p><strong>XML-Export</strong>: Die Daten werden normkonform in <strong>BG-15</strong> (<code>ram:WorkSiteAddress</code>) sowie <code>ram:ShipToTradeParty/ram:Name</code> (<strong>BT-70</strong>) exportiert und beim Festschreiben unveränderlich im Beleg-Snapshot eingefroren.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/user-guide/leistungsort-baustelle-beispiel.svg" alt="Schaubild eines synthetischen Beispiels mit Wohnanschrift in Luxemburg" width="100%" height="19 Prozent deutscher USt und dreizeiligem Leistungsort im PDF">
+</div>
+<div class="title">Abbildung 13. Praxisbeispiel: Privatkundin in Luxemburg mit Ferienhaus in Trier (BG-15 &amp; BT-70)</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_praxisbeispiele_aus_dem_betriebsalltag_synthetische_daten"><a class="anchor" href="#_praxisbeispiele_aus_dem_betriebsalltag_synthetische_daten"></a><a class="link" href="#_praxisbeispiele_aus_dem_betriebsalltag_synthetische_daten">4.4.3. Praxisbeispiele aus dem Betriebsalltag (synthetische Daten)</a></h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 22.2222%;">
+<col style="width: 22.2222%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Fall (Beispiel)</th>
+<th class="tableblock halign-left valign-top">Leistungsart &amp; Ort</th>
+<th class="tableblock halign-left valign-top">Steuerfolge</th>
+<th class="tableblock halign-left valign-top">Ausgabe &amp; Besonderheit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>1. Dachreparatur Inland</strong><br>
+Privatkunde <strong>Thomas Becker</strong> in Trier, Reparatur am eigenen Wohnhaus</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Montage vor Ort</code>,<br>
+Baustelle = Rechnungsanschrift</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19 % DE-USt,<br>
+Reverse Charge gesperrt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schlanke Eingabe ohne Zusatzfelder; automatischer Privatkunden-Hinweis (2 Jahre Aufbewahrung &amp; Lohnanteil); E-Mail nur mit PDF (XML optional).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>2. Ferienhaus in Trier, Kundin in Luxemburg</strong><br>
+<strong>Sabine Weber</strong> (Wohnsitz 1234 Luxembourg) lässt ihr <strong>Ferienhaus Eifelblick</strong> (Moselstr. 28, 54290 Trier) renovieren</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Montage vor Ort</code>,<br>
+BG-15 = Trier (DE),<br>
+BT-70 = <strong>Ferienhaus Eifelblick</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19 % DE-USt (Belegenheitsort in Deutschland),<br>
+keine LU-Steuer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dreizeiliger <code>Leistungsort</code> in der PDF-Info-Box; DE-USt-IdNr. im Kopfbereich; <code>BG-15</code> + <code>BT-70</code> im XML.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>3. Baustelle in Belgien (B2C) ohne BE-USt-IdNr.</strong><br>
+Privatkunde in Lüttich (BE), Malerbetrieb hat nur DE-USt-IdNr.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Montage vor Ort</code>,<br>
+BG-15 = Lüttich (BE)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Festschreibung gesperrt!</strong> OSS gilt nicht für Grundstücksleistungen; lokale BE-Registrierung erforderlich.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Prüfmeldung verhindert das Ausstellen, bis eine belgische USt-IdNr. im Ausstellerprofil gepflegt und gewählt ist.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>4. B2C-Warenlieferung über 10.000-€-Schwelle (OSS)</strong><br>
+Privatkunde in Luxemburg bestellt Werkbank; Jahresumsatz EU &gt; 10.000 €</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EU-Warenversand (Fernverkauf)</code>,<br>
+Lieferort = Luxemburg (BG-13)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">17 % luxemburgische USt über One-Stop-Shop (OSS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Abrechnung unter deutscher <code>DE&#8230;&#8203;</code>-USt-IdNr. mit LU-Steuersatz auf den Positionen; E-Mail-Versand als PDF.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>5. B2B-Montage im Werk 2 (Inland)</strong><br>
+<strong>Nordbau GmbH</strong> (Hauptsitz Köln) beauftragt Montage in <strong>Werk 2</strong>, Industriepark 7, 56070 Koblenz</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Montage vor Ort</code>,<br>
+BG-15 = Koblenz,<br>
+BT-70 = <strong>Nordbau GmbH c/o Werk 2</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19 % DE-USt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vollständiger dreizeiliger <code>Leistungsort</code> im PDF ohne <code>…</code>-Kürzung; E-Mail-Versand mit PDF und XML.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>
@@ -2214,7 +2540,7 @@ Das Angebotsmodul (<code>kotlin-quote</code>) befindet sich im aktiven Alpha-Sta
 <div class="content">
 <img src="images/user-guide/21-material-kunden-artikel-nr.png" alt="Materialstamm mit Rechnungsempfänger-Artikelnummern (BT-156) und Umsatzsteuer-Varianten" width="100%">
 </div>
-<div class="title">Abbildung 7. Materialstamm mit Erfassung empfängerbezogener Artikelnummern (BT-156) und USt-Varianten</div>
+<div class="title">Abbildung 14. Materialstamm mit Erfassung empfängerbezogener Artikelnummern (BT-156) und USt-Varianten</div>
 </div>
 </div>
 </div>
@@ -2275,7 +2601,7 @@ Das Angebotsmodul (<code>kotlin-quote</code>) befindet sich im aktiven Alpha-Sta
 <div class="content">
 <img src="images/user-guide/15-excel-export-alle-rechnungen.png" alt="Exportdialog für alle Rechnungen mit Formatwahl Excel oder CSV" width="100%">
 </div>
-<div class="title">Abbildung 8. Sammel-Export aller Rechnungen aus der Rechnungsliste mit Formatwahl (Excel/CSV)</div>
+<div class="title">Abbildung 15. Sammel-Export aller Rechnungen aus der Rechnungsliste mit Formatwahl (Excel/CSV)</div>
 </div>
 </div>
 <div class="sect3">
@@ -2310,7 +2636,7 @@ Das Angebotsmodul (<code>kotlin-quote</code>) befindet sich im aktiven Alpha-Sta
 <div class="content">
 <img src="images/user-guide/18-excel-export-einzelrechnung-positionen.png" alt="Rechnungsdetailansicht mit Positionen und Excel-Export-Schaltfläche in der Aktionsleiste" width="100%">
 </div>
-<div class="title">Abbildung 9. Einzelrechnung mit Positionserfassung und direktem Excel-Export-Download in der Aktionsleiste</div>
+<div class="title">Abbildung 16. Einzelrechnung mit Positionserfassung und direktem Excel-Export-Download in der Aktionsleiste</div>
 </div>
 </div>
 </div>
@@ -2335,7 +2661,10 @@ Das Angebotsmodul (<code>kotlin-quote</code>) befindet sich im aktiven Alpha-Sta
 <p><strong>Rechnungsdaten</strong>: Belegdatum, Leistungszeitraum / Lieferdatum, Zahlungsziel.</p>
 </li>
 <li>
-<p><strong>Währung und Leitweg-ID</strong>: Währung (Standard EUR) sowie behördliche Leitweg-ID bei öffentlichen Stellen (B2G).</p>
+<p><strong>Währung und Leitweg-ID</strong>: Währung (Standard EUR) sowie behördliche Leitweg-ID bei öffentlichen Stellen (B2G). Bei Privatkunden entfallen Leitweg-ID und USt-IdNr. (interner Platzhalter <code>PRIVATKUNDE</code>).</p>
+</li>
+<li>
+<p><strong>Leistungsart und Leistungsort (<code>BG-15</code> / <code>BT-70</code>)</strong>: Bei Auslandsbezug oder abweichender Baustelle Steuerung über <code>Leistung / Beratung</code>, <code>Handwerksleistung / Grundstück</code> oder <code>Warenlieferung</code>; Einzelheiten siehe <a href="#_leistungsort_baustelle_leistungsarten">Leistungsort, Baustellenadresse (BG-15) und Leistungsarten</a>.</p>
 </li>
 <li>
 <p><strong>Hinweise und Mitteilungen</strong>: Allgemeiner Hinweistext sowie bei Privatkunden im Handwerk der spezifische <a href="#_rechnungen_an_privatkunden_handwerk">Privatkunden-Hinweis</a> (Aufbewahrungs- und Steuerhinweis) inklusive Schaltfläche zum Zurücksetzen auf den Anbieter-Standard.</p>
@@ -2346,7 +2675,7 @@ Das Angebotsmodul (<code>kotlin-quote</code>) befindet sich im aktiven Alpha-Sta
 <div class="content">
 <img src="images/user-guide/12-b2b-rechnung-kopf-erfassen.png" alt="Bearbeitungsansicht des Rechnungskopfs mit Rechnungsempfänger" width="100%" height="Währung">
 </div>
-<div class="title">Abbildung 10. B2B-Rechnungserfassung: Kopfbereich mit Mandantenauswahl, Datumsangaben und Steueroptionen</div>
+<div class="title">Abbildung 17. B2B-Rechnungserfassung: Kopfbereich mit Mandantenauswahl, Datumsangaben und Steueroptionen</div>
 </div>
 </div>
 </div>
@@ -2377,7 +2706,7 @@ Das Angebotsmodul (<code>kotlin-quote</code>) befindet sich im aktiven Alpha-Sta
 <div class="content">
 <img src="images/user-guide/29-e-rechnung-erfassung-wizard.png" alt="Reiter E-Rechnung in der Bearbeitungsansicht mit Rechnungsempfänger-Referenz" width="100%" height="eigener USt-IdNr. und Rechnungsart">
 </div>
-<div class="title">Abbildung 11. E-Rechnungsangaben im Bearbeitungsdialog einer Rechnung (Referenzen und Format)</div>
+<div class="title">Abbildung 18. E-Rechnungsangaben im Bearbeitungsdialog einer Rechnung (Referenzen und Format)</div>
 </div>
 </div>
 </div>
@@ -2483,13 +2812,13 @@ Das Angebotsmodul (<code>kotlin-quote</code>) befindet sich im aktiven Alpha-Sta
 <div class="content">
 <img src="images/user-guide/07-internationale-rechnung-reverse-charge.png" alt="Rechnungsübersicht einer Rechnung mit Reverse Charge: bestätigter VIES-Status" width="100%">
 </div>
-<div class="title">Abbildung 12. Internationale Rechnung in der Anwendungsansicht (Aktives Reverse Charge: 0 % USt, Kategorie AE, VIES-Status bestätigt und Hinweispflichtvermerk)</div>
+<div class="title">Abbildung 19. Internationale Rechnung in der Anwendungsansicht (Aktives Reverse Charge: 0 % USt, Kategorie AE, VIES-Status bestätigt und Hinweispflichtvermerk)</div>
 </div>
 <div class="imageblock">
 <div class="content">
 <img src="images/user-guide/07b-internationale-rechnung-pdf.png" alt="Generiertes internationales Beleg-PDF mit Steuerschuldumkehr als versendetes Exemplar" width="85%">
 </div>
-<div class="title">Abbildung 13. Generiertes internationales Beleg-PDF mit Steuerschuldumkehr (Versendetes Exemplar: englischsprachiges Layout, 0 % USt, Hinweistext zur Steuerschuldnerschaft)</div>
+<div class="title">Abbildung 20. Generiertes internationales Beleg-PDF mit Steuerschuldumkehr (Versendetes Exemplar: englischsprachiges Layout, 0 % USt, Hinweistext zur Steuerschuldnerschaft)</div>
 </div>
 </div>
 <div class="sect3">
@@ -2594,7 +2923,7 @@ Das Angebotsmodul (<code>kotlin-quote</code>) befindet sich im aktiven Alpha-Sta
 <div class="content">
 <img src="images/user-guide/04-position-anlegen.png" alt="Dialog zur Neuanlage einer Rechnungsposition mit Materialübernahme" width="100%">
 </div>
-<div class="title">Abbildung 14. Positionserfassung: Neuanlage einer Rechnungsposition mit Materialübernahme</div>
+<div class="title">Abbildung 21. Positionserfassung: Neuanlage einer Rechnungsposition mit Materialübernahme</div>
 </div>
 </div>
 <div class="sect2">
@@ -2635,7 +2964,7 @@ Das Angebotsmodul (<code>kotlin-quote</code>) befindet sich im aktiven Alpha-Sta
 <div class="content">
 <img src="images/user-guide/05-dienstreise-mit-eintraegen.png" alt="Positionsliste einer Rechnung mit einer Dienstreise-Position und der Anzahl ihrer Posten" width="100%">
 </div>
-<div class="title">Abbildung 15. Dienstreise als eine Rechnungsposition im Reiter Positionen, gefiltert auf „Dienstreise“</div>
+<div class="title">Abbildung 22. Dienstreise als eine Rechnungsposition im Reiter Positionen, gefiltert auf „Dienstreise“</div>
 </div>
 </div>
 <div class="sect2">
@@ -2657,7 +2986,7 @@ Das Angebotsmodul (<code>kotlin-quote</code>) befindet sich im aktiven Alpha-Sta
 <div class="content">
 <img src="images/user-guide/11-rechnung-viele-positionen-ohne-belege.png" alt="Rechnung mit vielen Positionen in tabellarischer Übersicht" width="100%">
 </div>
-<div class="title">Abbildung 16. Rechnung mit Positionen im tabellarischen Überblick ohne Belegpflicht</div>
+<div class="title">Abbildung 23. Rechnung mit Positionen im tabellarischen Überblick ohne Belegpflicht</div>
 </div>
 </div>
 </div>
@@ -2690,7 +3019,7 @@ Das Angebotsmodul (<code>kotlin-quote</code>) befindet sich im aktiven Alpha-Sta
 <div class="content">
 <img src="images/user-guide/09-belege-pool.png" alt="Belegpool mit Dokumentenübersicht und Zuordnungsstatus" width="100%">
 </div>
-<div class="title">Abbildung 17. Zentraler Belegpool mit Dokumentenübersicht und SHA-256 Deduplizierung</div>
+<div class="title">Abbildung 24. Zentraler Belegpool mit Dokumentenübersicht und SHA-256 Deduplizierung</div>
 </div>
 </div>
 <div class="sect2">
@@ -2738,7 +3067,7 @@ Das Angebotsmodul (<code>kotlin-quote</code>) befindet sich im aktiven Alpha-Sta
 <div class="content">
 <img src="images/user-guide/10-e-auftrags-schlange.png" alt="Auftragsschlange für E-Rechnungen mit Verarbeitungsstatus und den Download-Schaltflächen PDF und XML" width="100%">
 </div>
-<div class="title">Abbildung 18. E-Rechnungs-Auftragsschlange mit Verarbeitungsstatus und Download-Optionen</div>
+<div class="title">Abbildung 25. E-Rechnungs-Auftragsschlange mit Verarbeitungsstatus und Download-Optionen</div>
 </div>
 </div>
 <div class="sect2">
@@ -2788,7 +3117,7 @@ Das Angebotsmodul (<code>kotlin-quote</code>) befindet sich im aktiven Alpha-Sta
 <div class="content">
 <img src="images/user-guide/26-validierungsbericht-dialog.png" alt="Validierungsbericht mit Normprüfung" width="100%" height="KI-Prüfung sowie Versionen und Prüfzeitpunkt">
 </div>
-<div class="title">Abbildung 19. Vollständiger Validierungsbericht (Normprüfung mit Prüfstufen, KI-Prüfung sowie Versionen und Prüfzeitpunkt)</div>
+<div class="title">Abbildung 26. Vollständiger Validierungsbericht (Normprüfung mit Prüfstufen, KI-Prüfung sowie Versionen und Prüfzeitpunkt)</div>
 </div>
 </div>
 </div>
@@ -2808,7 +3137,7 @@ Das Angebotsmodul (<code>kotlin-quote</code>) befindet sich im aktiven Alpha-Sta
 <div class="content">
 <img src="images/user-guide/invoice-state-machine.svg" alt="Ablaufdiagramm mit den Rechnungsstatus Entwurf" width="85%" height="Festgeschrieben">
 </div>
-<div class="title">Abbildung 20. Ablaufdiagramm des Rechnungsprozesses mit den zulässigen Statusübergängen</div>
+<div class="title">Abbildung 27. Ablaufdiagramm des Rechnungsprozesses mit den zulässigen Statusübergängen</div>
 </div>
 </div>
 <div class="sect2">
@@ -2880,7 +3209,7 @@ Das Angebotsmodul (<code>kotlin-quote</code>) befindet sich im aktiven Alpha-Sta
 <div class="content">
 <img src="images/user-guide/07-storno-dialog-typ-384.png" alt="Stornodialog für die Rechnungskorrektur Typ 384 mit Pflichtangabe des Stornogrunds" width="100%">
 </div>
-<div class="title">Abbildung 21. Stornodialog zur Erzeugung einer echten Rechnungskorrektur Typ 384 mit Pflichtangabe des Stornogrunds</div>
+<div class="title">Abbildung 28. Stornodialog zur Erzeugung einer echten Rechnungskorrektur Typ 384 mit Pflichtangabe des Stornogrunds</div>
 </div>
 </div>
 </div>
@@ -3033,7 +3362,7 @@ Vergleichbar mit einem Brief, der in einen Umschlag gesteckt und mit einem Wachs
 <p><strong>Nachrichtentext &amp; Platzhalter-Chips</strong>: Formatierbarer Textkörper. Über die Schaltfläche <b class="button">Platzhalter</b> oberhalb des Textfeldes lassen sich dynamische Datenfelder als Klick-Chips direkt in den Text einfügen.</p>
 </li>
 <li>
-<p><strong>Anhänge</strong>: Die fertig kompilierte E-Rechnung (PDF/A-3 mit eingebettetem Factur-X/XRechnung-XML) ist fest als Anhang verknüpft. Dateiname und Dateigröße werden transparent ausgewiesen und können vor dem Versand per Klick heruntergeladen und geprüft werden.</p>
+<p><strong>Anhänge</strong>: Bei B2B-Rechnungen sind PDF/A-3 und die separate XML-Datei fest als Anhänge verknüpft. Bei Privatkunden (B2C) wird standardmäßig nur das PDF angehängt; das XML lässt sich im Dialog optional hinzuschalten (siehe <a href="#_rechnungen_an_privatkunden_handwerk">Rechnungen an Privatkunden (Handwerk)</a>). Dateiname und Dateigröße werden transparent ausgewiesen und können vor dem Versand per Klick heruntergeladen und geprüft werden.</p>
 </li>
 </ul>
 </div>
@@ -3692,7 +4021,7 @@ Das anwendungsinterne Rechnungs-Audit-Journal stellt ein rein <strong>technische
 <div class="content">
 <img src="images/user-guide/17-audit-journal-protokoll.png" alt="Protokoll-Reiter einer Rechnung mit Prüf- und Dokumentenhistorie" width="100%">
 </div>
-<div class="title">Abbildung 22. Belegbezogenes Änderungsprotokoll im Protokoll-Reiter der Rechnung mit Prüf- und Dokumentenhistorie</div>
+<div class="title">Abbildung 29. Belegbezogenes Änderungsprotokoll im Protokoll-Reiter der Rechnung mit Prüf- und Dokumentenhistorie</div>
 </div>
 </div>
 <div class="sect2">
@@ -3717,7 +4046,7 @@ Das anwendungsinterne Rechnungs-Audit-Journal stellt ein rein <strong>technische
 <div class="content">
 <img src="images/user-guide/27-system-audit-journal-gesamt.png" alt="Zentrales Audit-Journal mit Filterleiste und Vorgangsübersicht" width="100%">
 </div>
-<div class="title">Abbildung 23. Zentrales Rechnungs-Audit-Journal über alle Rechnungen mit Filterleiste und Vorgangsübersicht</div>
+<div class="title">Abbildung 30. Zentrales Rechnungs-Audit-Journal über alle Rechnungen mit Filterleiste und Vorgangsübersicht</div>
 </div>
 </div>
 </div>
@@ -3772,7 +4101,7 @@ Das anwendungsinterne Rechnungs-Audit-Journal stellt ein rein <strong>technische
 <div class="content">
 <img src="images/user-guide/24-referenzdaten-uebersicht-gruppen.png" alt="Referenzdaten mit den Registern Zahlungsziele" width="100%" height="Einheiten und Nummernkreise sowie den Menüpunkten Abrechnung">
 </div>
-<div class="title">Abbildung 24. Referenzdaten-Hauptgruppen und Unterregister im Überblick</div>
+<div class="title">Abbildung 31. Referenzdaten-Hauptgruppen und Unterregister im Überblick</div>
 </div>
 <div class="paragraph">
 <p>Das Subjekt „Angebot“ im Reiter „Nummernkreise“ legt Präfix, Datumsteil und Zählerbreite der Angebotsnummern fest (ausgeliefert: <code>AN-JJJJ-NNNN</code>, zum Beispiel <code>AN-2026-0001</code>). Der Zähler selbst wird vom Angebotsmodul geführt; deshalb fehlen dort „Zähler synchronisieren“ und „Periode abschließen“. Solange noch kein aktiver Angebots-Nummernkreis ins Angebotsmodul übertragen wurde, wird „Zur Prüfung“ mit einem Hinweis auf den Reiter „Nummernkreise“ abgelehnt; das Angebot bleibt ein Entwurf.</p>
@@ -3797,7 +4126,7 @@ Das anwendungsinterne Rechnungs-Audit-Journal stellt ein rein <strong>technische
 <div class="content">
 <img src="images/user-guide/13-referenzdaten-abaenderbar.png" alt="Referenzdaten-Pflege mit editierbaren Zahlungszielen" width="100%">
 </div>
-<div class="title">Abbildung 25. Referenzdaten-Pflege: Vollständig editierbare Zahlungsziele (Zahlungsbedingungen)</div>
+<div class="title">Abbildung 32. Referenzdaten-Pflege: Vollständig editierbare Zahlungsziele (Zahlungsbedingungen)</div>
 </div>
 </div>
 <div class="sect2">
@@ -3880,7 +4209,7 @@ Das anwendungsinterne Rechnungs-Audit-Journal stellt ein rein <strong>technische
 <div class="content">
 <img src="images/user-guide/28-b2b-profil-verwaltung-felder.png" alt="Bearbeitungsdialog eines B2B-Profils mit Stammdaten" width="100%" height="Pflichtgrad und Anzeigeort">
 </div>
-<div class="title">Abbildung 26. Administration von B2B-Profilen mit detaillierter Feldregel-Matrix, Anzeigeort und Pflichtgradsteuerung</div>
+<div class="title">Abbildung 33. Administration von B2B-Profilen mit detaillierter Feldregel-Matrix, Anzeigeort und Pflichtgradsteuerung</div>
 </div>
 </div>
 </div>
@@ -3910,7 +4239,7 @@ Das anwendungsinterne Rechnungs-Audit-Journal stellt ein rein <strong>technische
 <div class="content">
 <img src="images/user-guide/16-rechnungsstatistik-bereich.png" alt="Rechnungsstatistik mit Kennzahlen" width="100%" height="Rechnungsstatus und Filtern für Jahr">
 </div>
-<div class="title">Abbildung 27. Kaufmännische Rechnungsstatistik mit Umsatz-Kennzahlen, Zeitbereichsfilter und Auswertungsmatrix</div>
+<div class="title">Abbildung 34. Kaufmännische Rechnungsstatistik mit Umsatz-Kennzahlen, Zeitbereichsfilter und Auswertungsmatrix</div>
 </div>
 </div>
 </div>
@@ -4051,8 +4380,8 @@ In einer reinen Basiskonfiguration existieren mindestens vier primäre Instanzen
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 0.9.64-SNAPSHOT<br>
-Last updated 2026-11-07 19:35:25 UTC
+Version 0.9.80-SNAPSHOT<br>
+Last updated 2026-11-26 19:19:56 UTC
 </div>
 </div>
 </body>

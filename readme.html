@@ -65,7 +65,7 @@
             <div class="lt-brand-bar__subtitle">X-Invoice</div>
           </div>
           <div class="lt-brand-bar__badges">
-            <span class="lt-brand-badge">v0.9.64-SNAPSHOT</span>
+            <span class="lt-brand-badge">v0.9.80-SNAPSHOT</span>
             <span class="lt-brand-badge lt-brand-badge--preview">Developer Preview</span>
           </div>
         </div>
@@ -947,8 +947,8 @@
 <h1>Little Trotter X-Invoice — Übersicht &amp; Schnellstart</h1>
 <div class="details">
 <span id="author" class="author">Projektinitiator (https://github.com/eifel42[eifel42])</span><br>
-<span id="revnumber">version 0.9.64-SNAPSHOT,</span>
-<span id="revdate">2026-11-07</span>
+<span id="revnumber">version 0.9.80-SNAPSHOT,</span>
+<span id="revdate">2026-11-26</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Inhaltsverzeichnis</div>
@@ -1101,7 +1101,7 @@ Little Trotter ist die modulare Open-Source-Lösung für E-Rechnungen (EN 16931,
 <p><strong>Internationale Steuerkennungen</strong>: Unterstützung mehrerer USt-IdNr.-Registrierungen des ausstellenden Betriebs (z. B. DE und LU) für grenzüberschreitende Einsätze im europäischen Binnenmarkt.</p>
 </li>
 <li>
-<p><strong>Hinweise für Privathaushalte (Handwerk)</strong>: Automatisierte Aufbewahrungs- und Steuerhinweise (zweijährige Aufbewahrungspflicht bei Arbeiten an Gebäuden/Grundstücken sowie Ausweisung von Arbeits-, Maschinen- und Fahrtkosten) bei Rechnungen an Privatpersonen (B2C).</p>
+<p><strong>Privatkunden (B2C) &amp; abweichender Leistungsort</strong>: Eigene schlanke 3-Reiter-Stammdatenmaske für <strong>Privatpersonen</strong> (ohne B2B-Pflichtfelder, mit Typfilter <strong>Privat</strong>), einheitliche Erfassung abweichender Baustellen- und Objektadressen (<code>BG-15</code> / <code>BT-70</code>), automatisierte Aufbewahrungs- und Steuerhinweise im Handwerk sowie PDF-zentrierter E-Mail-Versand (separates XML optional).</p>
 </li>
 </ul>
 </div>
@@ -1133,19 +1133,19 @@ Little Trotter ist die modulare Open-Source-Lösung für E-Rechnungen (EN 16931,
 <div class="ulist">
 <ul>
 <li>
-<p><strong>Webanwendung (<code>kotlin-invoice</code>)</strong>: Backend auf Basis von Kotlin 2.x und Quarkus 3.x mit ergonomischer, tastaturfreundlicher Benutzeroberfläche in Vaadin Flow.</p>
+<p><strong>Webanwendung (<code>kotlin-invoice</code>)</strong>: Backend auf Basis von Kotlin 2.4.21, Java 25 und Quarkus 3.40.1 mit ergonomischer, tastaturfreundlicher Benutzeroberfläche in Vaadin Flow 25.3.5.</p>
 </li>
 <li>
-<p><strong>Dokumenten-Engine (<code>kotlin-xpdf</code>)</strong>: Entkoppelte Generierung von DIN 5008 PDF/A-3 Dokumenten mit Typst, Mustang (ZUGFeRD/Factur-X) und Apache PDFBox.</p>
+<p><strong>Dokumenten-Engine (<code>kotlin-xpdf</code>)</strong>: Entkoppelte Generierung von DIN 5008 PDF/A-3 Dokumenten mit Typst 0.15.1, Mustang 2.26.0 (ZUGFeRD/Factur-X) und Apache PDFBox 3.0.8.</p>
 </li>
 <li>
 <p><strong>Angebotsmodul (<code>kotlin-quote</code>)</strong>: Eigenständiges SCS für Angebote mit UBL Quotation XML und Übernahme in Rechnungen.</p>
 </li>
 <li>
-<p><strong>E-Mail-Dienst (<code>kotlin-email</code>)</strong>: Entkoppeltes SCS für gesicherten B2B-Rechnungsversand (SMTP/TLS, Ed25519-Signaturpakete) über NATS JetStream.</p>
+<p><strong>E-Mail-Dienst (<code>kotlin-email</code>)</strong>: Entkoppeltes SCS für den Rechnungs- und Angebotsversand (B2B mit PDF + XML, Privatkunden standardmäßig nur PDF; SMTP/TLS, Ed25519-Signaturpakete, Archivübergabe) über NATS JetStream.</p>
 </li>
 <li>
-<p><strong>Infrastrukturdienste</strong>: PostgreSQL (transaktionaler Primärspeicher), Valkey (In-Memory-Cache), RustFS (S3-kompatibler Objektspeicher) und NATS JetStream (asynchroner Event- und Job-Backbone).</p>
+<p><strong>Infrastrukturdienste</strong>: PostgreSQL 18.6 (transaktionaler Primärspeicher), Valkey 9.1.3 (In-Memory-Cache), RustFS 1.0 (S3-kompatibler Objektspeicher) und NATS JetStream 2.15.2 (asynchroner Event- und Job-Backbone).</p>
 </li>
 </ul>
 </div>
@@ -1207,23 +1207,23 @@ make dev</code></pre>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Vierstufige Testpyramide (Stand heute: &gt; 16.000 automatisierte Tests in 2.250+ Suiten)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Vierstufige Testpyramide (Stand heute: &gt; 18.000 automatisierte Testläufe in 1.986 Suiten)</strong></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Lückenlose Testabdeckung auf allen Architekturebenen:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><strong>Unit-Tests</strong>: 1.859 Testklassen mit isolierten Mocks (<code>*Test.kt</code>), keine Netzwerk- oder Datenbankabhängigkeit (&gt; 14.000 Einzelprüfungen).</p>
+<p><strong>Unit- und Karibu-Komponententests</strong>: 1.531 Testklassen (1.329 Unit-Tests <code>*Test.kt</code> und 202 Vaadin-Karibu-Tests <code>*KaribuTest.kt</code>) mit isolierten Mocks ohne Netzwerk- oder Datenbankabhängigkeit (15.762 Einzelprüfungen).</p>
 </li>
 <li>
-<p><strong>Integrationstests (IT)</strong>: 299 Testklassen (<code>*IT.kt</code>) gegen echte Container (PostgreSQL, NATS JetStream, RustFS S3) via Testcontainers (&gt; 2.000 Einzelprüfungen).</p>
+<p><strong>Integrationstests (IT)</strong>: 247 Testklassen (<code>*IT.kt</code>) gegen echte Container (PostgreSQL, NATS JetStream, RustFS S3, Valkey) via Testcontainers (1.482 Einzelprüfungen).</p>
 </li>
 <li>
-<p><strong>End-to-End-Pipeline (E2E)</strong>: 99 modulgreifende Integrationsläufe (<code>kotlin-e2e-tests</code>) über die reale Verarbeitungskette.</p>
+<p><strong>End-to-End-Pipeline (E2E)</strong>: 117 Testklassen (<code>*E2EIT.kt</code> über <code>kotlin-e2e-tests</code>, <code>email-e2e-tests</code> und Systemläufe) über die reale Verarbeitungskette (412 Einzelprüfungen).</p>
 </li>
 <li>
-<p><strong>E2E-Browsertests</strong>: Teil der Administrations- und Betriebswerkzeuge (<code>little-trotter-admin-tools/e2e-test-playwright</code>, Playwright mit 70+ Test-Suiten und &gt; 250 browserbasierten Interaktionsprüfungen auf dem laufenden Stack; Veröffentlichung frühestens Q4/2027).</p>
+<p><strong>E2E-Browsertests</strong>: Teil der Administrations- und Betriebswerkzeuge (<code>little-trotter-admin-tools/e2e-test-playwright</code>, Playwright 1.64.1 mit 91 Spec-Suiten und 372 browserbasierten Interaktionsprüfungen auf dem laufenden Stack; Veröffentlichung frühestens Q4/2027).</p>
 </li>
 </ul>
 </div></div></td>
@@ -1234,7 +1234,7 @@ make dev</code></pre>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Statische Code-Analyse</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">ktlint, detekt (Ratchet-Prinzip ohne Baseline-Ausweitung), sqlfluff für DDL-Migrationen und Qodana-Inspektionen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ktlint 1.8.0, detekt 1.23.8 (Ratchet-Prinzip ohne Baseline-Ausweitung), sqlfluff für DDL-Migrationen sowie SonarQube- und Qodana-Inspektionen.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Lieferkettensicherheit</strong></p></td>
@@ -1336,8 +1336,8 @@ make dev</code></pre>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 0.9.64-SNAPSHOT<br>
-Last updated 2026-11-07 19:35:25 UTC
+Version 0.9.80-SNAPSHOT<br>
+Last updated 2026-11-26 19:19:56 UTC
 </div>
 </div>
 </body>

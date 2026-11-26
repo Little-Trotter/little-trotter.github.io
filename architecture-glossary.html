@@ -66,7 +66,7 @@
             <div class="lt-brand-bar__subtitle">X-Invoice</div>
           </div>
           <div class="lt-brand-bar__badges">
-            <span class="lt-brand-badge">v0.9.64-SNAPSHOT</span>
+            <span class="lt-brand-badge">v0.9.80-SNAPSHOT</span>
             <span class="lt-brand-badge lt-brand-badge--preview">Developer Preview</span>
           </div>
         </div>
@@ -948,8 +948,8 @@
 <h1>Architecture Glossary: System Design, Standards &amp; Domain Concepts</h1>
 <div class="details">
 <span id="author" class="author">Project Initiator (https://github.com/eifel42[eifel42])</span><br>
-<span id="revnumber">version 0.9.64-SNAPSHOT,</span>
-<span id="revdate">2026-11-07</span>
+<span id="revnumber">version 0.9.80-SNAPSHOT,</span>
+<span id="revdate">2026-11-26</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -1039,7 +1039,7 @@ This document serves as the authoritative technical glossary for the system arch
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Invoice Lifecycle States</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">State progression: <code>DRAFT</code> (mutable, unnumbered) &rarr; <code>ISSUED</code> (finalized, sequentially numbered, immutable) &rarr; <code>PAID</code> (settled) or <code>CANCELLED</code> (neutralized via reversal).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">State progression enforced by <code>InvoiceStateMachine</code>: <code>DRAFT</code> (mutable, unnumbered) &rarr; <code>IN_REVIEW</code> (under review) &rarr; <code>ISSUED</code> (finalized, gaplessly numbered, immutable) &rarr; <code>CANCELLED</code> (neutralized via type 384 reversal), or <code>VOIDED</code> (discarded prior to issuance). Payment tracking is out of scope.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Document Size Budget</p></td>
@@ -1144,6 +1144,18 @@ This document serves as the authoritative technical glossary for the system arch
 <td class="tableblock halign-left valign-top"><p class="tableblock">Signed Archive Package (<code>tar.gz</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A deterministic, byte-reproducible archive container (<code>original/</code>, <code>signed/</code>, <code>manifest.json</code>) sealed with detached Ed25519 signatures, providing cryptographic immutability for statutory records.</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Private Customer (<code>CustomerType.CONSUMER</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B2C recipient classification enforcing first/last name, clearing and forbidding VAT ID, custom Leitweg-ID, <code>BT-46</code>/<code>BT-47</code> identifiers, Peppol endpoint (<code>BT-49</code>), B2B profile, and IBAN, reducing the recipient dialog from five to three tabs, locking <code>reverseCharge = false</code>, defaulting <code>BT-10</code> to <code>PRIVATKUNDE</code>, and enabling PDF-first mail dispatch with optional XML and PDF-only fallback.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TaxSupplyType</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Four-mode domain enum (<code>DOMESTIC_GENERAL</code>, <code>ON_SITE_WORK_OR_ASSEMBLY</code>, <code>EU_DISTANCE_SALE</code>, <code>EU_ELECTRONIC_SERVICES</code>) separating general services, immovable-property craft work (BG-15), cross-border goods deliveries (BG-13 / OSS), and EU consumer digital services (OSS), with optional per-issuer defaults on <code>SenderProfile.defaultTaxSupplyType</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Place of Supply (<code>WorkSite</code> / BG-15 / BT-70)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Persistent invoice-level property/site location (<code>workSiteAddress</code> &#8594; EN 16931 <code>BG-15</code> <code>ram:WorkSiteAddress</code>, optional <code>workSiteName</code> &#8594; <code>BT-70</code> <code>ram:ShipToTradeParty/ram:Name</code>), frozen on <code>InvoicePartySnapshot</code> at <code>&#8594; ISSUED</code> and rendered as up to three wrapped lines in the Typst <code>invoiceInfo</code> block.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1151,8 +1163,8 @@ This document serves as the authoritative technical glossary for the system arch
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 0.9.64-SNAPSHOT<br>
-Last updated 2026-11-07 19:35:25 UTC
+Version 0.9.80-SNAPSHOT<br>
+Last updated 2026-11-26 19:19:56 UTC
 </div>
 </div>
 </body>

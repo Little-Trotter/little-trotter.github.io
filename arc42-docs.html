@@ -67,7 +67,7 @@
             <div class="lt-brand-bar__subtitle">X-Invoice</div>
           </div>
           <div class="lt-brand-bar__badges">
-            <span class="lt-brand-badge">v0.9.64-SNAPSHOT</span>
+            <span class="lt-brand-badge">v0.9.80-SNAPSHOT</span>
             <span class="lt-brand-badge lt-brand-badge--preview">Developer Preview</span>
           </div>
         </div>
@@ -949,8 +949,8 @@
 <h1>Little Trotter X-Invoice — Architecture Documentation</h1>
 <div class="details">
 <span id="author" class="author">Projektinitiator (https://github.com/eifel42[eifel42])</span><br>
-<span id="revnumber">version 0.9.64-SNAPSHOT,</span>
-<span id="revdate">2026-11-07</span>
+<span id="revnumber">version 0.9.80-SNAPSHOT,</span>
+<span id="revdate">2026-11-26</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -1023,7 +1023,8 @@
 <li><a href="#_level_2_components_of_little_trotter_invoice">5.5. Level 2: Components of <code>little-trotter-invoice</code></a></li>
 <li><a href="#_domain_model">5.6. Domain Model</a>
 <ul class="sectlevel3">
-<li><a href="#_aggregates_at_a_glance">5.6.1. Aggregates at a Glance</a></li>
+<li><a href="#_private_customer_recipient_customertype_consumer_cross_layer_representation">5.6.1. Private-Customer Recipient (<code>CustomerType.CONSUMER</code>) — Cross-Layer Representation</a></li>
+<li><a href="#_aggregates_at_a_glance">5.6.2. Aggregates at a Glance</a></li>
 </ul>
 </li>
 <li><a href="#_excel_export">5.7. Excel Export</a></li>
@@ -1092,7 +1093,11 @@
 <li><a href="#_receipt_normalisation_at_upload">8.2.2. Receipt Normalization at Upload</a></li>
 </ul>
 </li>
-<li><a href="#_en_16931_mapping">8.3. EN 16931 Mapping</a></li>
+<li><a href="#_en_16931_mapping">8.3. EN 16931 Mapping</a>
+<ul class="sectlevel3">
+<li><a href="#_private_customers_b2c_and_place_of_supply_worksite_bg_15_bt_70">8.3.1. Private Customers (B2C) and Place of Supply (<code>WorkSite</code> / BG-15 / BT-70)</a></li>
+</ul>
+</li>
 <li><a href="#_pdf_reporting_typst">8.4. PDF Reporting (Typst)</a>
 <ul class="sectlevel3">
 <li><a href="#_page_structure_flow_layout">8.4.1. Page Structure and Flow Layout</a></li>
@@ -1337,6 +1342,8 @@
 <li><a href="#adr-048">9.31.17. ADR-048: Recipient requirements live in B2B profiles; the general checks enforce law, format and product baseline</a></li>
 <li><a href="#adr-049">9.31.18. ADR-049: Statistics read architecture in the quote SCS</a></li>
 <li><a href="#adr-050">9.31.19. ADR-050: Customer handover: single printed key, KDBX, two PDFs; passkeys deferred</a></li>
+<li><a href="#adr-051">9.31.20. ADR-051: Private-Customer (B2C) Invoices — PDF-First Dispatch, Optional XML, and Craft-Trade Notice</a></li>
+<li><a href="#adr-052">9.31.21. ADR-052: Place of Supply (<code>WorkSite</code> / BG-15 / BT-70), <code>TaxSupplyType</code> Separation, and Multi-VAT-ID Display for B2C</a></li>
 </ul>
 </li>
 </ul>
@@ -1506,7 +1513,7 @@ writing the invoices: often the business owner, engineer or tradesperson themsel
 <div class="ulist">
 <ul>
 <li>
-<p>Master data: invoice issuers, invoice recipients, catalog items (services/materials), and reference data (countries, tax rates, B2B
+<p>Master data: invoice issuers (including foreign EU VAT registrations, default tax supply type, and localized craft-trade consumer notices), business and private invoice recipients (<code>BUSINESS</code> / <code>CONSUMER</code>), catalog items (services/materials), and reference data (countries, tax rates, B2B
 terms).</p>
 </li>
 <li>
@@ -1735,8 +1742,7 @@ re-derivable records.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Invoice recipients</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">B2B and B2C invoice recipients (country-specific VAT-ID formats — DE/LU/AT/CH/BE/FR). Expect
-an e-invoice their own systems can parse and validate against EN 16931.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B2B/B2G business recipients (expecting EN 16931 structured XML plus PDF/A-3b, with country-specific VAT-ID formats such as DE/LU/AT/CH/BE/FR) and B2C private-customer recipients (<code>CustomerType.CONSUMER</code>, expecting a readable DIN 5008 PDF/A-3b with EPC-QR GiroCode, statutory two-year craft-trade retention notice where applicable, and PDF-first e-mail delivery without unsolicited XML files).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Developers and AI coding agents</p></td>
@@ -1774,13 +1780,13 @@ documentation, enforced quality gates, and greenfield-first conventions.</p></td
 <code>pom.xml</code>). No Java-only modules.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Quarkus 3.40.1.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quarkus 3.40.1.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Application framework (<code>quarkus.platform.version</code> in the root <code>pom.xml</code>): CDI, persistence,
 REST, scheduling, health endpoints.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Vaadin 25.3.5 (Flow-based UI)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Server-side UI framework (<code>vaadin.version</code> in <code>kotlin-invoice/pom.xml</code>) for the
+<td class="tableblock halign-left valign-top"><p class="tableblock">Server-side UI framework (<code>vaadin.version</code> in the root <code>pom.xml</code>) for the
 Office-Manager-facing web application. No separate JavaScript SPA.</p></td>
 </tr>
 <tr>
@@ -1791,7 +1797,7 @@ plugins (clean, resources, jar, install, deploy, site, dependency) are pinned in
 <code>pluginManagement</code>, so every build resolves the same plugin versions.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">PostgreSQL 18 + Flyway</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PostgreSQL 18.6 + Flyway</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Relational persistence with a single editable baseline migration.</p></td>
 </tr>
 <tr>
@@ -2414,19 +2420,19 @@ significant, e.g. a pinned validation/conformance engine).</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Application framework</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Quarkus</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">3.40.1.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.40.1.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-invoice</code>, <code>kotlin-xpdf</code>, <code>kotlin-email</code>, <code>kotlin-quote</code> (<code>quarkus.platform.version</code>, root <code>pom.xml</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">UI</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Vaadin Flow</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">25.3.5</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-invoice</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-invoice</code>, <code>kotlin-ui-components</code> (<code>vaadin.version</code>, root <code>pom.xml</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Database</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">PostgreSQL</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">18</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">18.6</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>docker-compose.yml</code></p></td>
 </tr>
 <tr>
@@ -2438,20 +2444,20 @@ significant, e.g. a pinned validation/conformance engine).</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Messaging</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">NATS JetStream</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">2.15</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.15.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>docker-compose.yml</code>; client library <code>jnats</code> 2.26.4</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cache / text payloads</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Valkey (Redis-protocol)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">9.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.1.3</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>docker-compose.yml</code>; client library Jedis 8.0.2</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Object storage</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">RustFS (S3-compatible)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.3</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>docker-compose.yml</code>; client library AWS SDK v2 2.57.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>docker-compose.yml</code> (<code>1.0.6</code> in workshop <code>admin-tools</code>); client library AWS SDK v2 2.57.2</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">E-invoice XML generation + schema/Schematron validation</p></td>
@@ -2469,7 +2475,7 @@ significant, e.g. a pinned validation/conformance engine).</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">PDF/A-3b conformance</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">veraPDF (REST container, <a href="#adr-041">ADR-041</a>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.30.3</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>verapdf</code> (standalone container, called asynchronously by <code>kotlin-xpdf</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>verapdf</code> standalone container (<code>1.30.4</code> in workshop <code>admin-tools</code>), called asynchronously by <code>kotlin-xpdf</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">PDF rendering (layout engine, <a href="#adr-030">ADR-030</a>)</p></td>
@@ -2494,8 +2500,8 @@ render-then-scan round trip)</p></td>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Schematron/XSLT engine</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Saxon-HE</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">12.9</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-xpdf</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12.9 / 13.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-xpdf</code> (12.9 for KoSIT 1.6.3 compatibility), <code>kotlin-quotation-xml</code> (13.1)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Excel export</p></td>
@@ -2507,7 +2513,19 @@ render-then-scan round trip)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">JSON</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Jackson (<code>tools.jackson.core</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3.2.4</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">All modules</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All modules (<code>jackson-bom</code> 2.22.4 for 2.x transitive compatibility)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Contract serialization</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Protocol Buffers (<code>protobuf-kotlin</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.36.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-shared</code>, <code>kotlin-document-job-contract</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HTML sanitization</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jsoup</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.23.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-shared</code> (<code>FreeTextMarkup.fromHtml</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Testing</p></td>
@@ -2519,19 +2537,31 @@ render-then-scan round trip)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Component testing</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Karibu-Testing</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2.7.3</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-invoice</code>, <code>kotlin-e2e-tests</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-invoice</code>, <code>kotlin-ui-components</code>, <code>kotlin-e2e-tests</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Architecture tests</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ArchUnit</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.5.1</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-shared</code>, <code>kotlin-xpdf</code>, <code>kotlin-invoice</code>, <code>kotlin-email</code>, <code>kotlin-quote</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-architecture-rules</code>, <code>kotlin-shared</code>, <code>kotlin-xpdf</code>, <code>kotlin-invoice</code>, <code>kotlin-email</code>, <code>kotlin-quote</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Integration testing</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Testcontainers</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2.0.5</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-shared</code>, <code>kotlin-xpdf</code>, <code>kotlin-invoice</code>, <code>kotlin-e2e-tests</code>, <code>kotlin-email</code>, <code>kotlin-quote</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mocking &amp; assertions</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mockito-kotlin</code> / <code>AssertJ</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6.4.0 / 3.27.7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All JVM test suites</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Browser E2E testing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Playwright</code> (<code>@playwright/test</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.64.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sibling repository <code>e2e-test-playwright</code> (91 spec suites, 372 browser checks)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Metrics</p></td>
@@ -2546,6 +2576,12 @@ render-then-scan round trip)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">All modules, aggregated by <code>ci/coverage-report</code> (90% line / 90% branch)</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Static analysis &amp; linters</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ktlint</code> / <code>detekt</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.8.0 / 1.23.8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Root reactor build gates (<code>detekt.yml</code>)</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">CI orchestration</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Dagger</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.21.11</p></td>
@@ -2556,6 +2592,12 @@ render-then-scan round trip)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">CycloneDX Maven plugin</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2.9.3</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">One CycloneDX document (<code>bom.json</code>) per Maven module with reproducible <code>project.build.outputTimestamp</code>, written into the module&#8217;s classes and enriched by <code>ci/sbom-postprocess</code> (BSI TR-03183-2); <code>kotlin-invoice</code> additionally merges the npm dependencies. There is no per-image SBOM; the Dagger <code>Sbom</code> function builds an aggregate BOM (<code>ci/main.go</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Edge TLS &amp; OIDC (server/workshop)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caddy</code> / <code>Authentik</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.11.9 / 2026.8.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Native/workshop reverse proxy and OIDC identity provider</p></td>
 </tr>
 </tbody>
 </table>
@@ -2787,7 +2829,7 @@ at a time, stream from RustFS) so heavy validation cannot exhaust worker memory.
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">PostgreSQL</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">PostgreSQL 18</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PostgreSQL 18.6</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Native (systemd)</strong>, shared by every instance</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Primary relational store for master data, invoices, receipts, and generation jobs. One cluster
 per server; one database and one role-trio (<code>lt_migrator_&lt;instance&gt;</code>/<code>lt_app_&lt;instance&gt;</code>) per
@@ -2805,7 +2847,7 @@ small-budget hardware — not a filesystem fallback.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">NATS JetStream</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">NATS 2.x</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NATS 2.15</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Docker, per instance</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Message bus carrying only small job envelopes between <code>little-trotter-invoice</code>,
 <code>little-trotter-job-worker</code>, and <code>kotlin-xpdf</code> (streams <code>LITTLE_TROTTER_JOBS</code>,
@@ -2815,7 +2857,7 @@ client/monitoring ports, offset by instance).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Valkey</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Valkey (Redis-protocol)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Valkey 9.1 (Redis-protocol)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Docker, per instance</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cache and text-payload store shared by <code>little-trotter-invoice</code> and <code>kotlin-xpdf</code>: PDF/query
 cache, trip-workbook references for job envelopes, and the receipt-checksum fast path for duplicate
@@ -2823,7 +2865,7 @@ detection. One instance per instance project, no published port.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Caddy</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Caddy</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Caddy 2.11</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Native (systemd)</strong>, shared by every instance</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">TLS-terminating reverse proxy — the stack&#8217;s <strong>only</strong> externally exposed service (ports 80/443). One
 shared installation generates one vhost per instance (<code>prod</code>/<code>dev</code>/<code>demo</code>), each reverse proxying to
@@ -3414,15 +3456,17 @@ included because they are the shape of a whole invoice position, not incidental 
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Invoice</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The billing document: header data, the three monetary totals, lifecycle status, one currency
-shared with every item.</p></td>
+shared with every item, tax supply type (<code>TaxSupplyType</code>), and optional place-of-supply (<code>workSiteAddress</code> / <code>workSiteName</code>).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The invoice number is assigned at the <code>ISSUED</code> transition and never changes; a storno
 (<code>CORRECTED_INVOICE</code>) is the exact negative of the invoice it cancels and is read-only from the
 moment it exists; <code>dueDate</code> never precedes <code>invoiceDate</code>; an explicit per-invoice seller
-override wins over the linked sender profile. <code>status</code> has a private setter — <code>transitionTo</code>
+override wins over the linked sender profile; <code>reverseCharge</code> is strictly forbidden when the
+recipient is a <code>CONSUMER</code> (B2C). <code>status</code> has a private setter — <code>transitionTo</code>
 (state-machine-checked) and the construction-time-only <code>withInitialStatus</code> factory are the only
 ways to set it (<a href="#adr-025">ADR-025</a>); <code>items</code> and <code>partySnapshots</code> are private mutable lists
 exposed read-only as <code>itemList</code>/<code>partySnapshotList</code>, and <code>documents</code> is a <code>List</code>, so
-<code>addItem</code>/<code>removeItem</code>/<code>applyPartySnapshots</code> remain the only mutation path.</p></td>
+<code>addItem</code>/<code>removeItem</code>/<code>applyPartySnapshots</code> remain the only mutation path. At finalization,
+<code>InvoicePartySnapshot</code> freezes <code>customerType</code>, <code>workSiteAddress</code> (BG-15), and <code>workSiteName</code> (BT-70).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>InvoiceItem</code></p></td>
@@ -3449,16 +3493,27 @@ never negative — a storno&#8217;s credit for the per-diem share is taken at th
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Recipient</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">An invoice recipient (master data).</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Recipient number, name and e-mail are mandatory; the VAT ID is mandatory unless the recipient is
-a consumer; the short hash is assigned once.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An invoice recipient (master data), classified by <code>CustomerType</code> (<code>BUSINESS</code> / <code>CONSUMER</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Recipient number, name and e-mail are mandatory; for <code>CONSUMER</code>, first and last name are
+required while VAT ID, custom Leitweg-ID (<code>routingId</code> other than <code>PRIVATKUNDE</code>), buyer/legal
+identifiers (<code>BT-46</code>/<code>BT-47</code>), Peppol endpoint (<code>BT-49</code>), B2B profile, IBAN, and <code>contactPerson</code>
+are cleared and prohibited (<code>applyConsumerSpecifics</code>), and <code>reverseChargePreference</code> is locked to
+<code>NEVER</code> (for <code>BUSINESS</code>, VAT ID is mandatory unless exempt); the short hash is assigned once.
+Consumers carry <code>sendXmlAttachmentByDefault = false</code> (B2B forces <code>true</code>); in <code>RecipientView</code>,
+<code>RecipientGridComposer</code> provides token-based search (<code>name</code>, <code>customerNumber</code>, <code>shortHash</code>,
+billing <code>city</code>) and <code>RecipientTypeFilter</code> (<code>ALL</code> / <code>BUSINESS</code> / <code>CONSUMER</code>), while
+<code>RecipientDialogSections</code> reduces the five-tab dialog to three tabs (<strong>Identität</strong>, <strong>Adresse</strong>,
+<strong>Steuer &amp; Recht</strong>) by hiding <strong>E-Rechnung</strong> and <strong>B2B-Profil</strong> as well as VAT-ID/VIES and IBAN controls.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>SenderProfile</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">An invoice issuer identity the Office Manager issues invoices under — usually one, several are
 possible.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Name, invoice prefix, e-mail, tax number, VAT id and IBAN are mandatory; the invoice prefix is
-unique; at most one profile is the default.</p></td>
+unique; at most one profile is the default. Optionally stores <code>defaultTaxSupplyType</code> (<code>TaxSupplyType?</code>)
+to preselect the tax supply mode on newly drafted invoices, additional EU VAT registrations (with
+optional country tax numbers, <a href="#adr-046">ADR-046</a>), and localized private-customer notices for
+<code>HANDWERK</code> (<code>SenderConsumerNoteComposer</code>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Article</code> (Catalogue item)</p></td>
@@ -3497,7 +3552,46 @@ job is failed for good; the rendering engine is snapshotted per job.</p></td>
 </tbody>
 </table>
 <div class="sect3">
-<h4 id="_aggregates_at_a_glance"><a class="anchor" href="#_aggregates_at_a_glance"></a><a class="link" href="#_aggregates_at_a_glance">5.6.1. Aggregates at a Glance</a></h4>
+<h4 id="_private_customer_recipient_customertype_consumer_cross_layer_representation"><a class="anchor" href="#_private_customer_recipient_customertype_consumer_cross_layer_representation"></a><a class="link" href="#_private_customer_recipient_customertype_consumer_cross_layer_representation">5.6.1. Private-Customer Recipient (<code>CustomerType.CONSUMER</code>) — Cross-Layer Representation</a></h4>
+<div class="imageblock text-center">
+<div class="content">
+<img src="images/b2c-recipient-aggregate-and-lifecycle.svg" alt="End-to-end representation of private-customer recipients across domain aggregate" width="100%" height="draft invoice rules">
+</div>
+<div class="title">Figure 6. Private-Customer Recipient (CustomerType.CONSUMER) — End-to-End Architecture</div>
+</div>
+<div class="paragraph">
+<p><code>CustomerType.CONSUMER</code> is modeled as a first-class recipient invariant from master data through
+archive handover rather than a UI-only flag:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Aggregate boundary (<code>Recipient.kt</code>):</strong> <code>Recipient.update</code> delegates to <code>applyConsumerSpecifics</code>,
+which clears <code>vatId</code>, <code>vatIdVerificationNote</code>, <code>contactPerson</code>, <code>iban</code>, <code>buyerIdentifier</code> (<code>BT-46</code>),
+<code>legalRegistrationIdentifier</code> (<code>BT-47</code>), <code>electronicAddress</code> (<code>BT-49</code>), and <code>b2bProfile</code>, sets
+<code>reverseChargePreference = ReverseChargePreference.NEVER</code>, preserves <code>sendXmlAttachmentByDefault</code>
+(default <code>false</code>), and permits only <code>null</code> or <code>PRIVATKUNDE</code> on <code>routingId</code>. <code>validateConsumerFields</code>
+rejects missing last names and any prohibited B2B identifier at the domain gate.</p>
+</li>
+<li>
+<p><strong>Master-data UI (<code>RecipientView</code>, <code>RecipientDialogSections</code>):</strong> Switching <code>customerTypeField</code> to
+<code>CONSUMER</code> dynamically reduces the five-tab <code>TabSheet</code> to three tabs (<strong>Identität</strong>, <strong>Adresse</strong>,
+<strong>Steuer &amp; Recht</strong>), hides VAT-ID/VIES and IBAN widgets, and exposes <code>sendXmlAttachmentByDefault</code>.
+On save, <code>revealField</code> automatically activates the tab holding the first invalid field.</p>
+</li>
+<li>
+<p><strong>Draft, snapshot freeze, and dispatch:</strong> Selecting a <code>CONSUMER</code> recipient in <code>InvoiceEntryPane</code>
+hides the <strong>E-Rechnung</strong> tab and Reverse Charge, defaults <code>BT-10</code> to <code>PRIVATKUNDE</code>, opens/prefills
+<code>WorkSite</code> (<code>BG-15</code>/<code>BT-70</code>) where applicable, and applies <code>ConsumerNotePolicy</code> (<code>HANDWERK</code>).
+<code>InvoicePartySnapshot</code> freezes <code>customerType</code>, <code>workSiteAddress</code>, <code>workSiteName</code>, and <code>consumerNote</code>
+at <code>&#8594; ISSUED</code>; <code>kotlin-xpdf</code> and <code>MailSendGate</code> provide PDF-only fallback and PDF-first e-mail
+attachment defaults (<a href="#adr-051">ADR-051</a>, <a href="#adr-052">ADR-052</a>).</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_aggregates_at_a_glance"><a class="anchor" href="#_aggregates_at_a_glance"></a><a class="link" href="#_aggregates_at_a_glance">5.6.2. Aggregates at a Glance</a></h4>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 20%;">
@@ -3666,6 +3760,15 @@ id <code>job-$id</code>.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>little-trotter-invoice</code>, <code>kotlin-xpdf</code></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>InvoiceMailAttachables</code> / <code>InvoiceMailComposeTransactions</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Application service</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Determines which attachments (PDF, XML) are sent with an invoice e-mail. For consumers
+(<code>customerType = CONSUMER</code>), the XML attachment is optional and controlled by the invoice&#8217;s
+<code>sendXmlAttachment</code> flag. For B2B, both PDF and XML are always included. The UI&#8217;s
+<code>MailComposeView</code> exposes a checkbox for consumers to toggle the XML attachment.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MailComposeView</code> (UI), mail dispatch adapter</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>POST /mail/api/compose</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Internal REST (mail dispatch component)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The one synchronous call from <code>little-trotter-invoice</code> into the mail dispatch component: hands
@@ -3722,14 +3825,18 @@ components involved.</p>
 <div class="content">
 <img src="images/sequence-save-invoice-header.svg" alt="Sequence diagram: saving an invoice header with its B2B values">
 </div>
-<div class="title">Figure 6. Sequence: Save Invoice Header</div>
+<div class="title">Figure 7. Sequence: Save Invoice Header</div>
 </div>
 <div class="paragraph">
 <p>The standard and guided entry views use the same bound fields and submit one
 <code>UpdateInvoiceHeaderCommand</code>. <code>InvoiceHeaderUpdateService.updateHeader</code> verifies status and
-version, applies the invoice-owned note snapshot and its provenance, merges previously
-unmapped B2B header values into editable free text once, and evaluates a submitted tax
-decision. Invoice fields and B2B overrides commit in the same PostgreSQL transaction.
+version, applies the invoice-owned note snapshot and its provenance (including <code>ConsumerNotePolicy</code>
+for <code>CONSUMER</code> recipients in <code>HANDWERK</code>), merges previously
+unmapped B2B header values into editable free text once, re-derives <code>taxSupplyType</code> from the new
+<code>SenderProfile.defaultTaxSupplyType</code> (or <code>WordingProfile</code> fallback) when <code>senderChanged == true</code>,
+persists <code>taxSupplyType</code>, <code>workSiteAddress</code> (BG-15), <code>workSiteName</code> (BT-70),
+<code>sellerVatRegistrationCountry</code>, <code>sendXmlAttachment</code>, and <code>euThresholdUnder10kConfirmed</code>, enforces
+that <code>reverseCharge</code> stays <code>false</code> for <code>CONSUMER</code>, and evaluates a submitted tax decision. Invoice fields and B2B overrides commit in the same PostgreSQL transaction.
 A failed validation or write rolls back the entire command; the UI retains its input and
 shows navigable field errors. The <code>EditInvoiceHeaderUseCase</code> implementation reloads the DTO
 after the transactional call returns, before the UI reports success. PDF/XML read the saved
@@ -3755,7 +3862,7 @@ state again and changes no invoice data), stores a <code>GenerationJob</code> in
 <div class="content">
 <img src="images/sequence-generate-e-invoice.svg" alt="Sequence diagram: asynchronous e-invoice generation across application, NATS and renderer">
 </div>
-<div class="title">Figure 7. Sequence: Generate E-Invoice</div>
+<div class="title">Figure 8. Sequence: Generate E-Invoice</div>
 </div>
 <div class="paragraph">
 <p>The job is dispatched via NATS JetStream to <code>kotlin-xpdf</code>, which renders documents via Typst and
@@ -3814,7 +3921,7 @@ update via Vaadin server push (with a fallback poll tick).</p>
 <div class="content">
 <img src="images/state-generation-job-lifecycle.svg" alt="State diagram of the generation job lifecycle including recovery">
 </div>
-<div class="title">Figure 8. State Machine: Generation Job Lifecycle &amp; Recovery</div>
+<div class="title">Figure 9. State Machine: Generation Job Lifecycle &amp; Recovery</div>
 </div>
 <div class="paragraph">
 <p><strong>Robustness &amp; Recovery Principles:</strong></p>
@@ -3918,7 +4025,7 @@ immediately; the invoice stays <code>IN_REVIEW</code> while the job is in flight
 <div class="content">
 <img src="images/sequence-send-invoice.svg" alt="Sequence diagram: sending an invoice as a generation job whose result triggers the ISSUED transition">
 </div>
-<div class="title">Figure 9. Sequence: Send an Invoice</div>
+<div class="title">Figure 10. Sequence: Send an Invoice</div>
 </div>
 <div class="paragraph">
 <p>The job travels the same queue pipeline as <a href="#_generate_e_invoice">Generate E-Invoice</a> above. What
@@ -3959,8 +4066,11 @@ completes.</p>
 <div class="paragraph">
 <p>The editor opens only on an explicit click on <b class="button">E-Mail senden</b> in status <code>ISSUED</code>. There is no automatic
 navigation after job completion. The button is gated by one server-side rule, <code>MailSendGate</code>, with the
-reasons: job in flight, not issued, validation not passed, document missing, reproduced copy, recipient
-without e-mail address. The readiness query and the mail handover both evaluate this same rule, so the
+reasons: job in flight, not issued, validation not passed (for <code>BUSINESS</code>; <code>CONSUMER</code> is not blocked
+by XML validation findings), document missing, reproduced copy, recipient
+without e-mail address. For <code>CONSUMER</code> invoices, <code>InvoiceMailAttachables</code> defaults to attaching only
+the PDF (<code>sendXmlAttachment = false</code>), while allowing the sender to opt in to XML in the compose
+dialog. The readiness query and the mail handover both evaluate this same rule, so the
 UI and the handover can never disagree.</p>
 </div>
 <div class="paragraph">
@@ -4007,7 +4117,7 @@ headless Self-Contained System <code>kotlin-email</code> (<a href="#adr-015">ADR
 <div class="content">
 <img src="images/sequence-send-mail.svg" alt="Sequence diagram: asynchronous mail dispatch via NATS JetStream" width="SMTP submission and deterministic archive packaging">
 </div>
-<div class="title">Figure 10. Sequence: Send E-Invoice via Mail and Package Archive</div>
+<div class="title">Figure 11. Sequence: Send E-Invoice via Mail and Package Archive</div>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
@@ -4062,7 +4172,7 @@ the deterministic packaging (<code>BuildMailArchivePackageUseCase</code>):</p>
 <div class="content">
 <img src="images/sequence-upload-receipt.svg" alt="Sequence diagram: receipt upload with size reduction and checksum de-duplication">
 </div>
-<div class="title">Figure 11. Sequence: Upload Receipt</div>
+<div class="title">Figure 12. Sequence: Upload Receipt</div>
 </div>
 <div class="paragraph">
 <p><code>ReceiptPoolView</code> accepts a PDF upload (up to <code>ReceiptSizePolicy.MAX_UPLOAD_SIZE</code>, 10 MiB,
@@ -4089,7 +4199,7 @@ a separate step, covered next.</p>
 <div class="content">
 <img src="images/sequence-assign-receipt-to-line-item.svg" alt="Sequence diagram: linking an uploaded receipt to an invoice line item">
 </div>
-<div class="title">Figure 12. Sequence: Assign Receipt to a Line Item</div>
+<div class="title">Figure 13. Sequence: Assign Receipt to a Line Item</div>
 </div>
 <div class="paragraph">
 <p>Assignment (<code>setReceiptsForItem</code>/<code>addReceiptsToItem</code>) links an already-uploaded receipt to an
@@ -4111,7 +4221,7 @@ tables remain visible. Pool deletion is a separate operation guarded by referenc
 <div class="content">
 <img src="images/sequence-print-job-overview.svg" alt="Sequence diagram: print job overview with fast and polling update paths">
 </div>
-<div class="title">Figure 13. Sequence: Print Job Overview</div>
+<div class="title">Figure 14. Sequence: Print Job Overview</div>
 </div>
 <div class="paragraph">
 <p>Opening the view loads a two-level tree grid (day → jobs) using projection DTOs
@@ -4137,7 +4247,7 @@ on poll ticks to preserve operator scroll/expansion state.</p>
 <div class="content">
 <img src="images/sequence-download-document.svg" alt="Sequence diagram: lazy download of a rendered PDF or XML document">
 </div>
-<div class="title">Figure 14. Sequence: Download Rendered PDF/XML</div>
+<div class="title">Figure 15. Sequence: Download Rendered PDF/XML</div>
 </div>
 <div class="paragraph">
 <p>Neither the download nor the validation-report dialog does any work until the Office Manager clicks.
@@ -4162,7 +4272,7 @@ layer and <a href="#adr-023">ADR-023</a> for why the request is never automatic.
 <div class="content">
 <img src="images/sequence-verify-vat-id.svg" alt="Sequence diagram: explicit VIES verification of a recipient VAT ID">
 </div>
-<div class="title">Figure 15. Sequence: Verify an Invoice Recipient&#8217;s VAT ID</div>
+<div class="title">Figure 16. Sequence: Verify an Invoice Recipient&#8217;s VAT ID</div>
 </div>
 <div class="paragraph">
 <p><code>VatIdValidator.prefixOf</code>/<code>numberOf</code> split the normalised id before the call, never the address
@@ -4269,7 +4379,7 @@ and development only.</p>
 <div class="content">
 <img src="images/c4-server-deployment.svg" alt="C4 deployment diagram of the Ubuntu server: native shared services and one Docker Compose project per instance">
 </div>
-<div class="title">Figure 16. Server deployment</div>
+<div class="title">Figure 17. Server deployment</div>
 </div>
 <div class="paragraph">
 <p>On the Ubuntu server, PostgreSQL 18, RustFS, and Caddy run <strong>natively</strong> under systemd — one
@@ -5153,7 +5263,7 @@ effort through reference hardware and administrative scripts).</p>
 <div class="content">
 <img src="images/admin-tooling-architecture.svg" alt="Architecture diagram of the operator plane and the target deployment">
 </div>
-<div class="title">Figure 17. Architecture: Operator Plane &amp; Target Deployment</div>
+<div class="title">Figure 18. Architecture: Operator Plane &amp; Target Deployment</div>
 </div>
 <div class="sect3">
 <h4 id="_staged_operations_rollout_lean_mvp_baseline_vs_phase_2_management_plane"><a class="anchor" href="#_staged_operations_rollout_lean_mvp_baseline_vs_phase_2_management_plane"></a><a class="link" href="#_staged_operations_rollout_lean_mvp_baseline_vs_phase_2_management_plane">7.5.1. Staged Operations Rollout: Lean MVP Baseline vs. Phase-2 Management Plane</a></h4>
@@ -5507,7 +5617,7 @@ factors.</p>
 <div class="content">
 <img src="images/money-precision-pipeline.svg" alt="Pipeline showing how Money values keep exact precision from calculation through to PostgreSQL storage">
 </div>
-<div class="title">Figure 18. Architecture Pipeline: Money Precision and Storage</div>
+<div class="title">Figure 19. Architecture Pipeline: Money Precision and Storage</div>
 </div>
 <div class="sect3">
 <h4 id="_two_precision_worlds"><a class="anchor" href="#_two_precision_worlds"></a><a class="link" href="#_two_precision_worlds">8.1.1. Two Precision Worlds</a></h4>
@@ -5810,6 +5920,226 @@ editable and resettable in the invoice header, is frozen once <code>ISSUED</code
 PDF prints it as a second paragraph in the note box; the XML emits it as an additional invoice note
 (BT-22) on the same path as the regular note. No further validation rule or blocking applies.</p>
 </div>
+<div class="sect3">
+<h4 id="_private_customers_b2c_and_place_of_supply_worksite_bg_15_bt_70"><a class="anchor" href="#_private_customers_b2c_and_place_of_supply_worksite_bg_15_bt_70"></a><a class="link" href="#_private_customers_b2c_and_place_of_supply_worksite_bg_15_bt_70">8.3.1. Private Customers (B2C) and Place of Supply (<code>WorkSite</code> / BG-15 / BT-70)</a></h4>
+<div class="imageblock text-center">
+<div class="content">
+<img src="images/b2c-leistungsort-tax-matrix.svg" alt="Matrix showing all four TaxSupplyType modes" width="100%" height="Ship-To BG-13">
+</div>
+<div class="title">Figure 20. TaxSupplyType (4 Modes), Place of Supply (BG-15 / BG-13) and B2C/B2B Rules</div>
+</div>
+<div class="paragraph">
+<p>Little Trotter X-Invoice separates general services, immovable-property craft work, physical goods
+deliveries, and cross-border digital services via <code>Invoice.taxSupplyType</code> (<code>TaxSupplyType</code>,
+<a href="#adr-052">ADR-052</a>) while keeping pure domestic (<code>DE &#8594; DE</code>) entry free of extra UI fields
+(zero-overhead principle). New invoice drafts inherit <code>SenderProfile.defaultTaxSupplyType</code> when
+configured on the issuer profile (<code>InvoiceDraftFactory</code>), falling back to the active
+<code>WordingProfile</code> (<code>HANDWERK</code> &#8594; <code>ON_SITE_WORK_OR_ASSEMBLY</code>; <code>BERATUNG</code>/<code>HANDEL</code> &#8594;
+<code>DOMESTIC_GENERAL</code>, unless explicit Reverse Charge forces <code>DOMESTIC_GENERAL</code>):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong><code>DOMESTIC_GENERAL</code> (Standard Service / Consulting, § 3a Abs. 1 &amp; 2 UStG):</strong> B2B EU resolves to
+Reverse Charge (<code>AE</code>, 0%); B2C EU resolves to seller-country VAT (19% DE) because <code>reverseCharge</code>
+is strictly blocked for <code>CustomerType.CONSUMER</code>.</p>
+</li>
+<li>
+<p><strong><code>ON_SITE_WORK_OR_ASSEMBLY</code> (Craft / Property Work, § 3a Abs. 3 Nr. 1 UStG, Art. 47 MwStSystRL):</strong>
+The place of supply is the physical property (<code>Invoice.workSiteAddress</code> &#8594; EN 16931 <strong>BG-15</strong>
+<code>ram:WorkSiteAddress</code>, and optional <code>Invoice.workSiteName</code> &#8594; <strong>BT-70</strong>
+<code>ram:ShipToTradeParty/ram:Name</code>, e.g. a branch, plant, or vacation property). Both B2B and B2C
+render <code>WorkSiteExpander</code> directly open (non-collapsible, prefilled from the recipient&#8217;s billing
+address when initially empty), and <code>InvoicePartySnapshot</code> freezes <code>workSiteAddress</code> and
+<code>workSiteName</code> on <code>&#8594; ISSUED</code>. On cross-border B2C drafts, <code>SellerVatCountrySelection</code> preselects
+the matching foreign seller VAT registration when present, whereas <code>TaxRules</code> blocks finalization
+(<code>TAX.ON_SITE_B2C_REGISTRATION_REQUIRED</code>) if a foreign property lacks a local seller registration.</p>
+</li>
+<li>
+<p><strong><code>EU_DISTANCE_SALE</code> (Goods Delivery, § 3c / § 6a UStG, BG-13):</strong> B2B EU resolves to an
+intra-community supply (<code>K</code>, 0%). B2C EU checks <code>euThresholdUnder10kConfirmed</code>: below 10,000 EUR
+origin VAT (19% DE) applies; above the threshold, destination-country VAT applies via One-Stop-Shop
+(OSS) under the seller&#8217;s German VAT ID.</p>
+</li>
+<li>
+<p><strong><code>EU_ELECTRONIC_SERVICES</code> (Digital Services to EU Consumers, § 3a Abs. 5 UStG / Art. 58 MwStSystRL):</strong>
+B2B EU resolves to Reverse Charge (<code>AE</code>, 0%). B2C EU shares the annual 10,000 EUR EU threshold
+(<code>euThresholdUnder10kConfirmed</code>) with <code>EU_DISTANCE_SALE</code>: below 10,000 EUR German VAT (19%)
+applies; above the threshold, the consumer&#8217;s residence-country VAT applies via OSS under the
+seller&#8217;s German VAT ID.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For <strong>B2C (<code>CONSUMER</code>)</strong> invoices specifically (<a href="#adr-051">ADR-051</a>):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>BuyerReferenceRequirement</code> supplies the <code>PRIVATKUNDE</code> sentinel for BT-10 so no Leitweg-ID is
+needed; <code>Recipient</code> forbids VAT ID, custom Leitweg-ID, buyer/legal identifiers (<code>BT-46</code>/<code>BT-47</code>),
+and Peppol endpoint (<code>BT-49</code>) while requiring first and last name.</p>
+</li>
+<li>
+<p><code>PdfExportServiceImpl</code> falls back to a PDF-only document when XML prerequisites are absent, and
+<code>MailSendGate</code> allows dispatch without blocking on XML validation findings (<code>InvoiceMailAttachables</code>
+attaches only the PDF by default, with XML selectable).</p>
+</li>
+<li>
+<p>In Typst (<code>standard-invoice.typ</code>), <code>pinfoBox</code> prints the German seller VAT ID plus any matching
+foreign seller registrations for the work-site or recipient country on cross-border B2C invoices;
+<code>invoiceInfo</code> prints <code>Leistungsort</code> as up to three wrapped lines (<code>workSiteName</code>, street, postal
+code + city + country) without <code>&#8230;&#8203;</code> truncation.</p>
+</li>
+</ul>
+</div>
+<div class="sect4">
+<h5 id="_private_recipient_management_and_search_options_recipients"><a class="anchor" href="#_private_recipient_management_and_search_options_recipients"></a><a class="link" href="#_private_recipient_management_and_search_options_recipients">8.3.1.1. Private Recipient Management and Search Options (<code>/recipients</code>)</a></h5>
+<div class="imageblock text-center">
+<div class="content">
+<img src="images/b2c-recipient-search-and-capture-ui.svg" alt="Diagram showing RecipientView search and type filter" width="100%" height="and DE vs. LU private invoice capture differences">
+</div>
+<div class="title">Figure 21. Private Recipients (B2C): Search Options, 5&#8594;3 Dialog Tabs &amp; DE vs. LU Invoice Capture</div>
+</div>
+<div class="paragraph">
+<p><code>RecipientView</code> and <code>RecipientGridComposer</code> (backed by <code>RecipientReadRepositoryImpl</code> and
+<code>BasePanacheRepository.recipientFilterWhere</code>) expose the following search, filter, and form
+controls for managing <code>BUSINESS</code> and <code>CONSUMER</code> recipients:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Token-based text search (<code>buildFilter()</code>):</strong> Splits input into whitespace-separated tokens
+(<code>filterTokens</code>) and matches every token (<code>AND</code> across tokens, <code>OR</code> across fields) against
+<code>name</code>, <code>customerNumber</code>, <code>shortHash</code>, and billing address <code>city</code>.</p>
+</li>
+<li>
+<p><strong>Customer-type filter (<code>buildTypeFilter()</code> / <code>RecipientTypeFilter</code>):</strong> Dropdown with options
+<code>ALL</code> (<strong>Alle</strong>), <code>BUSINESS</code> (<strong>Gewerblich</strong>), and <code>CONSUMER</code> (<strong>Privat</strong>), passed as <code>customerType</code> to
+<code>RecipientQueryPort.findRecipients</code> and <code>countRecipients</code>.</p>
+</li>
+<li>
+<p><strong>Sorting &amp; direct invoice creation:</strong> Server-side allowlist sorting on <code>customerNumber</code>,
+<code>name</code>, <code>city</code>, and <code>contactPerson</code>, plus a per-row <strong>Rechnung erstellen</strong> icon action
+(<code>stopPropagation()</code>) opening <code>InvoiceCreateDialog</code> preselected for that recipient.</p>
+</li>
+<li>
+<p><strong>Master-data dialog adaptation (<code>RecipientDialogSections</code>, <code>RecipientFormPopulator</code>, <code>RecipientFormValidator</code>):</strong>
+The dialog builds five tabs (<strong>Identität</strong>, <strong>Adresse</strong>, <strong>Steuer &amp; Recht</strong>, <strong>E-Rechnung</strong>, <strong>B2B-Profil</strong>).
+Selecting <code>CustomerType.CONSUMER</code> hides <strong>E-Rechnung</strong> (<code>einvoiceIdentityTab</code>) and <strong>B2B-Profil</strong>
+(<code>b2bTab</code>) — leaving three focused tabs — hides the VAT-ID/VIES row and buyer IBAN field, and
+reveals <code>sendXmlAttachmentByDefault</code> (default <code>false</code>). <code>invoiceFormat</code> and <code>documentLanguage</code>
+remain preselected from the billing country (<code>DE</code>/<code>AT</code>/<code>CH</code>/<code>LI</code> &#8594; German, others &#8594;
+International/English) until manually touched. At save time, <code>revealField</code> switches to the first
+tab holding an invalid input, while <code>Recipient.applyConsumerSpecifics</code> and <code>validateConsumerFields</code>
+enforce first + last name (<code>RECIPIENT_CONSUMER_LAST_NAME_MISSING</code>), null out B2B-only fields, and
+prohibit VAT ID, custom Leitweg-ID, and Peppol endpoint (<code>RECIPIENT_CONSUMER_*_PROHIBITED</code>).</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_private_invoice_consumer_vs_business_invoice_business_capture_differences"><a class="anchor" href="#_private_invoice_consumer_vs_business_invoice_business_capture_differences"></a><a class="link" href="#_private_invoice_consumer_vs_business_invoice_business_capture_differences">8.3.1.2. Private Invoice (<code>CONSUMER</code>) vs. Business Invoice (<code>BUSINESS</code>) Capture Differences</a></h5>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. UI and Domain Differences Between Business (B2B) and Private (B2C) Invoice Capture</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 37.5%;">
+<col style="width: 37.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Aspect</th>
+<th class="tableblock halign-left valign-top">Business Invoice (<code>CustomerType.BUSINESS</code>)</th>
+<th class="tableblock halign-left valign-top">Private Invoice (<code>CustomerType.CONSUMER</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Entry tabs &amp; guided mode (<code>InvoiceEntryPane</code> / <code>ConsumerTabWiring</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Both <strong>Rechnung</strong> and <strong>E-Rechnung</strong> tabs visible; guided-mode hint active.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>E-Rechnung</strong> tab hidden (switches back to <strong>Rechnung</strong> if recipient changes to <code>CONSUMER</code>); guided-mode hint suppressed.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Buyer reference (<code>BT-10</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Prefilled from <code>Recipient.routingId</code> (Leitweg-ID / buyer reference), editable via override toggle.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auto-defaults to <code>PRIVATKUNDE</code> (<code>defaultBuyerReferenceFor</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reverse Charge (<code>ReverseChargeVisibilityController</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Visible on cross-border invoices; prefilled from <code>Recipient.reverseChargePreference</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Control hidden and locked to <code>false</code> (strictly prohibited even for cross-border EU invoices).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">XML attachment option (<code>sendXmlAttachmentBox</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not shown; B2B always dispatches PDF + XML.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Visible in <code>InvoiceEntryPartyCard</code> and <code>MailComposeView</code>; prefilled from <code>Recipient.sendXmlAttachmentByDefault</code> (default <code>false</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B2B profile &amp; overrides (<code>InvoiceEntrySaveFlow</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>b2bProfileId</code> and B2B header field overrides persisted with the invoice.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>b2bProfileId</code> set to <code>null</code>; B2B field overrides skipped.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cross-border tax &amp; OSS (<code>SellerVatCountrySelection</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EU <code>DOMESTIC_GENERAL</code> &#8594; <code>AE</code> (0% RC); EU <code>EU_DISTANCE_SALE</code> &#8594; <code>K</code> (0% intra-community supply).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EU <code>DOMESTIC_GENERAL</code> &#8594; 19% DE VAT; EU <code>EU_DISTANCE_SALE</code> exposes <code>euThresholdCheckbox</code> (10,000 EUR OSS threshold); foreign <code>ON_SITE_WORK_OR_ASSEMBLY</code> without local seller VAT registration blocked by <code>TAX.ON_SITE_B2C_REGISTRATION_REQUIRED</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Craft-trade notice (<code>ConsumerNotePolicy</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not applied (removed automatically in draft if recipient switches from <code>CONSUMER</code> to <code>BUSINESS</code> while untouched).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auto-populated in <code>InvoiceTexts</code> when wording profile is <code>HANDWERK</code> and the sender switch is enabled.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Overview, validation &amp; dispatch (<code>InvoiceOverviewPanel</code>, <code>InvoiceCockpitHero</code>, <code>MailSendGate</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Displays VAT ID and Leitweg-ID; XML validation findings block mail dispatch.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hides VAT ID and Leitweg-ID in overview; suppresses XML validation badges/gates when <code>!sendXmlAttachment</code>; <code>PdfExportServiceImpl</code> falls back to PDF-only if XML prerequisites are missing.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 3. Synthetic (<code>datagen</code>) Examples: B2C and Place-of-Supply Scenarios</caption>
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 22.2222%;">
+<col style="width: 22.2222%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Scenario (Synthetic)</th>
+<th class="tableblock halign-left valign-top">Supply Type &amp; Place</th>
+<th class="tableblock halign-left valign-top">Tax &amp; Validation Result</th>
+<th class="tableblock halign-left valign-top">PDF / XML Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Private customer in Trier (DE), roof repair at own house (DE &#8594; DE)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ON_SITE_WORK_OR_ASSEMBLY</code>, work site = billing address (BG-15 omitted)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19% DE VAT; zero-overhead header; craft-trade consumer notice added</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PDF/A-3 + Factur-X XML (<code>BT-22</code> notice, <code>BT-10 = PRIVATKUNDE</code>), PDF-only mail default</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Private customer <strong>Sabine Weber</strong> (Luxembourg) renovating <strong>Ferienhaus Eifelblick</strong>, Moselstr. 28, 54290 Trier (DE)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ON_SITE_WORK_OR_ASSEMBLY</code>, BG-15 = Trier (DE), BT-70 = <strong>Ferienhaus Eifelblick</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19% DE VAT (§ 3a Abs. 3 Nr. 1 UStG); reverse charge locked <code>false</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3-line <code>Leistungsort</code> in <code>invoiceInfo</code>; DE seller VAT ID in <code>pinfoBox</code>; <code>ShipToTradeParty</code> in CII XML</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Private customer in Liège (BE), property in Belgium, seller has <strong>no</strong> BE VAT registration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ON_SITE_WORK_OR_ASSEMBLY</code>, BG-15 = Liège (BE)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Blocked at finalization by <code>TAX.ON_SITE_B2C_REGISTRATION_REQUIRED</code> (OSS does not cover immovable property)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Finalization prevented until BE seller VAT registration is configured and selected</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Private customer in Luxembourg buying hardware, seller above 10,000 EUR EU threshold (<code>euThresholdUnder10kConfirmed = false</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EU_DISTANCE_SALE</code>, Ship-To = LU (BG-13)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">17% LU VAT (OSS, § 3c Abs. 1 UStG) under seller&#8217;s DE VAT ID</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LU VAT rate on lines; DE seller VAT ID in <code>pinfoBox</code>; PDF + optional XML mail</p></td>
+</tr>
+</tbody>
+</table>
 <div class="paragraph">
 <p>A business trip (<a href="#adr-021">ADR-021</a>) exports as exactly one BG-25 line, never one per expense
 (option A of the two shapes that were considered): BT-153/BT-154 carry the trip&#8217;s title and
@@ -5822,13 +6152,15 @@ note and the attachment are supported by the Mustang/CII
 and Factur-X export paths (the Factur-X route is on standby: kept, not developed further).</p>
 </div>
 </div>
+</div>
+</div>
 <div class="sect2">
 <h3 id="_pdf_reporting_typst"><a class="anchor" href="#_pdf_reporting_typst"></a><a class="link" href="#_pdf_reporting_typst">8.4. PDF Reporting (Typst)</a></h3>
 <div class="imageblock text-center">
 <div class="content">
 <img src="images/pdf-rendering-pipeline.svg" alt="Pipeline from invoice data through the Typst renderer to the validated PDF/A-3b document" width="100%">
 </div>
-<div class="title">Figure 19. PDF Rendering Pipeline</div>
+<div class="title">Figure 22. PDF Rendering Pipeline</div>
 </div>
 <div class="paragraph">
 <p>The visible base invoice document is rendered via <code>BasePdfRendererPort</code> (<code>kotlin-shared</code>) using
@@ -5886,7 +6218,7 @@ reproduction that is never dispatched (<a href="#adr-034">ADR-034</a>).</p>
 <div class="content">
 <img src="images/invoice-page-budget.svg" alt="Page layout of an invoice showing header" width="85%" height="totals and footer areas">
 </div>
-<div class="title">Figure 20. Invoice Layout Flow and Page Structure</div>
+<div class="title">Figure 23. Invoice Layout Flow and Page Structure</div>
 </div>
 <div class="ulist">
 <ul>
@@ -5960,7 +6292,7 @@ than re-implementing the rule.</p>
 <div class="content">
 <img src="images/invoice-state-machine.svg" alt="State diagram of invoice statuses DRAFT" width="IN_REVIEW" height="ISSUED">
 </div>
-<div class="title">Figure 21. Invoice Lifecycle — State Machine</div>
+<div class="title">Figure 24. Invoice Lifecycle — State Machine</div>
 </div>
 <div class="paragraph">
 <p>The legal edges, verified directly against <code>InvoiceStateMachine.kt</code>:</p>
@@ -6023,7 +6355,7 @@ only way to change the status of an invoice that already exists.</p>
 <div class="content">
 <img src="images/quote-state-machine.svg" alt="State diagram of quote statuses DRAFT" width="REVIEW" height="SENT">
 </div>
-<div class="title">Figure 22. Quote Lifecycle — State Machine</div>
+<div class="title">Figure 25. Quote Lifecycle — State Machine</div>
 </div>
 <div class="paragraph">
 <p><code>QuoteStateMachine</code> (<code>quote-core</code>) owns the quote edges: <code>DRAFT</code> → <code>REVIEW</code>/<code>CANCELLED</code>, <code>REVIEW</code> →
@@ -6092,6 +6424,11 @@ profile rule), a <code>ComplianceSeverity</code> (<code>ERROR</code> blocks fina
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>CoreCompletenessRules</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A mandatory header, party, or line field is missing.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TaxRules</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B2C on-site work abroad lacks a local seller VAT registration (<code>TAX.ON_SITE_B2C_REGISTRATION_REQUIRED</code>),
+or B2C cross-border / reverse-charge invariants are violated (<code>TaxCategoryConsistency</code>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>B2bProfileRules</code></p></td>
@@ -6245,7 +6582,7 @@ border-box layout by default; individual forms control responsive field arrangem
 <div class="content">
 <img src="images/sequence-save-masterdata-aggregate.svg" alt="Sequence diagram of saving a SenderProfile aggregate and reconciling its child registrations in one transaction">
 </div>
-<div class="title">Figure 23. Sequence: Save Master-Data Aggregate and Child Reconciliation (SenderProfile)</div>
+<div class="title">Figure 26. Sequence: Save Master-Data Aggregate and Child Reconciliation (SenderProfile)</div>
 </div>
 <div class="paragraph">
 <p>Domain regression tests protect validation-before-mutation and child identity. PostgreSQL
@@ -6663,7 +7000,7 @@ export that cannot dirty an invoice or abort on one bad row.</p>
 <div class="content">
 <img src="images/caching-layers.svg" alt="Diagram of the Valkey cache layers: payload exchange" width="receipt checksums and application read caches">
 </div>
-<div class="title">Figure 24. Caching Layers</div>
+<div class="title">Figure 27. Caching Layers</div>
 </div>
 <div class="paragraph">
 <p>Valkey is the <strong>one</strong> cache in this system, used for three distinct things: the text-payload
@@ -6691,7 +7028,7 @@ Cache</a> under Messaging.</p>
 <div class="content">
 <img src="images/event-driven-messaging.svg" alt="Diagram of job and result messages flowing between kotlin-invoice and kotlin-xpdf over NATS JetStream">
 </div>
-<div class="title">Figure 25. Event-Driven Core</div>
+<div class="title">Figure 28. Event-Driven Core</div>
 </div>
 <div class="paragraph">
 <p>An <strong>event</strong> in this architecture is a lightweight reference envelope published on NATS JetStream
@@ -6729,7 +7066,7 @@ domain command and result ports; replacing it with another broker is an adapter 
 <div class="content">
 <img src="images/worker-recovery-mechanics.svg" alt="Diagram of the layered recovery mechanisms of the document generation worker">
 </div>
-<div class="title">Figure 26. Worker Recovery Layers</div>
+<div class="title">Figure 29. Worker Recovery Layers</div>
 </div>
 <div class="paragraph">
 <p>The generation pipeline is asynchronous: <code>kotlin-invoice</code> publishes a <code>GenerationJob</code> onto NATS
@@ -7299,7 +7636,7 @@ never has to touch invoice data and vice versa.</p>
 </ol>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 2. Application Roles and Permission Matrix</caption>
+<caption class="title">Table 4. Application Roles and Permission Matrix</caption>
 <colgroup>
 <col style="width: 30%;">
 <col style="width: 10%;">
@@ -7529,8 +7866,10 @@ excluded from the default failsafe run</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>coverage-report</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Aggregates unit, integration, and E2E exec data across <code>kotlin-shared</code>, <code>kotlin-xpdf</code>,
-<code>kotlin-invoice</code>, and <code>kotlin-e2e-tests</code> into one coverage figure, gated at 90% line / 90%
+<td class="tableblock halign-left valign-top"><p class="tableblock">Aggregates unit, integration, and E2E exec data across all 12 reactor production modules
+(<code>kotlin-shared</code>, <code>kotlin-xpdf</code>, <code>kotlin-invoice</code>, <code>kotlin-ui-components</code>, <code>kotlin-quotation-xml</code>,
+<code>kotlin-email</code>, <code>kotlin-quote</code>, and contract/identity modules) plus <code>kotlin-e2e-tests</code> (&gt; 17,700
+JUnit test methods across 1,895 test classes) into one coverage figure, gated at 90% line / 90%
 branch (<code>jacoco.line.coverage</code>/<code>jacoco.branch.coverage</code> in the root <code>pom.xml</code>) — the UI layer is
 included in this gate, not carved out</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">JaCoCo <code>report-aggregate</code> in the <code>ci/coverage-report</code> module (<code>post-integration-test</code>)</p></td>
@@ -8529,6 +8868,22 @@ verification, two PDFs on separate media, no initial passwords, Typst pinned in 
 Diceware and keyfile/YubiKey rejected; passkeys deferred to a later Authentik stage</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Product owner 2026-10-23; code (<code>little-trotter-admin-tools</code>: <code>lt handover</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-050">ADR-050</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ADR-051</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Private-customer (B2C) invoices: PDF-first mail dispatch with optional XML attachment, PDF-only fallback
+when XML prerequisites are absent, <code>PRIVATKUNDE</code> buyer-reference sentinel, hard reverse-charge block, and
+craft-trade consumer notice (<code>HANDWERK</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Code (<code>kotlin-invoice</code>, <code>kotlin-xpdf</code>); PO approval 2026-11-14 (<code>docs/adr/ADR-002-privatkunden-rechnung-pdf.md</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-051">ADR-051</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ADR-052</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Place of supply (<code>WorkSite</code> / BG-15 / BT-70), four-mode <code>TaxSupplyType</code> separation (<code>DOMESTIC_GENERAL</code>,
+<code>ON_SITE_WORK_OR_ASSEMBLY</code>, <code>EU_DISTANCE_SALE</code>, <code>EU_ELECTRONIC_SERVICES</code>) with <code>SenderProfile.defaultTaxSupplyType</code>,
+3-line wrapped <code>Leistungsort</code> in PDF <code>invoiceInfo</code>, multi-VAT-ID display in B2C cross-border <code>pinfoBox</code>, and <code>TAX.ON_SITE_B2C_REGISTRATION_REQUIRED</code> gate</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Code (<code>kotlin-shared</code>, <code>kotlin-invoice</code>, <code>kotlin-xpdf</code>); PO approvals 2026-11-14 &amp; 2026-11-15</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-052">ADR-052</a></p></td>
 </tr>
 </tbody>
 </table>
@@ -14725,6 +15080,85 @@ valid and <code>lt user reset-password</code> stays the fallback. No wizard code
 </div>
 </div>
 </div>
+<div class="sect3">
+<h4 id="adr-051"><a class="anchor" href="#adr-051"></a><a class="link" href="#adr-051">9.31.20. ADR-051: Private-Customer (B2C) Invoices — PDF-First Dispatch, Optional XML, and Craft-Trade Notice</a></h4>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Status:</strong> Accepted; PO approval of visible output changes: 2026-11-14 (<code>docs/adr/ADR-002-privatkunden-rechnung-pdf.md</code>, <code>docs/step-test.md</code>).</p>
+</li>
+<li>
+<p><strong>Context:</strong> B2B e-invoices (ZUGFeRD 2.x, Factur-X, XRechnung) require both PDF/A-3 with embedded XML and a separate XML mail attachment. Private customers (<code>CustomerType.CONSUMER</code>) have no legal e-invoicing mandate, often lack B2B identifiers (VAT ID, Leitweg-ID, Peppol endpoint), and expect a readable PDF without unsolicited XML files. At the same time, craft-trade businesses must print the statutory two-year retention notice on private-customer property-work invoices.</p>
+</li>
+<li>
+<p><strong>Decision:</strong></p>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>PDF-first mail dispatch:</strong> <code>CONSUMER</code> invoices default to <code>sendXmlAttachmentByDefault = false</code> on <code>Recipient</code> and <code>sendXmlAttachment = false</code> on <code>Invoice</code>; senders may opt in to the XML attachment per invoice in the mail compose dialog (<code>InvoiceMailAttachables</code>). B2B invoices (<code>BUSINESS</code>) always send PDF + XML.</p>
+</li>
+<li>
+<p><strong>PDF-only fallback and non-blocking validation:</strong> <code>kotlin-xpdf</code> still produces PDF/A-3 + embedded XML whenever XML prerequisites are met. If missing e-invoicing fields prevent XML generation for <code>CONSUMER</code>, <code>PdfExportServiceImpl</code> falls back to PDF-only output without blocking dispatch, and <code>ExportCompletionStage</code> skips LLM analysis on empty XML. <code>MailSendGate</code> does not block <code>CONSUMER</code> mail dispatch on XML validation findings (integrity/missing-PDF errors remain blocking).</p>
+</li>
+<li>
+<p><strong>Domain invariants and sentinel:</strong> <code>BuyerReferenceRequirement</code> supplies the <code>PRIVATKUNDE</code> sentinel for BT-10 when <code>CONSUMER</code> has no buyer reference. <code>Recipient</code> enforces first and last name while prohibiting VAT ID, Leitweg-ID, and Peppol endpoint for <code>CONSUMER</code>. <code>Invoice.reverseCharge</code> is hard-blocked (<code>false</code>) for <code>CONSUMER</code>.</p>
+</li>
+<li>
+<p><strong>Craft-trade notice:</strong> When the wording profile is <code>HANDWERK</code>, the recipient is <code>CONSUMER</code>, and the sender profile switch is on, <code>ConsumerNotePolicy</code> copies the localized private-customer notice into <code>InvoiceTexts</code> (editable in draft, frozen in <code>InvoicePartySnapshot</code> on <code>&#8594; ISSUED</code>, printed in the PDF note box and exported as <code>BT-22</code>).</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p><strong>Alternatives Considered:</strong> Suppressing XML generation altogether for B2C (rejected: loses structured archive data when prerequisites are present); forcing both attachments for B2C (rejected: poor recipient experience).</p>
+</li>
+<li>
+<p><strong>Consequences:</strong> Private recipients receive clean PDF invoices without irrelevant XML attachments; B2B behavior remains unchanged; PDF-only fallback guarantees invoice delivery even when B2B identifiers are absent.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="adr-052"><a class="anchor" href="#adr-052"></a><a class="link" href="#adr-052">9.31.21. ADR-052: Place of Supply (<code>WorkSite</code> / BG-15 / BT-70), <code>TaxSupplyType</code> Separation, and Multi-VAT-ID Display for B2C</a></h4>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Status:</strong> Accepted; PO approval of visible output changes: 2026-11-14 (<code>docs/adr/ADR-003-b2c-leistungsort-ustid-pdf.md</code>) and 2026-11-15 (<code>docs/work-site-delivery-party/spec.md</code>, Option A).</p>
+</li>
+<li>
+<p><strong>Context:</strong> German VAT law distinguishes general services (§ 3a Abs. 1 &amp; 2 UStG), immovable-property craft/construction work (§ 3a Abs. 3 Nr. 1 UStG / Art. 47 MwStSystRL — governed by the physical work site), and cross-border goods deliveries (§ 3c / § 6a UStG — governed by the ship-to address and the 10,000 EUR EU OSS threshold). Previously, B2B and B2C used different work-site UI overlays, cross-border B2C PDFs showed at most one seller VAT ID in <code>pinfoBox</code>, and long work-site names or streets risked truncation in the PDF metadata box.</p>
+</li>
+<li>
+<p><strong>Decision:</strong></p>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Explicit <code>TaxSupplyType</code> separation &amp; issuer default:</strong> <code>Invoice.taxSupplyType</code> (<code>DOMESTIC_GENERAL</code>, <code>ON_SITE_WORK_OR_ASSEMBLY</code>, <code>EU_DISTANCE_SALE</code>, <code>EU_ELECTRONIC_SERVICES</code>) drives tax-rule proposals and compliance checks, preselected from <code>SenderProfile.defaultTaxSupplyType</code> (or the active <code>WordingProfile</code> fallback). Pure domestic (<code>DE &#8594; DE</code>) invoices remain zero-overhead in the UI.</p>
+</li>
+<li>
+<p><strong>Unified <code>WorkSite</code> (<code>BG-15</code> &amp; <code>BT-70</code>) for B2B and B2C:</strong> Both customer types use the single persistent, directly open <code>WorkSiteExpander</code> (<code>Invoice.workSiteAddress</code> &#8594; EN 16931 <code>BG-15</code> <code>ram:WorkSiteAddress</code>, and <code>Invoice.workSiteName</code> &#8594; <code>BT-70</code> <code>ram:ShipToTradeParty/ram:Name</code>, max 100 chars in UI / 255 in DB), automatically prefilled from the recipient&#8217;s billing address when initially empty, with "Copy customer address" and "Clear prefill" actions. <code>InvoicePartySnapshot</code> freezes both fields on <code>&#8594; ISSUED</code>.</p>
+</li>
+<li>
+<p><strong>3-line wrapped PDF output (<code>invoiceInfo</code>):</strong> <code>standard-invoice.typ</code> renders <code>Leistungsort</code> as the final entry in the first gray <code>invoiceInfo</code> box across up to three wrapped lines (<code>workSiteName</code>, <code>street</code>, <code>postalCode city (country)</code>) without <code>&#8230;&#8203;</code> truncation.</p>
+</li>
+<li>
+<p><strong>Multi-VAT-ID display in B2C cross-border PDFs (<code>pinfoBox</code>):</strong> When <code>CONSUMER</code> has <code>workSiteAddress.country != DE</code> or <code>recipient.country != DE</code>, <code>pinfoBox</code> prints the seller&#8217;s German VAT ID plus deduplicated matching foreign seller registrations for the work-site and recipient countries. B2B EN 16931 single-VAT-ID resolution (<code>BT-31</code>) remains unchanged.</p>
+</li>
+<li>
+<p><strong>On-site B2C foreign registration gate:</strong> <code>TaxRules</code> (<code>TAX.ON_SITE_B2C_REGISTRATION_REQUIRED</code>) blocks finalization when <code>ON_SITE_WORK_OR_ASSEMBLY</code> targets a foreign property for a <code>CONSUMER</code> without a matching foreign seller VAT registration (OSS does not apply to immovable property).</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p><strong>Alternatives Considered:</strong> Keeping separate B2B/B2C address overlays (rejected: duplicated state and inconsistent persistence); truncating long work-site names in <code>invoiceInfo</code> with <code>fit-line</code> (rejected: hides branch/property identifiers needed for tax audits).</p>
+</li>
+<li>
+<p><strong>Consequences:</strong> Cross-border B2B consulting stays one-click Reverse Charge (<code>DOMESTIC_GENERAL</code> default), while craft-trade and distance-sale scenarios enforce legally accurate place-of-supply rules in UI, PDF, and CII XML.</p>
+</li>
+</ul>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -14745,7 +15179,7 @@ quality gates</strong> rank second because they keep every other goal from silen
 <div class="content">
 <img src="images/quality-tree.svg" alt="Quality tree: six quality goals mapped to attributes and enforcement mechanisms">
 </div>
-<div class="title">Figure 27. Quality Attributes — Little Trotter X-Invoice</div>
+<div class="title">Figure 30. Quality Attributes — Little Trotter X-Invoice</div>
 </div>
 </div>
 <div class="sect2">
@@ -14836,15 +15270,15 @@ rule evaluation) carry a 100%/100% <code>CLASS</code>-level override.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">QS-6</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">UI system correctness (full-stack) — planned</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">UI system correctness (full-stack)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Developer or agent</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The Playwright E2E suite (<code>e2e-test-playwright/</code>, sibling <code>little-trotter-admin-tools</code>
-repository, 39 spec files) runs against the dev instance on the server or from the Mac through
-a tunnel.</p></td>
+repository, 91 spec files, 372 browser tests) runs against isolated lab VMs (<code>lt lab</code>) or
+compose stacks on the server or locally.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Every spec exercises the browser → Vaadin → application → NATS → <code>kotlin-xpdf</code> → RustFS
 chain the way an Office Manager would, using i18n-label-driven selectors.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Target: the full suite green with zero <code>test.fixme</code> scenarios on a freshly deployed dev
-instance; the first verified run is the tracked next step (see
+<td class="tableblock halign-left valign-top"><p class="tableblock">The full suite passes against isolated lab VMs (<code>lt lab</code>) and compose stacks with zero-skip
+enforcement (no <code>test.fixme</code> or skipped scenarios; see
 <a href="#_risks_and_technical_debt">Risks and Technical Debt</a>).</p></td>
 </tr>
 <tr>
@@ -14962,7 +15396,7 @@ issues its fixed-interval poll requests until that narrowing lands.</p></td>
 <div class="paragraph">
 <p>Known risks and open technical debt, surveyed from the program READMEs and specifications, the
 decision records in <a href="#_architecture_decisions">Architecture Decisions</a>, and the code itself
-(re-checked 2026-10-02; states only, individual task files are not enumerated here).</p>
+(re-checked 2026-11-24; states only, individual task files are not enumerated here).</p>
 </div>
 <div class="sect2">
 <h3 id="_risks"><a class="anchor" href="#_risks"></a><a class="link" href="#_risks">11.1. Risks</a></h3>
@@ -15073,19 +15507,20 @@ a deliberate, documented trade-off of the project&#8217;s operating model, not a
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">R-7</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Browser end-to-end tests (Playwright) — planned</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The idea: a real browser drives the whole chain — Vaadin UI, application, NATS, renderer, object
-storage — against the dev instance on the server, from the Mac through a tunnel or on the server
-itself, with one scenario per use case (happy path plus edge cases) and a UI-surface versus
-test-surface comparison that shows which screens have no scenario yet. The suite lives in
-<code>little-trotter-admin-tools/e2e-test-playwright/</code> (39 spec files) and is planned, not yet part of
-any gate.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Browser end-to-end tests (Playwright) — separate sibling-repo gate</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A real browser drives the whole chain — Vaadin UI, application, NATS, renderer, object
+storage — against isolated lab VMs (<code>lt lab</code>) or compose stacks, with one scenario per use case
+(happy path plus edge cases) and a UI-surface versus test-surface comparison. The suite lives
+in <code>little-trotter-admin-tools/e2e-test-playwright/</code> (91 spec files, 372 browser scenarios,
+Playwright 1.64.1) and executes in <code>little-trotter-admin-tools</code> (<code>lt lab</code> / QA pipeline) outside
+the Maven reactor&#8217;s local <code>make test</code> run.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Medium</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Until the suite runs, no automated check confirms the full browser-to-object-storage chain; the
-unit, integration and Karibu component tests cover the layers separately.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">First verified run against the dev instance, then the suite joins the acceptance gates; the
-remaining scenario gaps close program by program (dev-server offload specification,
-<code>e2e-test-playwright/README.md</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Because the browser suite runs in a separate repository pipeline rather than inside local
+<code>make test</code>, reactor-only changes are verified at the browser layer only when the sibling-repo
+QA pipeline runs; the unit, integration, Karibu component, and JVM E2E tests cover the reactor
+layers directly.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Automated execution in <code>little-trotter-admin-tools</code> (<code>lt lab</code> / QA pipeline) with zero-skip
+enforcement; remaining scenario gaps close program by program (<code>e2e-test-playwright/README.md</code>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">R-8</p></td>
@@ -15187,7 +15622,7 @@ walkthrough is the open item.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">TD-3</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Saxon-HE held on 12.x</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The embedded KoSIT validator 1.6.3 is built against Saxon 12. With Saxon-HE 13.1 its
-schema-aware validation exhausted the 3 GB test heap, so <code>saxon.version</code> stays on 12.9.</p></td>
+schema-aware validation exhausted the 3 GB test heap, so <code>kotlin-xpdf</code> pins <code>Saxon-HE</code> to <code>12.9</code>.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Low</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Saxon 13 fixes and improvements are not available to XSLT and validation.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Open. Revisit when a regular KoSIT validator release built for Saxon 13 is available (as of
@@ -15297,7 +15732,7 @@ and no in-app backup UI is planned.
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Invoice Lifecycle States</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">State progression: <code>DRAFT</code> (mutable, unnumbered) &rarr; <code>ISSUED</code> (finalized, sequentially numbered, immutable) &rarr; <code>PAID</code> (settled) or <code>CANCELLED</code> (neutralized via reversal).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">State progression enforced by <code>InvoiceStateMachine</code>: <code>DRAFT</code> (mutable, unnumbered) &rarr; <code>IN_REVIEW</code> (under review) &rarr; <code>ISSUED</code> (finalized, gaplessly numbered, immutable) &rarr; <code>CANCELLED</code> (neutralized via type 384 reversal), or <code>VOIDED</code> (discarded prior to issuance). Payment tracking is out of scope.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Document Size Budget</p></td>
@@ -15400,6 +15835,18 @@ and no in-app backup UI is planned.
 <td class="tableblock halign-left valign-top"><p class="tableblock">Signed Archive Package (<code>tar.gz</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A deterministic, byte-reproducible archive container (<code>original/</code>, <code>signed/</code>, <code>manifest.json</code>) sealed with detached Ed25519 signatures, providing cryptographic immutability for statutory records.</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Private Customer (<code>CustomerType.CONSUMER</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B2C recipient classification enforcing first/last name, clearing and forbidding VAT ID, custom Leitweg-ID, <code>BT-46</code>/<code>BT-47</code> identifiers, Peppol endpoint (<code>BT-49</code>), B2B profile, and IBAN, reducing the recipient dialog from five to three tabs, locking <code>reverseCharge = false</code>, defaulting <code>BT-10</code> to <code>PRIVATKUNDE</code>, and enabling PDF-first mail dispatch with optional XML and PDF-only fallback.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TaxSupplyType</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Four-mode domain enum (<code>DOMESTIC_GENERAL</code>, <code>ON_SITE_WORK_OR_ASSEMBLY</code>, <code>EU_DISTANCE_SALE</code>, <code>EU_ELECTRONIC_SERVICES</code>) separating general services, immovable-property craft work (BG-15), cross-border goods deliveries (BG-13 / OSS), and EU consumer digital services (OSS), with optional per-issuer defaults on <code>SenderProfile.defaultTaxSupplyType</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Place of Supply (<code>WorkSite</code> / BG-15 / BT-70)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Persistent invoice-level property/site location (<code>workSiteAddress</code> &#8594; EN 16931 <code>BG-15</code> <code>ram:WorkSiteAddress</code>, optional <code>workSiteName</code> &#8594; <code>BT-70</code> <code>ram:ShipToTradeParty/ram:Name</code>), frozen on <code>InvoicePartySnapshot</code> at <code>&#8594; ISSUED</code> and rendered as up to three wrapped lines in the Typst <code>invoiceInfo</code> block.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -15498,11 +15945,11 @@ file.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Generated</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">2026-11-07</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-11-26</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Version</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">0.9.64-SNAPSHOT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.9.80-SNAPSHOT</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">License</p></td>
@@ -15542,7 +15989,7 @@ actually models are cross-referenced here rather than repeated: system context i
 <div class="content">
 <img src="images/structurizr-SystemContext-key.svg" alt="System Context notation" width="100%">
 </div>
-<div class="title">Figure 28. System Context elements and notation</div>
+<div class="title">Figure 31. System Context elements and notation</div>
 </div>
 </div>
 <div class="sect2">
@@ -15554,13 +16001,13 @@ actually models are cross-referenced here rather than repeated: system context i
 <div class="content">
 <img src="images/structurizr-Containers-key.svg" alt="Container notation" width="100%">
 </div>
-<div class="title">Figure 29. Container elements and notation</div>
+<div class="title">Figure 32. Container elements and notation</div>
 </div>
 <div class="imageblock text-center">
 <div class="content">
 <img src="images/structurizr-Components-key.svg" alt="Component notation" width="100%">
 </div>
-<div class="title">Figure 30. Component elements and notation</div>
+<div class="title">Figure 33. Component elements and notation</div>
 </div>
 </div>
 <div class="sect2">
@@ -15572,7 +16019,7 @@ actually models are cross-referenced here rather than repeated: system context i
 <div class="content">
 <img src="images/structurizr-ServerDeployment-key.svg" alt="Deployment notation" width="100%">
 </div>
-<div class="title">Figure 31. Deployment elements and notation</div>
+<div class="title">Figure 34. Deployment elements and notation</div>
 </div>
 </div>
 </div>
@@ -15748,8 +16195,8 @@ components.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 0.9.64-SNAPSHOT<br>
-Last updated 2026-11-07 19:35:25 UTC
+Version 0.9.80-SNAPSHOT<br>
+Last updated 2026-11-26 19:19:56 UTC
 </div>
 </div>
 </body>

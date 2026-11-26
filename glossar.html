@@ -66,7 +66,7 @@
             <div class="lt-brand-bar__subtitle">X-Invoice</div>
           </div>
           <div class="lt-brand-bar__badges">
-            <span class="lt-brand-badge">v0.9.64-SNAPSHOT</span>
+            <span class="lt-brand-badge">v0.9.80-SNAPSHOT</span>
             <span class="lt-brand-badge lt-brand-badge--preview">Developer Preview</span>
           </div>
         </div>
@@ -948,8 +948,8 @@
 <h1>Fachglossar: E-Rechnung, Steuerrecht &amp; Praxis</h1>
 <div class="details">
 <span id="author" class="author">Projektleitung (https://github.com/eifel42[eifel42])</span><br>
-<span id="revnumber">version 0.9.64-SNAPSHOT,</span>
-<span id="revdate">2026-11-07</span>
+<span id="revnumber">version 0.9.80-SNAPSHOT,</span>
+<span id="revdate">2026-11-26</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Inhaltsverzeichnis</div>
@@ -1014,6 +1014,10 @@ Dieses Dokument dient als verbindliches Fachglossar für den geschäftlichen, re
 <td class="tableblock halign-left valign-top"><p class="tableblock">Verlustarme technische Bild- und Dateigrößenoptimierung eingebetteter Belege, um Übertragungs- und Größenbudgets von E-Rechnungs-Dateien sicher einzuhalten.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Belegenheitsort</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Physischer Standort eines Grundstücks oder Bauwerks bei Bau-, Renovierungs-, Reparatur- und Montageleistungen (§ 3a Abs. 3 Nr. 1 UStG, Art. 47 MwStSystRL). Bestimmt den steuerlichen Leistungsort unabhängig vom Wohn- oder Firmensitz des Rechnungsempfängers und wird als abweichender Leistungsort (BG-15 / BT-70) auf der Rechnung ausgewiesen.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">BT-Nummer</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Eindeutige Kennung eines semantischen Datenelements („Business Term“) im Datenmodell der EN 16931 (z. B. BT-1 Rechnungsnummer, BT-10 Käuferreferenz, BT-25 Vorherige Rechnungsnummer).</p></td>
 </tr>
@@ -1046,12 +1050,28 @@ Dieses Dokument dient als verbindliches Fachglossar für den geschäftlichen, re
 <td class="tableblock halign-left valign-top"><p class="tableblock">Offizielles Referenzprüfwerkzeug der Koordinierungsstelle für IT-Standards zur syntaktischen und semantischen Schematron-Validierung von E-Rechnungen gegen EN 16931 und nationale Geschäftsregeln.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Leistungsart (<code>TaxSupplyType</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Steuerliche Einordnung einer Leistung im Rechnungskopf bei Auslandsbezug: <strong>Inland / Standard-Leistung</strong> (<code>DOMESTIC_GENERAL</code>), <strong>Montage vor Ort</strong> (<code>ON_SITE_WORK_OR_ASSEMBLY</code>), <strong>EU-Warenversand (Fernverkauf)</strong> (<code>EU_DISTANCE_SALE</code>) oder <strong>Digitale Leistung</strong> (<code>EU_ELECTRONIC_SERVICES</code>). Kann je Ausstellerprofil als Standard-Leistungsart hinterlegt werden.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Leistungsort (BG-15 / BT-70)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ort, an dem eine Handwerks-, Bau- oder Montageleistung physisch erbracht wird (<code>WorkSiteAddress</code> / <code>BG-15</code> sowie optionaler Objekt- oder Filialname <code>workSiteName</code> / <code>BT-70</code>). Weicht er von der Rechnungsanschrift (<code>BG-8</code>) ab, wird er dreizeilig im PDF-Infoblock (<code>invoiceInfo</code>) sowie strukturiert im CII-XML (<code>ram:ShipToTradeParty</code>) ausgegeben.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lieferort (BG-13)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zielort eines physischen Warentransports bei Warenlieferungen (<code>EU_DISTANCE_SALE</code> / § 3c UStG). Maßgeblich für die Abgrenzung zwischen innergemeinschaftlicher B2B-Lieferung (Steuerkategorie <code>K</code>) und grenzüberschreitendem B2C-Fernverkauf (OSS).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One-Stop-Shop (OSS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EU-einheitliches Verfahren zur Abführung der Bestimmungsland-Umsatzsteuer bei grenzüberschreitenden B2C-Warenlieferungen (Fernverkauf) oberhalb der EU-weiten 10.000-EUR-Schwelle unter der deutschen USt-IdNr. des Ausstellers. Gilt nicht für Grundstücks- und Handwerksleistungen vor Ort im Ausland.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">PDF/A-3</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">PDF-Format für die Langzeitaufbewahrung, das weitere Dateien einbetten darf. Die E-Rechnung nutzt es, um das XML im sichtbaren PDF mitzuführen.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Rechnungsstatus</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Lebenszyklus eines Rechnungsbelegs: Vom unnummerierten, veränderlichen Entwurf (<code>DRAFT</code>) über die festgeschriebene, rechtsgültige Rechnung (<code>ISSUED</code>) bis zum Ausgleich (<code>PAID</code>) oder der Neutralisierung (<code>CANCELLED</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lebenszyklus eines Rechnungsbelegs: Vom unnummerierten, veränderlichen Entwurf (<code>DRAFT</code>) über die fachliche Prüfung (<code>IN_REVIEW</code>) und die festgeschriebene, unveränderbare Rechnung (<code>ISSUED</code>) bis zur Annullierung vor Festschreibung (<code>VOIDED</code>) oder der Neutralisierung durch Stornorechnung Typ 384 (<code>CANCELLED</code>). Zahlungseingänge verfolgt die Anwendung bewusst nicht.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Rechnungstyp 380</p></td>
@@ -1301,6 +1321,10 @@ Dieses Dokument dient als verbindliches Fachglossar für den geschäftlichen, re
 <td class="tableblock halign-left valign-top"><p class="tableblock">Einzelne Spesenausgabe oder Belegaufwendung im Rahmen einer Abrechnung (z. B. Hotelübernachtung, Fahrticket, Kilometergeld oder Nebenkosten).</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Privatkunde (B2C)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rechnungsempfänger der Empfängerart <strong>Privatperson</strong> (<code>CustomerType.CONSUMER</code>). Vor- und Nachname sowie E-Mail und Rechnungsanschrift sind Pflicht; USt-IdNr., Leitweg-ID, elektronische Kennungen (<code>BT-46</code>/<code>BT-47</code>/<code>BT-49</code>), B2B-Profil und IBAN sind ausgeblendet und unzulässig (die Oberfläche reduziert den Empfängerdialog von fünf auf drei Reiter; für <code>BT-10</code> gilt intern <code>PRIVATKUNDE</code>). Reverse Charge ist strikt gesperrt; der E-Mail-Versand erfolgt standardmäßig nur mit PDF (separater XML-Anhang optional).</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Privatkunden-Hinweis</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Hinweispflicht auf Rechnungen an Privatpersonen über die gesetzliche zweijährige Aufbewahrungspflicht sowie Information über Steuerermäßigungen für Handwerker- und haushaltsnahe Dienstleistungen.</p></td>
 </tr>
@@ -1403,8 +1427,8 @@ Dieses Dokument dient als verbindliches Fachglossar für den geschäftlichen, re
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 0.9.64-SNAPSHOT<br>
-Last updated 2026-11-07 19:35:25 UTC
+Version 0.9.80-SNAPSHOT<br>
+Last updated 2026-11-26 19:19:56 UTC
 </div>
 </div>
 </body>

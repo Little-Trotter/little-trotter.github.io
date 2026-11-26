@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 610" width="980" height="610" style="background:#FFFFFF;font-family:'Roboto', 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <text x="24" y="34" font-size="18" font-weight="700" fill="#202124">Private-Customer Recipient (CustomerType.CONSUMER) — End-to-End Architecture</text>
+  <text x="24" y="54" font-size="12" fill="#5F6368">Aggregate invariants, Vaadin 5→3 tab reduction, draft invoice rules, snapshot freeze on ISSUED, and PDF-first dispatch</text>
+
+  <!-- STAGE 1: Recipient Aggregate & DB -->
+  <rect x="24" y="76" width="292" height="236" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+  <rect x="24" y="76" width="292" height="36" rx="8" fill="#0D9488"/>
+  <rect x="24" y="102" width="292" height="10" fill="#0D9488"/>
+  <text x="38" y="99" font-size="12.5" font-weight="700" fill="#FFFFFF">1. Domain &amp; Persistence (Recipient)</text>
+
+  <text x="38" y="130" font-size="11" font-weight="700" fill="#115E59">Mandatory Consumer Fields:</text>
+  <text x="38" y="147" font-size="10.5" fill="#1E293B">• customerType = CONSUMER (integer code)</text>
+  <text x="38" y="163" font-size="10.5" fill="#1E293B">• name: First + Last Name (≥ 2 tokens)</text>
+  <text x="38" y="179" font-size="10.5" fill="#1E293B">• customerNumber, email, billingAddress</text>
+
+  <text x="38" y="202" font-size="11" font-weight="700" fill="#B91C1C">Cleared &amp; Prohibited (applyConsumerSpecifics):</text>
+  <text x="38" y="219" font-size="10.5" fill="#7F1D1D">• vatId = null, iban = null, contactPerson = null</text>
+  <text x="38" y="235" font-size="10.5" fill="#7F1D1D">• routingId: custom Leitweg-ID prohibited</text>
+  <text x="38" y="251" font-size="10.5" fill="#7F1D1D">• BT-46, BT-47, BT-49 (Peppol), b2bProfile = null</text>
+
+  <rect x="36" y="264" width="268" height="36" rx="4" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="46" y="280" font-size="10" font-weight="700" fill="#0F766E">Standing Consumer Defaults:</text>
+  <text x="46" y="294" font-size="10" fill="#334155">sendXmlAttachmentByDefault = false • RC = NEVER</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="316" y1="194" x2="342" y2="194" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- STAGE 2: UI Master Data (/recipients) -->
+  <rect x="346" y="76" width="288" height="236" rx="8" fill="#F8FAFC" stroke="#2D66B0" stroke-width="1.5"/>
+  <rect x="346" y="76" width="288" height="36" rx="8" fill="#2D66B0"/>
+  <rect x="346" y="102" width="288" height="10" fill="#2D66B0"/>
+  <text x="360" y="99" font-size="12.5" font-weight="700" fill="#FFFFFF">2. Master-Data UI (/recipients)</text>
+
+  <text x="360" y="130" font-size="11" font-weight="700" fill="#1E3A8A">Grid Search &amp; Filtering:</text>
+  <text x="360" y="147" font-size="10.5" fill="#1E293B">• Token AND/OR search: name, number, hash, city</text>
+  <text x="360" y="163" font-size="10.5" fill="#1E293B">• Type filter: ALL | BUSINESS | CONSUMER</text>
+  <text x="360" y="179" font-size="10.5" fill="#1E293B">• Row action: InvoiceCreateDialog (preselected)</text>
+
+  <text x="360" y="202" font-size="11" font-weight="700" fill="#1E3A8A">Dialog Adaptation (5 Tabs → 3 Tabs):</text>
+  <rect x="360" y="211" width="260" height="24" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="368" y="227" font-size="10" font-weight="700" fill="#1D4ED8">[ Identity ]  [ Address ]  [ Tax &amp; Legal ]</text>
+  <text x="360" y="251" font-size="10.5" fill="#64748B">• Hidden tabs: [ E-Invoice ], [ B2B Profile ]</text>
+  <text x="360" y="267" font-size="10.5" fill="#64748B">• Hidden fields: VAT ID + VIES button, IBAN</text>
+  <text x="360" y="283" font-size="10.5" fill="#0F766E">• Visible: sendXmlAttachmentByDefault checkbox</text>
+  <text x="360" y="299" font-size="10" fill="#475569">• Auto-reveal invalid tab on save (revealField)</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="634" y1="194" x2="660" y2="194" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- STAGE 3: Draft Invoice & Tax Rules -->
+  <rect x="664" y="76" width="292" height="236" rx="8" fill="#EFF6FF" stroke="#1A73E8" stroke-width="1.5"/>
+  <rect x="664" y="76" width="292" height="36" rx="8" fill="#1A73E8"/>
+  <rect x="664" y="102" width="292" height="10" fill="#1A73E8"/>
+  <text x="678" y="99" font-size="12.5" font-weight="700" fill="#FFFFFF">3. Invoice Draft &amp; Compliance</text>
+
+  <text x="678" y="130" font-size="11" font-weight="700" fill="#1E3A8A">InvoiceEntryPane &amp; PartyCard:</text>
+  <text x="678" y="147" font-size="10.5" fill="#1E293B">• E-Invoice tab &amp; guided banner hidden</text>
+  <text x="678" y="163" font-size="10.5" fill="#1E293B">• BT-10 = PRIVATKUNDE • reverseCharge = false</text>
+  <text x="678" y="179" font-size="10.5" fill="#1E293B">• sendXmlAttachment checkbox in header</text>
+  <text x="678" y="195" font-size="10.5" fill="#1E293B">• WorkSite (BG-15 / BT-70) open &amp; prefilled</text>
+
+  <text x="678" y="218" font-size="11" font-weight="700" fill="#1E3A8A">TaxSupplyType (4 Modes) &amp; Notice:</text>
+  <text x="678" y="235" font-size="10.5" fill="#1E293B">• DOMESTIC_GENERAL | ON_SITE_WORK_OR_ASSEMBLY</text>
+  <text x="678" y="251" font-size="10.5" fill="#1E293B">• EU_DISTANCE_SALE | EU_ELECTRONIC_SERVICES</text>
+  <text x="678" y="267" font-size="10.5" fill="#0F766E">• HANDWERK: auto 2-yr ConsumerNotePolicy</text>
+  <text x="678" y="283" font-size="10.5" fill="#B91C1C">• Gate: TAX.ON_SITE_B2C_REGISTRATION_REQUIRED</text>
+  <text x="678" y="299" font-size="10" fill="#475569">  blocks foreign property without local VAT ID</text>
+
+  <!-- Connector Stage 3 down to Stage 4 -->
+  <path d="M 810 312 L 810 338 L 245 338 L 245 362" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="455" y="332" font-size="10.5" font-weight="700" fill="#334155">Finalize (IN_REVIEW → ISSUED via SEND GenerationJob)</text>
+
+  <!-- STAGE 4: Snapshot Freeze -->
+  <rect x="24" y="366" width="442" height="218" rx="8" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.5"/>
+  <rect x="24" y="366" width="442" height="36" rx="8" fill="#CA8A04"/>
+  <rect x="24" y="392" width="442" height="10" fill="#CA8A04"/>
+  <text x="38" y="389" font-size="12.5" font-weight="700" fill="#FFFFFF">4. Immutable Snapshot Freeze &amp; Rendering (kotlin-xpdf)</text>
+
+  <text x="38" y="420" font-size="11" font-weight="700" fill="#854D0E">Frozen on InvoicePartySnapshot at → ISSUED:</text>
+  <text x="38" y="437" font-size="10.5" fill="#1E293B">• customerType = CONSUMER, billingAddress, buyerReference = PRIVATKUNDE</text>
+  <text x="38" y="453" font-size="10.5" fill="#1E293B">• workSiteAddress (BG-15), workSiteName (BT-70), consumerNote (BT-22)</text>
+  <text x="38" y="469" font-size="10.5" fill="#1E293B">• Seller DE VAT ID + foreign VAT registrations &amp; foreign tax numbers</text>
+
+  <rect x="38" y="484" width="414" height="84" rx="5" fill="#FFFFFF" stroke="#FDE047" stroke-width="1.2"/>
+  <text x="50" y="502" font-size="11" font-weight="700" fill="#854D0E">Typst DIN 5008 PDF &amp; Factur-X CII Output:</text>
+  <text x="50" y="519" font-size="10.5" fill="#334155">• pinfoBox: prints DE VAT ID + matching foreign VAT IDs on cross-border B2C</text>
+  <text x="50" y="535" font-size="10.5" fill="#334155">• invoiceInfo: up to 3 wrapped lines for Leistungsort (no ellipsis truncation)</text>
+  <text x="50" y="551" font-size="10.5" fill="#334155">• GiroCode EPC-QR + HINWEIS box; PDF-only fallback if XML prerequisites absent</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="466" y1="475" x2="508" y2="475" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- STAGE 5: Mail Dispatch & Archive -->
+  <rect x="512" y="366" width="444" height="218" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <rect x="512" y="366" width="444" height="36" rx="8" fill="#334155"/>
+  <rect x="512" y="392" width="444" height="10" fill="#334155"/>
+  <text x="526" y="389" font-size="12.5" font-weight="700" fill="#FFFFFF">5. Mail Gate, PDF-First Dispatch &amp; Archive Handover</text>
+
+  <text x="526" y="420" font-size="11" font-weight="700" fill="#0F172A">MailSendGate &amp; InvoiceMailAttachables:</text>
+  <text x="526" y="437" font-size="10.5" fill="#1E293B">• XML validation findings do NOT block CONSUMER mail dispatch</text>
+  <text x="526" y="453" font-size="10.5" fill="#1E293B">• Integrity / missing-PDF / reproduction guards remain strictly enforced</text>
+  <text x="526" y="469" font-size="10.5" fill="#0F766E">• Default mail attachment: PDF/A-3 only (contains embedded XML when valid)</text>
+  <text x="526" y="485" font-size="10.5" fill="#1E293B">• MailComposeView offers opt-in checkbox for separate XML attachment</text>
+
+  <rect x="526" y="500" width="416" height="68" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="538" y="518" font-size="11" font-weight="700" fill="#1E3A8A">Audit Trail, Storno &amp; Operator Archive (kotlin-email):</text>
+  <text x="538" y="535" font-size="10.5" fill="#334155">• SMTP journal copy to operator archive + Ed25519-signed &lt;journalId&gt;.tar.gz</text>
+  <text x="538" y="551" font-size="10.5" fill="#334155">• Type 384 cancellation preserves CONSUMER snapshot, WorkSite &amp; consumer note</text>
+</svg>
