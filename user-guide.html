@@ -52,13 +52,17 @@
     `;
     document.body.appendChild(link);
 
-    // Executive Brand Header Banner (A-Concept)
+    // Executive Brand Header Banner (Google Bauhaus — shared across all docs & canvases)
     if (!document.querySelector('.lt-brand-bar')) {
+      const rawRev = document.getElementById('revnumber')?.textContent || '';
+      const revClean = rawRev.replace(/^version\s+/i, '').replace(/,\s*$/, '').trim();
+      const revBadge = revClean ? `<span class="lt-brand-badge">v${revClean}</span>` : '';
+
       const brandBar = document.createElement('div');
       brandBar.className = 'lt-brand-bar';
       brandBar.innerHTML = `
         <div class="lt-brand-bar__inner">
-          <a href="index.html" class="lt-brand-bar__logo-link" title="Little Trotter Homepage">
+          <a href="index.html" class="lt-brand-bar__logo-link" title="Little Trotter Documentation Index">
             <img src="images/little-trotter-head-icon.svg" alt="Little Trotter Horse Head Icon" class="lt-brand-bar__icon" />
           </a>
           <div class="lt-brand-bar__text">
@@ -66,17 +70,72 @@
             <div class="lt-brand-bar__subtitle">X-Invoice</div>
           </div>
           <div class="lt-brand-bar__badges">
-            <span class="lt-brand-badge">v0.9.80-SNAPSHOT</span>
+            <a href="index.html" class="lt-brand-badge" title="Documentation Index">Docs Index</a>
+            ${revBadge}
             <span class="lt-brand-badge lt-brand-badge--preview">Developer Preview</span>
           </div>
         </div>
       `;
+
+      const currentFile = path.split('/').pop() || 'index.html';
+      const subnavItems = [
+        ['index.html', 'Hub'],
+        ['arc42-docs.html', 'arc42'],
+        ['test-strategy-and-lab.html', 'Test & Lab'],
+        ['user-guide.html', 'Praxishandbuch'],
+        ['betrieb-und-wirtschaftlichkeit.html', 'Betrieb & TCO'],
+        ['archivierung-und-uebergabe.html', 'Archivierung'],
+        ['architecture-inception-canvas.html', 'Inception Canvas'],
+        ['architecture-communication-canvas.html', 'Comm Canvas'],
+        ['architecture-glossary.html', 'Glossary'],
+        ['logs.html', 'Logs']
+      ];
+      const subnav = document.createElement('nav');
+      subnav.className = 'lt-subnav';
+      subnav.setAttribute('aria-label', 'Documentation sections');
+      subnav.innerHTML = `<div class="lt-subnav__inner">${subnavItems.map(([href, label]) => {
+        const active = currentFile === href;
+        return `<a href="${href}" class="lt-subnav__link${active ? ' is-active' : ''}"${active ? ' aria-current="page"' : ''}>${label}</a>`;
+      }).join('')}</div>`;
+
       const headerEl = document.getElementById('header') || document.body.firstChild;
       if (headerEl && headerEl.parentNode) {
         headerEl.parentNode.insertBefore(brandBar, headerEl);
+        headerEl.parentNode.insertBefore(subnav, headerEl);
       } else {
-        document.body.insertBefore(brandBar, document.body.firstChild);
+        document.body.insertBefore(subnav, document.body.firstChild);
+        document.body.insertBefore(brandBar, subnav);
       }
+    }
+
+    // Reading progress rule & Back-to-Top geometric button
+    if (!document.querySelector('.lt-reading-progress')) {
+      const progress = document.createElement('div');
+      progress.className = 'lt-reading-progress';
+      progress.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(progress);
+
+      const topBtn = document.createElement('button');
+      topBtn.type = 'button';
+      topBtn.className = 'lt-back-to-top';
+      topBtn.setAttribute('aria-label', 'Scroll back to top');
+      topBtn.setAttribute('title', 'Back to top');
+      topBtn.innerHTML = '&uarr;';
+      topBtn.addEventListener('click', () => {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+      document.body.appendChild(topBtn);
+
+      const updateScroll = () => {
+        const docEl = document.documentElement;
+        const max = docEl.scrollHeight - docEl.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        progress.style.width = `${pct.toFixed(1)}%`;
+        topBtn.classList.toggle('is-visible', window.scrollY > 360);
+      };
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
     }
   });
 </script>
@@ -134,6 +193,7 @@
     footer.innerHTML = `
       <div class="disclaimer-links">
         <a href="https://github.com/little-trotter" target="_blank" rel="noopener">&#169; 2026 little-trotter</a>
+        <a href="../index.html">Handbuch-Hub</a>
         <a href="index.html">Documentation Index</a>
       </div>
       <p class="disclaimer-note">
@@ -948,8 +1008,8 @@
 <h1>Little Trotter X-Invoice — Praxishandbuch</h1>
 <div class="details">
 <span id="author" class="author">Projektleitung (https://github.com/eifel42[eifel42])</span><br>
-<span id="revnumber">version 0.9.80-SNAPSHOT,</span>
-<span id="revdate">2026-11-26</span>
+<span id="revnumber">version 0.9.84-SNAPSHOT,</span>
+<span id="revdate">2026-12-01</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Inhaltsverzeichnis</div>
@@ -1007,9 +1067,12 @@
 <li><a href="#_rechnungen_ins_ausland">4.3. Rechnungen ins Ausland</a></li>
 <li><a href="#_leistungsort_baustelle_leistungsarten">4.4. Leistungsort, Baustellenadresse (BG-15) und Leistungsarten</a>
 <ul class="sectlevel3">
-<li><a href="#_zero_overhead_im_inland_vs_vier_leistungsarten_bei_auslandsbezug">4.4.1. Zero-Overhead im Inland vs. vier Leistungsarten bei Auslandsbezug</a></li>
-<li><a href="#_abweichender_leistungsort_objektname_bt_70_und_pdf_xml_ausgabe">4.4.2. Abweichender Leistungsort, Objektname (BT-70) und PDF-/XML-Ausgabe</a></li>
-<li><a href="#_praxisbeispiele_aus_dem_betriebsalltag_synthetische_daten">4.4.3. Praxisbeispiele aus dem Betriebsalltag (synthetische Daten)</a></li>
+<li><a href="#_gesetzliche_grundlagen_das_belegenheitsort_prinzip_bei_grundstücks_und_bauleistungen">4.4.1. Gesetzliche Grundlagen: Das Belegenheitsort-Prinzip bei Grundstücks- und Bauleistungen</a></li>
+<li><a href="#_standard_steuersätze_und_handhabung_im_dreiländereck_de_lu_be">4.4.2. Standard-Steuersätze und Handhabung im Dreiländereck (DE · LU · BE)</a></li>
+<li><a href="#_der_sonderfall_eigentümer_in_luxemburg_lu_objektbaustelle_in_belgien_be">4.4.3. Der Sonderfall: Eigentümer in Luxemburg (LU), Objekt/Baustelle in Belgien (BE)</a></li>
+<li><a href="#_zero_overhead_im_inland_vs_vier_leistungsarten_bei_auslandsbezug">4.4.4. Zero-Overhead im Inland vs. vier Leistungsarten bei Auslandsbezug</a></li>
+<li><a href="#_abweichender_leistungsort_objektname_bt_70_und_pdf_xml_ausgabe">4.4.5. Abweichender Leistungsort, Objektname (BT-70) und PDF-/XML-Ausgabe</a></li>
+<li><a href="#_praxisbeispiele_aus_dem_betriebsalltag_synthetische_daten">4.4.6. Praxisbeispiele aus dem Betriebsalltag (synthetische Daten)</a></li>
 </ul>
 </li>
 </ul>
@@ -1140,7 +1203,17 @@
 <li><a href="#_vertiefung_für_geschäftsführung_it_leitung">16.3. Vertiefung für Geschäftsführung und IT-Leitung</a></li>
 </ul>
 </li>
-<li><a href="#quellen">17. Quellen und Referenzen</a></li>
+<li><a href="#_anhang_praxis_musterrechnungen_leistungsort">17. Anhang: Praxis-Musterrechnungen (Inland, Leistungsort, EU &amp; Privatkunden)</a>
+<ul class="sectlevel2">
+<li><a href="#_musterrechnung_a_happy_path_de_b2b">17.1. Musterrechnung A: Inlandsauftrag mit abweichender Baustelle (DE → DE)</a></li>
+<li><a href="#_musterrechnung_b_baustelle_lu_auftraggeber_lu">17.2. Musterrechnung B: Baustelle in Luxemburg mit eigener LU-Registrierung (DE → LU)</a></li>
+<li><a href="#_musterrechnung_c_sonderfall_lu_be">17.3. Musterrechnung C: Privatkunde in Luxemburg, Baustelle in Belgien (B2C)</a></li>
+<li><a href="#_musterrechnung_d_b2b_crossborder_lu_de">17.4. Musterrechnung D: Auftraggeber in Luxemburg, Baustelle in Deutschland (B2B)</a></li>
+<li><a href="#_musterrechnung_e_dreieck_drittland_be">17.5. Musterrechnung E: Privatkunde in der Schweiz, Baustelle in Belgien (Englisch)</a></li>
+<li><a href="#_musterrechnung_f_b2b_eu_reverse_charge_ohne_auslands_ustid">17.6. Musterrechnung F: Allgemeine B2B-Dienstleistung im EU-Ausland ohne Auslands-USt-IdNr. (Reverse Charge)</a></li>
+<li><a href="#_musterrechnung_g_privatkundenrechnung_de_b2c">17.7. Musterrechnung G: Privatkunden-Rechnung im Inland (DE → DE, Handwerk)</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </div>
@@ -2039,6 +2112,18 @@ Privathaushalte können Handwerkerleistungen für Renovierungs-, Erhaltungs- und
 </li>
 </ul>
 </div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tipp</div>
+</td>
+<td class="content">
+Eine vollständige Privatkunden-Rechnung im Inland mit getrennt ausgewiesenen Arbeits-, Material- und Anfahrtskosten sowie dem Privatkunden-Hinweis finden Sie im Anhang unter <a href="#_musterrechnung_g_privatkundenrechnung_de_b2c">Musterrechnung G</a> (<a href="pdfs/musterrechnung-g-de-de-b2c.pdf" target="_blank" rel="noopener">Original-PDF herunterladen</a>).
+</td>
+</tr>
+</table>
+</div>
 </div>
 <div class="sect3">
 <h4 id="_privatkundenrechnungen_versand_mit_pdf_und_optionalem_xml"><a class="anchor" href="#_privatkundenrechnungen_versand_mit_pdf_und_optionalem_xml"></a><a class="link" href="#_privatkundenrechnungen_versand_mit_pdf_und_optionalem_xml">4.2.6. Privatkundenrechnungen: Versand mit PDF und optionalem XML</a></h4>
@@ -2133,7 +2218,130 @@ Privathaushalte können Handwerkerleistungen für Renovierungs-, Erhaltungs- und
 <div class="title">Abbildung 12. Entscheidungsbaum: Leistungsart, Leistungsort (BG-15 / BG-13) und steuerliche Behandlung</div>
 </div>
 <div class="sect3">
-<h4 id="_zero_overhead_im_inland_vs_vier_leistungsarten_bei_auslandsbezug"><a class="anchor" href="#_zero_overhead_im_inland_vs_vier_leistungsarten_bei_auslandsbezug"></a><a class="link" href="#_zero_overhead_im_inland_vs_vier_leistungsarten_bei_auslandsbezug">4.4.1. Zero-Overhead im Inland vs. vier Leistungsarten bei Auslandsbezug</a></h4>
+<h4 id="_gesetzliche_grundlagen_das_belegenheitsort_prinzip_bei_grundstücks_und_bauleistungen"><a class="anchor" href="#_gesetzliche_grundlagen_das_belegenheitsort_prinzip_bei_grundstücks_und_bauleistungen"></a><a class="link" href="#_gesetzliche_grundlagen_das_belegenheitsort_prinzip_bei_grundstücks_und_bauleistungen">4.4.1. Gesetzliche Grundlagen: Das Belegenheitsort-Prinzip bei Grundstücks- und Bauleistungen</a></h4>
+<div class="paragraph">
+<p>Bei Werkleistungen, Montagen, Handwerkerleistungen, Bauarbeiten sowie architekturspezifischen Planungsleistungen an Immobilien greift europaweit ein striktes Sonderregime: das <strong>Prinzip des Belegenheitsortes</strong> (<strong>Locus rei sitae</strong>).</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Wichtig</div>
+</td>
+<td class="content">
+<div class="paragraph">
+<div class="title">Vorrang des Belegenheitsortes vor Sitz- und Empfängerort</div>
+<p>Nach <strong>Art. 47 der EU-Mehrwertsteuersystemrichtlinie (MwStSystRL)</strong>, <strong>§ 3a Abs. 3 Nr. 1 deutsches UStG</strong>, <strong>Art. 17 des luxemburgischen Mehrwertsteuergesetzes (Loi TVA)</strong> sowie <strong>Art. 21 § 3 des belgischen Mehrwertsteuergesetzbuches (W.BTW / Code TVA)</strong> gilt für jede Leistung im Zusammenhang mit einem Grundstück ausnahmslos der Ort, an dem das Grundstück oder das Bauwerk gelegen ist.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Weder der Sitz des leistenden Handwerksbetriebs (Erbringerort) noch der Sitz oder Wohnsitz des Auftraggebers (Empfängerort) beeinflussen den steuerlichen Leistungsort.</p>
+</li>
+<li>
+<p><strong>Kein One-Stop-Shop (OSS)</strong>: Das vereinfachte EU-Fernverkaufs- und Dienstleistungsportal (OSS) ist für Arbeiten an unbeweglichen Gegenständen, Werklieferungen und Bauleistungen <strong>gesetzlich ausgeschlossen</strong>. Eine Versteuerung über die deutsche OSS-Meldung ist unzulässig und entfaltet im Belegenheitsstaat keinerlei befreiende Wirkung.</p>
+</li>
+<li>
+<p><strong>Notwendigkeit lokaler Registrierung oder Reverse Charge</strong>: Liegt die Baustelle in einem anderen EU-Mitgliedstaat, muss die Abrechnung zwingend nach dem Umsatzsteuerrecht des Belegenheitsstaates erfolgen. Bei B2C-Geschäften erfordert dies zwingend eine steuerliche Registrierung des ausführenden Betriebs im Baustellenland (z. B. luxemburgische oder belgische USt-IdNr.).</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_standard_steuersätze_und_handhabung_im_dreiländereck_de_lu_be"><a class="anchor" href="#_standard_steuersätze_und_handhabung_im_dreiländereck_de_lu_be"></a><a class="link" href="#_standard_steuersätze_und_handhabung_im_dreiländereck_de_lu_be">4.4.2. Standard-Steuersätze und Handhabung im Dreiländereck (DE · LU · BE)</a></h4>
+<div class="paragraph">
+<p>Um maximale Übersichtlichkeit und Praxisnähe bei der Belegprüfung und in automatisierten Tests zu gewährleisten, arbeitet Little Trotter bei Vor-Ort-Leistungen (Baustelle / Grundstück) durchgängig mit dem jeweiligen nationalen <strong>Standard-Steuersatz des Belegenheitslandes</strong> (Kategorie <code>S</code>):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Baustelle in Deutschland (DE)</strong>: Reguläre deutsche Umsatzsteuer von <strong>19 %</strong> (Kategorie <code>S</code>).</p>
+</li>
+<li>
+<p><strong>Baustelle in Luxemburg (LU)</strong>: Reguläre luxemburgische Mehrwertsteuer (TVA normale) von <strong>17 %</strong> (Kategorie <code>S</code>).</p>
+</li>
+<li>
+<p><strong>Baustelle in Belgien (BE)</strong>: Reguläre belgische Mehrwertsteuer (TVA normale) von <strong>21 %</strong> (Kategorie <code>S</code>).</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Hinweis</div>
+</td>
+<td class="content">
+<div class="ulist">
+<div class="title">Praxisregel für Tests und Betriebsalltag</div>
+<ul>
+<li>
+<p><strong>Standardfall</strong>: Die Abrechnung erfolgt am Belegenheitsort stets mit dem vollen nationalen Standardsteuersatz des Belegenheitsstaates (DE: 19 %, LU: 17 %, BE: 21 %).</p>
+</li>
+<li>
+<p><strong>Kein EU-Reverse-Charge im Inland</strong>: Im regulären inländischen Geschäftsverkehr (<code>DE → DE</code>) sowie bei Baustellen in Deutschland für Privatkunden und branchenfremde Unternehmen erfolgt die Abrechnung stets mit deutscher Umsatzsteuer (19 %); inländische Subunternehmer-Bauleistungen an Bauleistende nach § 13b Abs. 2 Nr. 4 UStG (<code>USt 1 TG</code>) sind gesonderte Ausnahmefälle außerhalb der Standardbeispiele.</p>
+</li>
+<li>
+<p><strong>Sonderregeln und ermäßigte Steuersätze</strong>: Länderspezifische Sonderregelungen (wie der ermäßigte Satz von 7 % in Deutschland, die luxemburgische 3-%-Wohnraumförderung oder der belgische 6-%-Altbausatz) können bei Bedarf in den Referenzdaten konfiguriert werden. Um Verwirrung zu vermeiden, greifen die Standardbeispiele und Basistests jedoch einheitlich auf den jeweiligen nationalen Standardsteuersatz zurück; Sonderregeln werden ausschließlich bei gezielter praktischer Testanforderung herangezogen.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_der_sonderfall_eigentümer_in_luxemburg_lu_objektbaustelle_in_belgien_be"><a class="anchor" href="#_der_sonderfall_eigentümer_in_luxemburg_lu_objektbaustelle_in_belgien_be"></a><a class="link" href="#_der_sonderfall_eigentümer_in_luxemburg_lu_objektbaustelle_in_belgien_be">4.4.3. Der Sonderfall: Eigentümer in Luxemburg (LU), Objekt/Baustelle in Belgien (BE)</a></h4>
+<div class="paragraph">
+<p>Eine typische Konstellation im Grenzgebiet ist der luxemburgische Immobilieneigentümer (z. B. Wohnsitz in Luxemburg-Stadt), der eine Liegenschaft in Belgien (z. B. Spa, Malmedy, St. Vith) durch einen Handwerksbetrieb sanieren lässt:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Bestimmung des Leistungsorts</strong>: Da sich das Bauwerk in Belgien befindet, liegt der steuerliche Leistungsort nach Art. 47 MwStSystRL / Art. 21 § 3 W.BTW zwingend in <strong>Belgien</strong>.</p>
+</li>
+<li>
+<p><strong>Steuerliche Pflicht</strong>: Auf der Rechnung kommt zwingend die <strong>belgische Mehrwertsteuer (TVA / BTW)</strong> zum Tragen! Weder deutsche USt noch luxemburgische TVA dürfen berechnet werden (Verbot nach § 14c UStG / Art. 203 MwStSystRL).</p>
+</li>
+<li>
+<p><strong>Anzuwendender Steuersatz</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Als Standardsteuersatz wird der reguläre belgische Mehrwertsteuersatz von <strong>21 %</strong> ausgewiesen (Kategorie <code>S</code>).</p>
+</li>
+<li>
+<p>Belgische Sonderregeln (wie der ermäßigte Satz von 6 % für private Altbauten älter als 10 Jahre mit Kunden-Attest) greifen nur auf gesonderte praktische Testanforderung.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Ausweispflicht auf der Rechnung</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Der leistende Handwerksbetrieb muss über eine <strong>belgische Umsatzsteuer-Identifikationsnummer</strong> (<code>BE 0&#8230;&#8203;</code>) verfügen und diese als Aussteller-USt-IdNr. angeben.</p>
+</li>
+<li>
+<p>Der abweichende Leistungsort in Belgien muss transparent im Belegkopf (<code>invoiceInfo</code>) sowie im Datensatz (<code>BG-15</code> / <code>BT-70</code>) ausgewiesen werden.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Gefahr von Falschabrechnungen</strong>: Weist der Betrieb irrtümlich deutsche oder luxemburgische Steuer aus, schuldet er diesen Betrag nach § 14c UStG / Art. 203 MwStSystRL unberechtigt dem deutschen bzw. luxemburgischen Fiskus. Gleichzeitig fordert der belgische Fiskus die belgische Mehrwertsteuer (21 %) am Belegenheitsort nach.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_zero_overhead_im_inland_vs_vier_leistungsarten_bei_auslandsbezug"><a class="anchor" href="#_zero_overhead_im_inland_vs_vier_leistungsarten_bei_auslandsbezug"></a><a class="link" href="#_zero_overhead_im_inland_vs_vier_leistungsarten_bei_auslandsbezug">4.4.4. Zero-Overhead im Inland vs. vier Leistungsarten bei Auslandsbezug</a></h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2162,7 +2370,7 @@ Privathaushalte können Handwerkerleistungen für Renovierungs-, Erhaltungs- und
 </div>
 </div>
 <div class="sect3">
-<h4 id="_abweichender_leistungsort_objektname_bt_70_und_pdf_xml_ausgabe"><a class="anchor" href="#_abweichender_leistungsort_objektname_bt_70_und_pdf_xml_ausgabe"></a><a class="link" href="#_abweichender_leistungsort_objektname_bt_70_und_pdf_xml_ausgabe">4.4.2. Abweichender Leistungsort, Objektname (BT-70) und PDF-/XML-Ausgabe</a></h4>
+<h4 id="_abweichender_leistungsort_objektname_bt_70_und_pdf_xml_ausgabe"><a class="anchor" href="#_abweichender_leistungsort_objektname_bt_70_und_pdf_xml_ausgabe"></a><a class="link" href="#_abweichender_leistungsort_objektname_bt_70_und_pdf_xml_ausgabe">4.4.5. Abweichender Leistungsort, Objektname (BT-70) und PDF-/XML-Ausgabe</a></h4>
 <div class="paragraph">
 <p>Im direkt sichtbaren Abschnitt <strong>Baustelle</strong> (Branchenprofil <strong>Handwerk</strong>) bzw. <strong>Leistungsort</strong> (<strong>Handel</strong> / <strong>Beratung</strong>) erfassen Sie bei B2B und B2C einheitlich den Einsatzort:</p>
 </div>
@@ -2190,7 +2398,7 @@ Privathaushalte können Handwerkerleistungen für Renovierungs-, Erhaltungs- und
 </div>
 </div>
 <div class="sect3">
-<h4 id="_praxisbeispiele_aus_dem_betriebsalltag_synthetische_daten"><a class="anchor" href="#_praxisbeispiele_aus_dem_betriebsalltag_synthetische_daten"></a><a class="link" href="#_praxisbeispiele_aus_dem_betriebsalltag_synthetische_daten">4.4.3. Praxisbeispiele aus dem Betriebsalltag (synthetische Daten)</a></h4>
+<h4 id="_praxisbeispiele_aus_dem_betriebsalltag_synthetische_daten"><a class="anchor" href="#_praxisbeispiele_aus_dem_betriebsalltag_synthetische_daten"></a><a class="link" href="#_praxisbeispiele_aus_dem_betriebsalltag_synthetische_daten">4.4.6. Praxisbeispiele aus dem Betriebsalltag (synthetische Daten)</a></h4>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 22.2222%;">
@@ -2235,7 +2443,16 @@ BG-15 = Lüttich (BE)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Prüfmeldung verhindert das Ausstellen, bis eine belgische USt-IdNr. im Ausstellerprofil gepflegt und gewählt ist.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>4. B2C-Warenlieferung über 10.000-€-Schwelle (OSS)</strong><br>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>4. Eigentümer in LU, Baustelle in Belgien (BE)</strong><br>
+<strong>Jean-Luc Schmit</strong> (Luxemburg) lässt sein <strong>Chalet Ardennes</strong> (Malmedy, BE) sanieren</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Montage vor Ort</code>,<br>
+BG-15 = Malmedy (BE),<br>
+BT-70 = <strong>Chalet Ardennes</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">21 % belgische Standard-TVA am Belegenheitsort (Belgien). Keine DE- oder LU-USt! (Sonderregeln nur bei explizitem Testbedarf).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Aussteller rechnet unter eigener <code>BE&#8230;&#8203;</code>-USt-IdNr. ab; dreizeiliger Leistungsort im PDF; vollständige Musterrechnung im <a href="#_musterrechnung_c_sonderfall_lu_be">Anhang (Musterrechnung C)</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>5. B2C-Warenlieferung über 10.000-€-Schwelle (OSS)</strong><br>
 Privatkunde in Luxemburg bestellt Werkbank; Jahresumsatz EU &gt; 10.000 €</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>EU-Warenversand (Fernverkauf)</code>,<br>
 Lieferort = Luxemburg (BG-13)</p></td>
@@ -2243,16 +2460,28 @@ Lieferort = Luxemburg (BG-13)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Abrechnung unter deutscher <code>DE&#8230;&#8203;</code>-USt-IdNr. mit LU-Steuersatz auf den Positionen; E-Mail-Versand als PDF.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>5. B2B-Montage im Werk 2 (Inland)</strong><br>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>6. B2B-Montage im Werk 2 (Inland)</strong><br>
 <strong>Nordbau GmbH</strong> (Hauptsitz Köln) beauftragt Montage in <strong>Werk 2</strong>, Industriepark 7, 56070 Koblenz</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Montage vor Ort</code>,<br>
 BG-15 = Koblenz,<br>
 BT-70 = <strong>Nordbau GmbH c/o Werk 2</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">19 % DE-USt</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Vollständiger dreizeiliger <code>Leistungsort</code> im PDF ohne <code>…</code>-Kürzung; E-Mail-Versand mit PDF und XML.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vollständiger dreizeiliger <code>Leistungsort</code> im PDF ohne <code>…</code>-Kürzung; E-Mail-Versand mit PDF und XML; siehe auch <a href="#_musterrechnung_a_happy_path_de_b2b">Musterrechnung A</a>.</p></td>
 </tr>
 </tbody>
 </table>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tipp</div>
+</td>
+<td class="content">
+Detaillierte visualisierte Belegbeispiele mit allen Kopf- und Fußdaten, Steuerausweisen, Rechnungsaufschlüsselungen und XML-Mappings finden Sie im Kapitel <a href="#_anhang_praxis_musterrechnungen_leistungsort">Anhang: Praxis-Musterrechnungen (Inland, Leistungsort, EU &amp; Privatkunden)</a>.
+</td>
+</tr>
+</table>
+</div>
 </div>
 </div>
 </div>
@@ -3659,7 +3888,7 @@ Gewährleistet den technischen Manipulationsausschluss für Systemprüfungen.</p
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>{{senderName}}</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Eigener Unternehmensname</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Zils Metallbau &amp; Planungs GmbH</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Eifel Metallbau &amp; Planungs GmbH</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>{{iban}}</code></p></td>
@@ -3794,7 +4023,7 @@ Mit freundlichen Grüßen
 <div class="ulist">
 <ul>
 <li>
-<p><strong>E-Mail-Betreff</strong>: <code>Rechnung RE-2026-0118 von Zils Metallbau &amp; Planungs GmbH</code></p>
+<p><strong>E-Mail-Betreff</strong>: <code>Rechnung RE-2026-0118 von Eifel Metallbau &amp; Planungs GmbH</code></p>
 </li>
 <li>
 <p><strong>Nachrichtentext</strong>:</p>
@@ -3815,7 +4044,7 @@ Bitte überweisen Sie den Betrag bis zum 22.10.2026 auf unser angegebenes Gesch�
 Das beigefügte Rechnungsdokument entspricht dem Standard Factur-X / ZUGFeRD und enthält die maschinenlesbaren Rechnungsdaten zur direkten Übernahme in Ihre Finanzbuchhaltung.
 
 Mit freundlichen Grüßen
-Zils Metallbau &amp; Planungs GmbH</pre>
+Eifel Metallbau &amp; Planungs GmbH</pre>
 </div>
 </div>
 <div class="ulist">
@@ -3866,7 +4095,7 @@ Sincerely,
 <div class="ulist">
 <ul>
 <li>
-<p><strong>E-Mail-Betreff</strong>: <code>Invoice INV-2026-0045 from Zils Engineering Solutions</code></p>
+<p><strong>E-Mail-Betreff</strong>: <code>Invoice INV-2026-0045 from Eifel Engineering Solutions</code></p>
 </li>
 <li>
 <p><strong>Nachrichtentext</strong>:</p>
@@ -3889,7 +4118,7 @@ This electronic invoice complies with the European standard EN 16931 and contain
 Notice: Intra-Community supply of services / Reverse Charge mechanism applies. VAT to be accounted for by the recipient.
 
 Sincerely,
-Zils Engineering Solutions</pre>
+Eifel Engineering Solutions</pre>
 </div>
 </div>
 <div class="ulist">
@@ -3939,7 +4168,7 @@ Zils Engineering Solutions</pre>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Nachrichten-ID (Message-ID)</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;<a href="mailto:20261008104812.lt-mail.0118@smtp.zils-metallbau.de">20261008104812.lt-mail.0118@smtp.zils-metallbau.de</a>&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;<a href="mailto:20261008104812.lt-mail.0118@smtp.eifel">20261008104812.lt-mail.0118@smtp.eifel</a>-metallbau.example&gt;</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Prüfsumme (.eml)</strong></p></td>
@@ -4345,8 +4574,311 @@ In einer reinen Basiskonfiguration existieren mindestens vier primäre Instanzen
 </div>
 </div>
 <div class="sect1">
-<h2 id="quellen"><a class="anchor" href="#quellen"></a><a class="link" href="#quellen">17. Quellen und Referenzen</a></h2>
+<h2 id="_anhang_praxis_musterrechnungen_leistungsort"><a class="anchor" href="#_anhang_praxis_musterrechnungen_leistungsort"></a><a class="link" href="#_anhang_praxis_musterrechnungen_leistungsort">17. Anhang: Praxis-Musterrechnungen (Inland, Leistungsort, EU &amp; Privatkunden)</a></h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>Die sieben folgenden Belege wurden direkt mit Little Trotter erzeugt (PDF/A-3b inkl. GiroCode) und zeigen anhand realitätsnaher, synthetischer Beispiele aus der Großregion, wie fertige Rechnungen aussehen — vom klassischen B2B-Inlandsauftrag über Baustellen in Luxemburg und Belgien, eine englischsprachige Rechnung an einen Schweizer Privatkunden und eine Netto-Rechnung im Reverse-Charge-Verfahren ohne ausländische Aussteller-USt-IdNr. bis hin zur typischen Privatkunden-Rechnung im Inland mit Handwerker-Hinweis.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Hinweis</div>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Die Beispiele zeigen ausschließlich die Darstellung und Ausgabe in Little Trotter (PDF und E-Rechnung). Sie ersetzen keine steuerliche Beratung — welche Steuerregel oder Registrierung im Einzelfall gilt, klären Sie bitte mit Ihrer Steuerberatung.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><a href="pdfs/user-guide-musterrechnungen.pdf" target="_blank" rel="noopener">Alle sieben Musterrechnungen als Sammel-PDF herunterladen (7 Seiten, PDF/A-3b)</a></p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 30%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Beleg</th>
+<th class="tableblock halign-left valign-top">Konstellation</th>
+<th class="tableblock halign-left valign-top">Leistungsort</th>
+<th class="tableblock halign-left valign-top">Steuer &amp; Kennungen</th>
+<th class="tableblock halign-left valign-top">Original-PDF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_musterrechnung_a_happy_path_de_b2b">A</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inland B2B (DE → DE)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wittlich (DE)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19 % · DE-USt-IdNr. + St.-Nr.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pdfs/musterrechnung-a-de-de-b2b.pdf" target="_blank" rel="noopener">PDF A</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_musterrechnung_b_baustelle_lu_auftraggeber_lu">B</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Baustelle Luxemburg B2B (DE → LU)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Esch-sur-Alzette (LU)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">17 % · LU-TVA + Matricule + DE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pdfs/musterrechnung-b-lu-lu-b2b.pdf" target="_blank" rel="noopener">PDF B</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_musterrechnung_c_sonderfall_lu_be">C</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Privatkunde LU, Baustelle BE (B2C)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Malmedy (BE)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">21 % · BE-BTW/TVA + DE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pdfs/musterrechnung-c-lu-be-b2c.pdf" target="_blank" rel="noopener">PDF C</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_musterrechnung_d_b2b_crossborder_lu_de">D</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auftraggeber LU, Baustelle DE (B2B)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Trier (DE)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19 % · nur DE-Kennungen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pdfs/musterrechnung-d-lu-de-b2b.pdf" target="_blank" rel="noopener">PDF D</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_musterrechnung_e_dreieck_drittland_be">E</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Privatkunde CH, Baustelle BE (B2C, Englisch)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stavelot / Spa (BE)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">21 % · BE-BTW/TVA + DE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pdfs/musterrechnung-e-ch-be-b2c.pdf" target="_blank" rel="noopener">PDF E</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_musterrechnung_f_b2b_eu_reverse_charge_ohne_auslands_ustid">F</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EU-Ausland B2B-Dienstleistung (DE → BE)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Empfängersitz Eupen (BE)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0 % (Reverse Charge) · nur DE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pdfs/musterrechnung-f-de-be-b2b-rc.pdf" target="_blank" rel="noopener">PDF F</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_musterrechnung_g_privatkundenrechnung_de_b2c">G</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Privatkunden-Rechnung Inland (DE → DE, B2C)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wohnanschrift (DE)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19 % · DE + Privatkunden-Hinweis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pdfs/musterrechnung-g-de-de-b2c.pdf" target="_blank" rel="noopener">PDF G</a></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tipp</div>
+</td>
+<td class="content">
+In jedem Beleg stehen die deutsche USt-IdNr. (<code>DE…</code>) und die deutsche Steuernummer (<code>St.-Nr.</code>) im rechten Infoblock. Kommt eine ausländische Registrierung hinzu, erscheinen zusätzlich die dortige USt-IdNr. (z. B. <code>TVA</code> oder <code>BTW/TVA</code>) und — falls sie eine eigene Nummer ist — die nationale Steuernummer (in Luxemburg die <code>Matricule</code>; in Belgien entspricht die 10-stellige <code>KBO/BCE</code> der Ziffernfolge der <code>BE</code>-USt-IdNr. und wird daher nicht doppelt gedruckt).
+</td>
+</tr>
+</table>
+</div>
+<hr>
+<div class="sect2">
+<h3 id="_musterrechnung_a_happy_path_de_b2b"><a class="anchor" href="#_musterrechnung_a_happy_path_de_b2b"></a><a class="link" href="#_musterrechnung_a_happy_path_de_b2b">17.1. Musterrechnung A: Inlandsauftrag mit abweichender Baustelle (DE → DE)</a></h3>
+<div class="paragraph">
+<p>Die <strong>Eifel GaLaBau &amp; Außenanlagen GmbH</strong> aus Trier rechnet Pflaster-, Zaun- und Erdarbeiten für die <strong>Mosel Gewerbepark GmbH</strong> in Wittlich ab. Da die Baustelle (<strong>Logistikzentrum Halle 3</strong>, Industriestraße 12) von der Rechnungsanschrift abweicht, erscheint sie vollständig und ohne Kürzung als dreizeiliger Leistungsort in der Info-Box rechts oben. Alle drei Positionen laufen regulär mit 19 % Umsatzsteuer (Bruttobetrag 38.318,00 €).</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/user-guide/musterrechnung-a.png" alt="Musterrechnung A (RE-2026-10482): Eifel GaLaBau &amp; Außenanlagen GmbH an Mosel Gewerbepark GmbH, Leistungsort Logistikzentrum Halle 3 in Wittlich, 19 % deutsche USt, Brutto 38.318,00 EUR" width="90%">
+</div>
+<div class="title">Abbildung 35. Musterrechnung A (<code>RE-2026-10482</code>) — <a href="pdfs/musterrechnung-a-de-de-b2b.pdf" target="_blank" rel="noopener">Original-PDF herunterladen</a></div>
+</div>
+<details>
+<summary class="title">Technische Details (ZUGFeRD / Factur-X-XML)</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Steuerregel <code>DE_STANDARD_19</code> (<code>ram:CategoryCode</code> = <code>S</code>, <code>ram:RateApplicablePercent</code> = <code>19.00</code>).</p>
+</li>
+<li>
+<p>Leistungsort in <code>BG-15</code> / <code>BT-70</code>: <code>ram:ShipToTradeParty/ram:Name</code> = <code>Logistikzentrum Halle 3</code>, <code>ram:PostalTradeAddress</code> = <code>Industriestraße 12</code>, <code>54516</code>, <code>Wittlich</code>, <code>DE</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_musterrechnung_b_baustelle_lu_auftraggeber_lu"><a class="anchor" href="#_musterrechnung_b_baustelle_lu_auftraggeber_lu"></a><a class="link" href="#_musterrechnung_b_baustelle_lu_auftraggeber_lu">17.2. Musterrechnung B: Baustelle in Luxemburg mit eigener LU-Registrierung (DE → LU)</a></h3>
+<div class="paragraph">
+<p>Die <strong>Trierer Ausbau &amp; Haustechnik GmbH</strong> führt Lüftungs-, Heizungs- und Sanitärarbeiten an der <strong>Résidence Belval Plaza</strong> in Esch-sur-Alzette für einen Bauträger mit Sitz in Luxemburg-Stadt aus. Im rechten Infoblock stehen neben der deutschen USt-IdNr. und Steuernummer prominent die luxemburgische <code>TVA</code> (<code>LU28945612</code>) und die <code>Matricule</code> (<code>2018 1234 567</code>); die Baustelle in Esch-sur-Alzette ist klar von der Empfängeradresse getrennt. Abgerechnet wird mit dem luxemburgischen Regelsatz von 17 % (Bruttobetrag 31.122,00 €).</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/user-guide/musterrechnung-b.png" alt="Musterrechnung B (FA-LU-2026-059): Trierer Ausbau &amp; Haustechnik GmbH an Immobilière du Centre S.à r.l., Leistungsort Résidence Belval Plaza in Esch-sur-Alzette (LU), 17 % TVA unter LU28945612, Brutto 31.122,00 EUR" width="90%">
+</div>
+<div class="title">Abbildung 36. Musterrechnung B (<code>FA-LU-2026-059</code>) — <a href="pdfs/musterrechnung-b-lu-lu-b2b.pdf" target="_blank" rel="noopener">Original-PDF herunterladen</a></div>
+</div>
+<details>
+<summary class="title">Technische Details (ZUGFeRD / Factur-X-XML)</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Steuerregel <code>LU_STANDARD_17</code> (<code>CategoryCode</code> = <code>S</code>, 17,00 % in <code>BG-23</code>).</p>
+</li>
+<li>
+<p>Aussteller-Kennung in <code>ram:SellerTradeParty/ram:SpecifiedTaxRegistration</code>: <code>LU28945612</code> (<code>schemeID='VA'</code>) und <code>2018 1234 567</code> (<code>schemeID='FC'</code>).</p>
+</li>
+<li>
+<p>Abweichender Leistungsort <code>BG-15</code> in Esch-sur-Alzette (<code>LU</code>), getrennt von der Rechnungsadresse in Luxemburg-Stadt.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_musterrechnung_c_sonderfall_lu_be"><a class="anchor" href="#_musterrechnung_c_sonderfall_lu_be"></a><a class="link" href="#_musterrechnung_c_sonderfall_lu_be">17.3. Musterrechnung C: Privatkunde in Luxemburg, Baustelle in Belgien (B2C)</a></h3>
+<div class="paragraph">
+<p>Ein Privatkunde mit Wohnsitz in Luxemburg-Stadt lässt sein Ferienhaus <strong>Chalet Ardennes</strong> im belgischen Malmedy von der <strong>Eifel Handwerksmeister Schmitz &amp; Partner mbB</strong> (Prüm) neu eindecken und um einen Carport erweitern. Obwohl Empfänger (<code>LU</code>), Aussteller (<code>DE</code>) und Baustelle (<code>BE</code>) in drei verschiedenen Ländern liegen, bleibt der Beleg auf einer Seite übersichtlich: Im Kopfbereich stehen die deutsche <code>USt-ID</code>, die belgische <code>BTW/TVA</code> (<code>BE0987654321</code>) und die deutsche <code>St.-Nr.</code> direkt untereinander; berechnet werden 21 % (Bruttobetrag 20.933,00 €).</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/user-guide/musterrechnung-c.png" alt="Musterrechnung C (BE-2026-0814): Eifel Handwerksmeister Schmitz &amp; Partner mbB an Jean-Luc Schmit (Privatkunde LU), Leistungsort Chalet Ardennes in Malmedy (BE), 21 % TVA unter BE0987654321, Brutto 20.933,00 EUR" width="90%">
+</div>
+<div class="title">Abbildung 37. Musterrechnung C (<code>BE-2026-0814</code>) — <a href="pdfs/musterrechnung-c-lu-be-b2c.pdf" target="_blank" rel="noopener">Original-PDF herunterladen</a></div>
+</div>
+<details>
+<summary class="title">Technische Details (ZUGFeRD / Factur-X-XML)</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Steuerregel <code>BE_STANDARD_21</code> (<code>CategoryCode</code> = <code>S</code>, 21,00 %).</p>
+</li>
+<li>
+<p><code>ram:SellerTradeParty</code> mit <code>BE0987654321</code>; <code>ram:BuyerTradeParty</code> mit Wohnanschrift in <code>LU</code> ohne USt-IdNr. (Privatkunde).</p>
+</li>
+<li>
+<p>Leistungsort <code>BG-15</code> in Malmedy (<code>BE</code>), Objektname <code>Chalet Ardennes</code> (<code>BT-70</code>).</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_musterrechnung_d_b2b_crossborder_lu_de"><a class="anchor" href="#_musterrechnung_d_b2b_crossborder_lu_de"></a><a class="link" href="#_musterrechnung_d_b2b_crossborder_lu_de">17.4. Musterrechnung D: Auftraggeber in Luxemburg, Baustelle in Deutschland (B2B)</a></h3>
+<div class="paragraph">
+<p>Die luxemburgische <strong>Luxembourg Construction Development S.A.</strong> beauftragt das <strong>Bauunternehmen Südeifel GmbH</strong> (Bitburg) mit Rohbauarbeiten an einem Mehrfamilienhaus in Trier. Die Rechnungsanschrift liegt im Ausland (<code>LUXEMBURG</code>), der Leistungsort (<strong>Neubau Mehrfamilienhaus Porta</strong>, Kaiserstraße 44, Trier) jedoch im Inland. Der Beleg kommt daher allein mit der deutschen USt-IdNr. und Steuernummer aus und weist regulär 19 % deutsche Umsatzsteuer aus (Bruttobetrag 53.550,00 €).</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/user-guide/musterrechnung-d.png" alt="Musterrechnung D (RE-DE-2026-441): Bauunternehmen Südeifel GmbH an Luxembourg Construction Development S.A. (LU), Leistungsort Neubau Mehrfamilienhaus Porta in Trier (DE), 19 % deutsche USt, Brutto 53.550,00 EUR" width="90%">
+</div>
+<div class="title">Abbildung 38. Musterrechnung D (<code>RE-DE-2026-441</code>) — <a href="pdfs/musterrechnung-d-lu-de-b2b.pdf" target="_blank" rel="noopener">Original-PDF herunterladen</a></div>
+</div>
+<details>
+<summary class="title">Technische Details (ZUGFeRD / Factur-X-XML)</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Steuerregel <code>DE_STANDARD_19</code> (<code>CategoryCode</code> = <code>S</code>, 19,00 %, kein <code>AE</code>).</p>
+</li>
+<li>
+<p><code>ram:BuyerTradeParty</code> in <code>LU</code> (<code>LU31894561</code>), <code>ram:ShipToTradeParty</code> in <code>DE</code> (<code>BG-15</code>).</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_musterrechnung_e_dreieck_drittland_be"><a class="anchor" href="#_musterrechnung_e_dreieck_drittland_be"></a><a class="link" href="#_musterrechnung_e_dreieck_drittland_be">17.5. Musterrechnung E: Privatkunde in der Schweiz, Baustelle in Belgien (Englisch)</a></h3>
+<div class="paragraph">
+<p>Die <strong>Eifel Restaurierung &amp; Denkmalpflege GmbH</strong> (Monschau) restauriert historische Eichenfenster am <strong>Manoir des Hautes Fagnes</strong> bei Stavelot/Spa (Belgien) für einen Eigentümer mit Wohnsitz in Zürich. Dieses Beispiel zeigt die englische Belegausgabe (<code>en</code>) von Little Trotter in Euro: Sämtliche Beschriftungen (<code>Place of Performance</code>, <code>VAT ID</code>, <code>Tax Number</code>, <code>GiroCode – scan to pay</code>) erscheinen automatisch auf Englisch, inklusive deutscher und belgischer USt-IdNr. sowie 21 % Steuer (Gesamtbetrag 18,876.00 €).</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/user-guide/musterrechnung-e.png" alt="Musterrechnung E (INV-2026-902): Eifel Restaurierung &amp; Denkmalpflege GmbH an Beat Oberholzer (Privatkunde CH), Leistungsort Manoir des Hautes Fagnes in Stavelot/Spa (BE), 21 % belgische VAT unter BE0876543210, Englisch, Brutto 18,876.00 EUR" width="90%">
+</div>
+<div class="title">Abbildung 39. Musterrechnung E (<code>INV-2026-902</code>) — <a href="pdfs/musterrechnung-e-ch-be-b2c.pdf" target="_blank" rel="noopener">Original-PDF herunterladen</a></div>
+</div>
+<details>
+<summary class="title">Technische Details (ZUGFeRD / Factur-X-XML)</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Steuerregel <code>BE_STANDARD_21</code> (<code>CategoryCode</code> = <code>S</code>, 21,00 %), Dokumentensprache <code>en</code>, Währung <code>EUR</code>.</p>
+</li>
+<li>
+<p>Käuferland <code>CH</code> (Privatkunde), Lieferort <code>BG-15</code> in Stavelot / Spa (<code>BE</code>), Aussteller-USt-IdNr. <code>BE0876543210</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_musterrechnung_f_b2b_eu_reverse_charge_ohne_auslands_ustid"><a class="anchor" href="#_musterrechnung_f_b2b_eu_reverse_charge_ohne_auslands_ustid"></a><a class="link" href="#_musterrechnung_f_b2b_eu_reverse_charge_ohne_auslands_ustid">17.6. Musterrechnung F: Allgemeine B2B-Dienstleistung im EU-Ausland ohne Auslands-USt-IdNr. (Reverse Charge)</a></h3>
+<div class="paragraph">
+<p>Die <strong>Eifel Automation &amp; IT-Systemhaus GmbH</strong> aus Daun erbringt SPS-Softwareentwicklung, ERP-Schnittstellenprogrammierung und Remote-Inbetriebnahme für die belgische <strong>Ardennes Logistique S.A.</strong> in Eupen — als allgemeine B2B-Dienstleistung ohne Grundstücksbezug (<strong>Standard-Leistung</strong>, § 3a Abs. 2 UStG / Art. 44, 196 MwStSystRL) und ohne ausländische USt-IdNr. Da der steuerliche Leistungsort kraft Gesetzes am Sitz des Leistungsempfängers liegt, entfällt ein separater Baustelleneintrag (<code>BG-15</code>). Im rechten Infoblock stehen ausschließlich die deutsche <code>USt-ID</code> und <code>St.-Nr.</code>; die Rechnung wird als Netto-Beleg über 19.400,00 € (0,00 € Steuer) ausgegeben, und im unteren Bereich blendet Little Trotter automatisch den <code>STEUERHINWEIS</code> zur Steuerschuldnerschaft des Leistungsempfängers ein. <strong>(Abgrenzung: Für Bau-, Montage- und Handwerkerleistungen an Grundstücken im Ausland greift nicht dieses allgemeine EU-Reverse-Charge, sondern das Recht des Belegenheitsstaates — siehe <a href="#_musterrechnung_b_baustelle_lu_auftraggeber_lu">Musterrechnung B</a>.)</strong></p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/user-guide/musterrechnung-f.png" alt="Musterrechnung F (RE-EU-2026-612): Eifel Automation &amp; IT-Systemhaus GmbH an Ardennes Logistique S.A. (BE), allgemeine B2B-Dienstleistung ohne Grundstücksbezug, 0 % Reverse Charge gemäß Art. 196 MwStSystRL ohne ausländische Aussteller-USt-IdNr., Rechnungsbetrag 19.400,00 EUR" width="90%">
+</div>
+<div class="title">Abbildung 40. Musterrechnung F (<code>RE-EU-2026-612</code>) — <a href="pdfs/musterrechnung-f-de-be-b2b-rc.pdf" target="_blank" rel="noopener">Original-PDF herunterladen</a></div>
+</div>
+<details>
+<summary class="title">Technische Details (ZUGFeRD / Factur-X-XML)</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Steuerregel <code>EU_B2B_RC_SERVICE</code> (<code>ram:CategoryCode</code> = <code>AE</code>, <code>ram:RateApplicablePercent</code> = <code>0.00</code>, <code>ram:ExemptionReasonCode</code> = <code>VATEX-EU-AE</code>, Rechtsgrundlage <code>§ 3a Abs. 2 UStG</code> / <code>Art. 196 MwStSystRL</code>).</p>
+</li>
+<li>
+<p><code>ram:SellerTradeParty</code> ausschließlich mit deutscher USt-IdNr. (<code>DE261904815</code>); <code>ram:BuyerTradeParty</code> mit <code>BE0456789012</code>; kein abweichender Baustellenort (<code>BG-15</code>), da Empfängersitzprinzip (<code>BG-8</code>).</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_musterrechnung_g_privatkundenrechnung_de_b2c"><a class="anchor" href="#_musterrechnung_g_privatkundenrechnung_de_b2c"></a><a class="link" href="#_musterrechnung_g_privatkundenrechnung_de_b2c">17.7. Musterrechnung G: Privatkunden-Rechnung im Inland (DE → DE, Handwerk)</a></h3>
+<div class="paragraph">
+<p>Die <strong>Meisterbetrieb Elektro &amp; Heizung Eifel GmbH</strong> aus Bitburg rechnet eine Thermenwartung an die Privatkundin <strong>Sabine Krämer</strong> ab. Arbeitszeit (3,5 Stunden), Ersatzteil-Set und Anfahrt sind übersichtlich getrennt aufgeführt (Bruttobetrag 487,90 € inkl. 19 % USt). Im unteren Bereich druckt Little Trotter im Block <code>HINWEIS</code> zusätzlich zum Dankestext automatisch den Privatkunden-Hinweis zur zweijährigen Aufbewahrung und zu den enthaltenen Arbeits-, Maschinen- und Fahrtkosten.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/user-guide/musterrechnung-g.png" alt="Musterrechnung G (RE-PK-2026-108): Meisterbetrieb Elektro &amp; Heizung Eifel GmbH an Sabine Krämer (Privatkunde DE), Arbeitszeit, Material und Anfahrt getrennt, 19 % USt, Privatkunden-Hinweis, Brutto 487,90 EUR" width="90%">
+</div>
+<div class="title">Abbildung 41. Musterrechnung G (<code>RE-PK-2026-108</code>) — <a href="pdfs/musterrechnung-g-de-de-b2c.pdf" target="_blank" rel="noopener">Original-PDF herunterladen</a></div>
+</div>
+<details>
+<summary class="title">Technische Details (ZUGFeRD / Factur-X-XML)</summary>
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Empfängerart <code>CONSUMER</code> (ohne Empfänger-USt-IdNr. und ohne abweichenden Leistungsort), Steuerregel <code>DE_STANDARD_19</code> (<code>CategoryCode</code> = <code>S</code>, 19,00 %).</p>
+</li>
+<li>
+<p>Der Privatkunden-Hinweis (<code>meta.consumerNote</code>) erscheint im PDF als zweiter Absatz der <code>HINWEIS</code>-Box und im XML als Rechnungsnotiz (<code>BT-22</code>).</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<hr>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
@@ -4378,10 +4910,11 @@ In einer reinen Basiskonfiguration existieren mindestens vier primäre Instanzen
 </div>
 </div>
 </div>
+</div>
 <div id="footer">
 <div id="footer-text">
-Version 0.9.80-SNAPSHOT<br>
-Last updated 2026-11-26 19:19:56 UTC
+Version 0.9.84-SNAPSHOT<br>
+Last updated 2026-12-01 16:02:05 UTC
 </div>
 </div>
 </body>

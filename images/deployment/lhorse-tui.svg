@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016 350" width="1016" height="350" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="14">
+<rect width="100%" height="100%" fill="#1e1e1e"/>
+<g transform="translate(4,4)">
+<rect x="50.4" y="126" width="50.4" height="18" fill="#3a3a3a"/>
+<text x="0.0" y="13" fill="#afafd7" font-weight="bold" xml:space="preserve">lhorse vdev · host</text>
+<text x="151.2" y="13" fill="#bcbcbc" xml:space="preserve"> · </text>
+<text x="176.4" y="13" fill="#afafd7" xml:space="preserve">Instanz prod</text>
+<text x="873.6" y="13" fill="#bcbcbc" xml:space="preserve">06.09.2026 12:00</text>
+<text x="0.0" y="31" fill="#8787af" xml:space="preserve">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</text>
+<text x="0.0" y="49" fill="#8787af" xml:space="preserve">│</text>
+<text x="16.8" y="49" fill="#ffd700" xml:space="preserve">▲</text>
+<text x="25.2" y="49" fill="#d4d4d4" xml:space="preserve"> Achtung: Zertifikat läuft heute ab                                                                                 </text>
+<text x="999.6" y="49" fill="#8787af" xml:space="preserve">│</text>
+<text x="0.0" y="67" fill="#8787af" xml:space="preserve">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</text>
+<text x="0.0" y="85" fill="#8787af" xml:space="preserve">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</text>
+<text x="0.0" y="103" fill="#8787af" xml:space="preserve">│</text>
+<text x="16.8" y="103" fill="#afafd7" font-weight="bold" xml:space="preserve">2 Instanzen</text>
+<text x="999.6" y="103" fill="#8787af" xml:space="preserve">│</text>
+<text x="0.0" y="121" fill="#8787af" xml:space="preserve">│</text>
+<text x="33.6" y="121" fill="#87d787" xml:space="preserve">●</text>
+<text x="50.4" y="121" fill="#e4e4e4" xml:space="preserve">prod  </text>
+<text x="117.6" y="121" fill="#bcbcbc" xml:space="preserve">läuft · 8 Container · Sicherung grün</text>
+<text x="932.4" y="121" fill="#bcbcbc" xml:space="preserve">Stoppen</text>
+<text x="999.6" y="121" fill="#8787af" xml:space="preserve">│</text>
+<text x="0.0" y="139" fill="#8787af" xml:space="preserve">│</text>
+<text x="16.8" y="139" fill="#afafd7" xml:space="preserve">▸ </text>
+<text x="33.6" y="139" fill="#87d787" xml:space="preserve">●</text>
+<text x="50.4" y="139" fill="#e4e4e4" font-weight="bold" xml:space="preserve">dev   </text>
+<text x="117.6" y="139" fill="#bcbcbc" xml:space="preserve">läuft · 4 Container</text>
+<text x="932.4" y="139" fill="#afafd7" font-weight="bold" xml:space="preserve">Stoppen</text>
+<text x="999.6" y="139" fill="#8787af" xml:space="preserve">│</text>
+<text x="0.0" y="157" fill="#8787af" xml:space="preserve">│</text>
+<text x="33.6" y="157" fill="#e4e4e4" xml:space="preserve">■</text>
+<text x="50.4" y="157" fill="#e4e4e4" xml:space="preserve">demo  </text>
+<text x="117.6" y="157" fill="#bcbcbc" xml:space="preserve">angehalten</text>
+<text x="932.4" y="157" fill="#bcbcbc" xml:space="preserve">Starten</text>
+<text x="999.6" y="157" fill="#8787af" xml:space="preserve">│</text>
+<text x="0.0" y="175" fill="#8787af" xml:space="preserve">│</text>
+<text x="33.6" y="175" fill="#bcbcbc" xml:space="preserve">□</text>
+<text x="50.4" y="175" fill="#e4e4e4" xml:space="preserve">kunde1</text>
+<text x="117.6" y="175" fill="#bcbcbc" xml:space="preserve">nicht gebaut</text>
+<text x="999.6" y="175" fill="#8787af" xml:space="preserve">│</text>
+<text x="0.0" y="193" fill="#8787af" xml:space="preserve">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</text>
+<text x="0.0" y="211" fill="#8787af" xml:space="preserve">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</text>
+<text x="0.0" y="229" fill="#8787af" xml:space="preserve">│</text>
+<text x="16.8" y="229" fill="#afafd7" font-weight="bold" xml:space="preserve">1 Sicherung</text>
+<text x="126.0" y="229" fill="#87d787" xml:space="preserve">●</text>
+<text x="134.4" y="229" fill="#d4d4d4" xml:space="preserve"> Alle Prüfungen bestanden.                                                                             </text>
+<text x="999.6" y="229" fill="#8787af" xml:space="preserve">│</text>
+<text x="0.0" y="247" fill="#8787af" xml:space="preserve">│</text>
+<text x="16.8" y="247" fill="#afafd7" font-weight="bold" xml:space="preserve">4 System   </text>
+<text x="126.0" y="247" fill="#ffd700" xml:space="preserve">▲</text>
+<text x="134.4" y="247" fill="#d4d4d4" xml:space="preserve"> Zertifikat läuft heute ab                                                                             </text>
+<text x="999.6" y="247" fill="#8787af" xml:space="preserve">│</text>
+<text x="0.0" y="265" fill="#8787af" xml:space="preserve">│</text>
+<text x="16.8" y="265" fill="#afafd7" font-weight="bold" xml:space="preserve">5 Protokoll</text>
+<text x="126.0" y="265" fill="#bcbcbc" xml:space="preserve">Noch keine Einträge.</text>
+<text x="999.6" y="265" fill="#8787af" xml:space="preserve">│</text>
+<text x="0.0" y="283" fill="#8787af" xml:space="preserve">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</text>
+<text x="0.0" y="301" fill="#bcbcbc" xml:space="preserve"> Logbuch: Das Logbuch ist noch leer — es hält Aktionen und bemerkte Zustandswechsel fest.</text>
+<text x="0.0" y="319" fill="#afafd7" xml:space="preserve">$ </text>
+<text x="16.8" y="319" fill="#bcbcbc" xml:space="preserve">lt instance stop dev</text>
+<text x="0.0" y="337" fill="#bcbcbc" xml:space="preserve">↑↓ wählen · Enter Stoppen · l Logs · m Metriken · 1 2 4 5 Box · ? Hilfe · q Ende</text>
+</g>
+</svg>

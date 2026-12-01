@@ -53,13 +53,17 @@
     `;
     document.body.appendChild(link);
 
-    // Executive Brand Header Banner (A-Concept)
+    // Executive Brand Header Banner (Google Bauhaus — shared across all docs & canvases)
     if (!document.querySelector('.lt-brand-bar')) {
+      const rawRev = document.getElementById('revnumber')?.textContent || '';
+      const revClean = rawRev.replace(/^version\s+/i, '').replace(/,\s*$/, '').trim();
+      const revBadge = revClean ? `<span class="lt-brand-badge">v${revClean}</span>` : '';
+
       const brandBar = document.createElement('div');
       brandBar.className = 'lt-brand-bar';
       brandBar.innerHTML = `
         <div class="lt-brand-bar__inner">
-          <a href="index.html" class="lt-brand-bar__logo-link" title="Little Trotter Homepage">
+          <a href="index.html" class="lt-brand-bar__logo-link" title="Little Trotter Documentation Index">
             <img src="images/little-trotter-head-icon.svg" alt="Little Trotter Horse Head Icon" class="lt-brand-bar__icon" />
           </a>
           <div class="lt-brand-bar__text">
@@ -67,17 +71,72 @@
             <div class="lt-brand-bar__subtitle">X-Invoice</div>
           </div>
           <div class="lt-brand-bar__badges">
-            <span class="lt-brand-badge">v0.9.80-SNAPSHOT</span>
+            <a href="index.html" class="lt-brand-badge" title="Documentation Index">Docs Index</a>
+            ${revBadge}
             <span class="lt-brand-badge lt-brand-badge--preview">Developer Preview</span>
           </div>
         </div>
       `;
+
+      const currentFile = path.split('/').pop() || 'index.html';
+      const subnavItems = [
+        ['index.html', 'Hub'],
+        ['arc42-docs.html', 'arc42'],
+        ['test-strategy-and-lab.html', 'Test & Lab'],
+        ['user-guide.html', 'Praxishandbuch'],
+        ['betrieb-und-wirtschaftlichkeit.html', 'Betrieb & TCO'],
+        ['archivierung-und-uebergabe.html', 'Archivierung'],
+        ['architecture-inception-canvas.html', 'Inception Canvas'],
+        ['architecture-communication-canvas.html', 'Comm Canvas'],
+        ['architecture-glossary.html', 'Glossary'],
+        ['logs.html', 'Logs']
+      ];
+      const subnav = document.createElement('nav');
+      subnav.className = 'lt-subnav';
+      subnav.setAttribute('aria-label', 'Documentation sections');
+      subnav.innerHTML = `<div class="lt-subnav__inner">${subnavItems.map(([href, label]) => {
+        const active = currentFile === href;
+        return `<a href="${href}" class="lt-subnav__link${active ? ' is-active' : ''}"${active ? ' aria-current="page"' : ''}>${label}</a>`;
+      }).join('')}</div>`;
+
       const headerEl = document.getElementById('header') || document.body.firstChild;
       if (headerEl && headerEl.parentNode) {
         headerEl.parentNode.insertBefore(brandBar, headerEl);
+        headerEl.parentNode.insertBefore(subnav, headerEl);
       } else {
-        document.body.insertBefore(brandBar, document.body.firstChild);
+        document.body.insertBefore(subnav, document.body.firstChild);
+        document.body.insertBefore(brandBar, subnav);
       }
+    }
+
+    // Reading progress rule & Back-to-Top geometric button
+    if (!document.querySelector('.lt-reading-progress')) {
+      const progress = document.createElement('div');
+      progress.className = 'lt-reading-progress';
+      progress.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(progress);
+
+      const topBtn = document.createElement('button');
+      topBtn.type = 'button';
+      topBtn.className = 'lt-back-to-top';
+      topBtn.setAttribute('aria-label', 'Scroll back to top');
+      topBtn.setAttribute('title', 'Back to top');
+      topBtn.innerHTML = '&uarr;';
+      topBtn.addEventListener('click', () => {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+      document.body.appendChild(topBtn);
+
+      const updateScroll = () => {
+        const docEl = document.documentElement;
+        const max = docEl.scrollHeight - docEl.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        progress.style.width = `${pct.toFixed(1)}%`;
+        topBtn.classList.toggle('is-visible', window.scrollY > 360);
+      };
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
     }
   });
 </script>
@@ -135,6 +194,7 @@
     footer.innerHTML = `
       <div class="disclaimer-links">
         <a href="https://github.com/little-trotter" target="_blank" rel="noopener">&#169; 2026 little-trotter</a>
+        <a href="../index.html">Handbuch-Hub</a>
         <a href="index.html">Documentation Index</a>
       </div>
       <p class="disclaimer-note">
@@ -949,8 +1009,8 @@
 <h1>Little Trotter X-Invoice — Architecture Documentation</h1>
 <div class="details">
 <span id="author" class="author">Projektinitiator (https://github.com/eifel42[eifel42])</span><br>
-<span id="revnumber">version 0.9.80-SNAPSHOT,</span>
-<span id="revdate">2026-11-26</span>
+<span id="revnumber">version 0.9.84-SNAPSHOT,</span>
+<span id="revdate">2026-12-01</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -1054,9 +1114,10 @@
 <ul class="sectlevel3">
 <li><a href="#_backup_v5">7.1.1. Backup v5: Pickup Directory, Verification, Sunday Window</a></li>
 <li><a href="#_backup_per_installation">7.1.2. Backup per installation</a></li>
-<li><a href="#_backup_cockpit">7.1.3. Backup Cockpit and Simplified Installation</a></li>
-<li><a href="#_customer_installation_steps_11_15_check_and_handover">7.1.4. Customer Installation: Steps 11-15, Check and Handover</a></li>
-<li><a href="#_dedicated_single_instance_host_mini_pc">7.1.5. Dedicated Single-Instance Host (Mini PC)</a></li>
+<li><a href="#_emergency_disaster_recovery_runbook">7.1.3. Disaster Recovery Runbook: 3-Step Emergency Restore</a></li>
+<li><a href="#_backup_cockpit">7.1.4. Backup Cockpit and Simplified Installation</a></li>
+<li><a href="#_customer_installation_steps_11_15_check_and_handover">7.1.5. Customer Installation: Steps 11-15, Check and Handover</a></li>
+<li><a href="#_dedicated_single_instance_host_mini_pc">7.1.6. Dedicated Single-Instance Host (Mini PC)</a></li>
 </ul>
 </li>
 <li><a href="#_optional_mail_dispatch_container">7.2. Optional Mail Dispatch Container</a></li>
@@ -1065,7 +1126,7 @@
 <li><a href="#_operations_and_admin_tooling_little_trotter_admin_tools">7.5. Operations and Admin Tooling (<code>little-trotter-admin-tools</code>)</a>
 <ul class="sectlevel3">
 <li><a href="#_staged_operations_rollout_lean_mvp_baseline_vs_phase_2_management_plane">7.5.1. Staged Operations Rollout: Lean MVP Baseline vs. Phase-2 Management Plane</a></li>
-<li><a href="#_unified_operational_interfaces_lt_cli_lhorse_tui">7.5.2. Unified Operational Interfaces: <code>lt</code> CLI &amp; <code>lhorse</code> TUI</a></li>
+<li><a href="#_unified_operational_interfaces_lt_cli_lhorse_tui_web_cockpit">7.5.2. Unified Operational Interfaces: <code>lt</code> CLI, <code>lhorse</code> TUI &amp; Web Cockpit</a></li>
 <li><a href="#deployment-host-classes">7.5.3. Host Classes: Workshop Host, Lab VM, Customer Host</a></li>
 <li><a href="#_manual_database_writes">7.5.4. Manual Database Writes</a></li>
 </ul>
@@ -1494,6 +1555,10 @@ of this arc42 Architecture Documentation; the appendices follow them.</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#architecture-canvases-reference">Architecture Canvases</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Appendix B: Architecture Canvases</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="test-strategy-and-lab.html">Companion Specification: Test Strategy, Quality Gates &amp; lhorse Lab</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Standalone book covering the 7-stage defense-in-depth quality gates, C4 &amp; sequence views, Playwright E2E traceability, disposable VM chaos verification (<code>lhorse</code> / <code>lt lab</code>), and the 2028 Open-Source roadmap</p></td>
 </tr>
 </tbody>
 </table>
@@ -2561,7 +2626,7 @@ render-then-scan round trip)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Browser E2E testing</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Playwright</code> (<code>@playwright/test</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.64.1</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Sibling repository <code>e2e-test-playwright</code> (91 spec suites, 372 browser checks)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">116 spec suites, 520 browser checks (<code>109</code> suites / <code>470</code> checks in sibling <code>e2e-test-playwright</code> + <code>7</code> suites / <code>50</code> checks in <code>kotlin-e2e-tests/playwright</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Metrics</p></td>
@@ -2714,7 +2779,12 @@ views without a browser; the same project&#8217;s Karibu-based monkey tests (tag
 randomized interaction sequences to surface robustness issues the scripted suites do not
 anticipate; Playwright drives a real browser against an isolated compose stack from the sibling
 <code>little-trotter-admin-tools</code> repository. See <a href="#_building_block_view">Building Block View</a> for how
-each is invoked.</p>
+each is invoked, and consult
+<a href="test-strategy-and-lab.html#_quality_gates_architecture">Test Strategy, Quality Gates &amp; lhorse Lab — Defense-in-Depth Quality Gates</a>
+for the complete 7-stage Dagger, Playwright, disposable lab chaos runner (<code>GANGART</code>), and public release gate (<code>GESTÜT</code>) specification, as well as
+<a href="test-strategy-and-lab.html#_archunit_ddd_governance">Executable DDD Governance via ArchUnit</a> and
+<a href="test-strategy-and-lab.html#_static_analysis_maintainability_complexity">Static Analysis, Complexity &amp; Deep Inspection</a>
+for empirical coverage, <code>detekt</code> ratchets, SonarQube CE, and Qodana JVM telemetry.</p>
 </li>
 </ul>
 </div>
@@ -3341,7 +3411,10 @@ needs <code>--onto-original --confirm-name</code>. Colours come from one switch:
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">classic`
-and the stored choice in <code>~/.config/little-trotter/ui.toml</code>.</p></td>
+and the stored choice in <code>~/.config/little-trotter/ui.toml</code>. It maintains bilingual (<code>en</code>/<code>de</code>,
+<a href="#adr-043">ADR-043</a>) parity across both TUI and Web Cockpit from one Go state model; see
+<a href="test-strategy-and-lab.html">Test Strategy, Quality Gates &amp; lhorse Lab</a> and
+<a href="test-strategy-and-lab.html#_lhorse_open_source_2028">its planned 2028 transition to 100% Open Source</a>.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>lt lab</code></p></td>
 </tr>
 </tbody>
@@ -4359,7 +4432,7 @@ Valkey), no TLS proxy, no monitoring, no hardening overlays. The full production
 described in this chapter — native Postgres/RustFS/Caddy, the instance overlay, backups, and
 monitoring — is assembled by the sibling, private <code>little-trotter-admin-tools</code> repository, which
 layers its own Compose overlays and native-install scripts on top of this repository&#8217;s base file
-rather than duplicating it. Every path below prefixed <code>docker/compose/</code> or <code>admin-tools/</code>
+rather than duplicating it (see the companion <a href="../devops/index.html">DevOps- &amp; Betriebsdokumentation</a>, <a href="../devops/devops-architecture.html">Operational Architecture (English)</a>, and <a href="../devops/devops-doc.html">DevOps-Handbuch</a>). Every path below prefixed <code>docker/compose/</code> or <code>admin-tools/</code>
 therefore refers to that sibling repository, checked out alongside this one.</p>
 </div>
 <div class="paragraph">
@@ -4650,6 +4723,58 @@ Open: restore for stacks (refused today) and cron lines for stacks (<code>backup
 <p>Restore drill: every maintenance window opens the newest export archive and checks the dump and every document against <code>INDEX.csv</code>
 (<code>restore.sh --export</code>) before anything is changed.</p>
 </div>
+</div>
+<div class="sect3">
+<h4 id="_emergency_disaster_recovery_runbook"><a class="anchor" href="#_emergency_disaster_recovery_runbook"></a><a class="link" href="#_emergency_disaster_recovery_runbook">7.1.3. Disaster Recovery Runbook: 3-Step Emergency Restore</a></h4>
+<div class="paragraph lead">
+<p>For DevOps and on-call engineers, recovering a damaged host or corrupted state must be predictable, auditable, and achievable in under 15 minutes without manual SQL or storage tampering.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. Three-Step Disaster Recovery Procedure (<code>lt backup restore</code>)</caption>
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Step</th>
+<th class="tableblock halign-left valign-top">CLI Command</th>
+<th class="tableblock halign-left valign-top">Operational Effect &amp; Safeguard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>1. Verify Archive</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>$ lt backup verify /backups/abholung/Aktuell/LittleTrotter_prod_*.7z</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verifies archive header, decodes AES-256 payload, and cross-checks cryptographic SHA-256 checksums signed with <code>ssh-keygen -Y</code> (<code>lt-export</code> namespace). Fails loudly if corrupted.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>2. Atomic Restore</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>$ lt backup restore &lt;archive&gt; --confirm-name prod --yes</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Automatically creates an emergency safety checkpoint (<code>--occasion vor-restore</code>) before touching live data. Re-populates PostgreSQL schemas, restores S3 object buckets, and synchronizes sequence numbers.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>3. Verify Stack</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>$ lt check</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Executes end-to-end service probes across all 8 containers: verifies native PostgreSQL connection, RustFS bucket read/write, NATS JetStream consumers, and Caddy reverse proxy HTTPS health.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The automatic <code>--occasion vor-restore</code> snapshot ensures that even if an operator targets the wrong backup archive, the system can be rolled back to the pre-restore state immediately.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
 <div class="paragraph">
 <p>Open decisions (not implemented, no assumptions made): <strong>F2</strong> local retention 7+4 reduced to 3;
 <strong>F4</strong> yearly archives and their retention; <strong>F7</strong> back channel for ring status and alarms after the
@@ -4657,7 +4782,7 @@ maintenance window, which decides whether a failure in R0/R1 can stop R2 automat
 </div>
 </div>
 <div class="sect3">
-<h4 id="_backup_cockpit"><a class="anchor" href="#_backup_cockpit"></a><a class="link" href="#_backup_cockpit">7.1.3. Backup Cockpit and Simplified Installation</a></h4>
+<h4 id="_backup_cockpit"><a class="anchor" href="#_backup_cockpit"></a><a class="link" href="#_backup_cockpit">7.1.4. Backup Cockpit and Simplified Installation</a></h4>
 <div class="paragraph">
 <p>Backups serve recovery, not archiving. The cockpit only reads the <code>status.json</code> (schema 3) and <code>alarm.json</code>
 written by the backup orchestrator (<a href="#_backup_v5">Backup v5</a>); it never writes backup state. It shows
@@ -4766,7 +4891,7 @@ with a non-zero exit (<code>--dry-run</code> changes nothing).</p>
 </table>
 </div>
 <div class="sect3">
-<h4 id="_customer_installation_steps_11_15_check_and_handover"><a class="anchor" href="#_customer_installation_steps_11_15_check_and_handover"></a><a class="link" href="#_customer_installation_steps_11_15_check_and_handover">7.1.4. Customer Installation: Steps 11-15, Check and Handover</a></h4>
+<h4 id="_customer_installation_steps_11_15_check_and_handover"><a class="anchor" href="#_customer_installation_steps_11_15_check_and_handover"></a><a class="link" href="#_customer_installation_steps_11_15_check_and_handover">7.1.5. Customer Installation: Steps 11-15, Check and Handover</a></h4>
 <div class="paragraph">
 <p>Specification: <code>docs/specs/packtasche-kundeninstallation.md</code> in <code>little-trotter-admin-tools</code>
 (codeword PACKTASCHE). With <code>lt setup --profile customer</code>, steps 11-15 follow the deploy. The wizard
@@ -4844,7 +4969,7 @@ deferred</strong> (ADR-050): a later self-service stage in the Authentik bluepri
 stays valid.</p>
 </div>
 <div class="sect4">
-<h5 id="_lt_check_show_and_verify"><a class="anchor" href="#_lt_check_show_and_verify"></a><a class="link" href="#_lt_check_show_and_verify">7.1.4.1. <code>lt check</code>: Show and Verify</a></h5>
+<h5 id="_lt_check_show_and_verify"><a class="anchor" href="#_lt_check_show_and_verify"></a><a class="link" href="#_lt_check_show_and_verify">7.1.5.1. <code>lt check</code>: Show and Verify</a></h5>
 <div class="paragraph">
 <p><code>lt check [host|services|install|backup|handover] [--instance prod] [--deep] [--json]</code> never changes
 anything and never heals; healing stays <code>lt maintenance service --heal</code>. Without an area all five run.</p>
@@ -4917,7 +5042,7 @@ of <code>lt check</code>.</p>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_lt_handover_handover_artefacts"><a class="anchor" href="#_lt_handover_handover_artefacts"></a><a class="link" href="#_lt_handover_handover_artefacts">7.1.4.2. <code>lt handover</code>: Handover Artefacts</a></h5>
+<h5 id="_lt_handover_handover_artefacts"><a class="anchor" href="#_lt_handover_handover_artefacts"></a><a class="link" href="#_lt_handover_handover_artefacts">7.1.5.2. <code>lt handover</code>: Handover Artefacts</a></h5>
 <div class="paragraph">
 <p><code>sudo lt handover create --out &lt;dir&gt; [--sheet-to &lt;dir&gt;] [--print] [--keep-key] [--customer NAME]
 [--age-identity FILE] [--instance prod]</code> and <code>lt handover status</code>. It needs root and a terminal.</p>
@@ -4969,7 +5094,7 @@ verified by the package self-check) with templates and Liberation Sans under
 </div>
 </div>
 <div class="sect4">
-<h5 id="_delivery_path"><a class="anchor" href="#_delivery_path"></a><a class="link" href="#_delivery_path">7.1.4.3. Delivery path</a></h5>
+<h5 id="_delivery_path"><a class="anchor" href="#_delivery_path"></a><a class="link" href="#_delivery_path">7.1.5.3. Delivery path</a></h5>
 <div class="paragraph">
 <p>The path described here is the installed package: <code>scp</code> of the <code>lt-tools</code> archive, <code>make install</code>,
 <code>lt setup --profile customer</code>. A bootstrap stick (codeword ZEUGHAUS: Tailscale first, signed package from the
@@ -4980,7 +5105,7 @@ addendum AGENTS.md section 2.1b.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_dedicated_single_instance_host_mini_pc"><a class="anchor" href="#_dedicated_single_instance_host_mini_pc"></a><a class="link" href="#_dedicated_single_instance_host_mini_pc">7.1.5. Dedicated Single-Instance Host (Mini PC)</a></h4>
+<h4 id="_dedicated_single_instance_host_mini_pc"><a class="anchor" href="#_dedicated_single_instance_host_mini_pc"></a><a class="link" href="#_dedicated_single_instance_host_mini_pc">7.1.6. Dedicated Single-Instance Host (Mini PC)</a></h4>
 <div class="paragraph">
 <p>The second deployment shape is one machine for one deployment: a mini PC that serves a single
 operator. It runs this repository&#8217;s <code>docker-compose.yml</code> as it is — no instance model, no
@@ -5318,14 +5443,152 @@ effort through reference hardware and administrative scripts).</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_unified_operational_interfaces_lt_cli_lhorse_tui"><a class="anchor" href="#_unified_operational_interfaces_lt_cli_lhorse_tui"></a><a class="link" href="#_unified_operational_interfaces_lt_cli_lhorse_tui">7.5.2. Unified Operational Interfaces: <code>lt</code> CLI &amp; <code>lhorse</code> TUI</a></h4>
-<div class="paragraph">
-<p>Day-2 operations run either headless/scripted via the <code>lt</code> CLI suite or interactively via the
-<code>lhorse</code> Commander TUI (five boxes: Backup, Instances, Lab, System, Log; wizards; live multi-instance
-status, container logs).</p>
+<h4 id="_unified_operational_interfaces_lt_cli_lhorse_tui_web_cockpit"><a class="anchor" href="#_unified_operational_interfaces_lt_cli_lhorse_tui_web_cockpit"></a><a class="link" href="#_unified_operational_interfaces_lt_cli_lhorse_tui_web_cockpit">7.5.2. Unified Operational Interfaces: <code>lt</code> CLI, <code>lhorse</code> TUI &amp; Web Cockpit</a></h4>
+<div class="paragraph lead">
+<p>Day-2 operations, instance lifecycle management, automated backup verification, and cluster diagnostics run through three complementary operational surfaces powered by a unified Go binary (<code>little-trotter-admin-tools</code>): the headless <code>lt</code> CLI suite, the interactive keyboard-driven <code>lhorse</code> Commander TUI, and the browser-based <code>lhorse</code> Operations Web Cockpit.</p>
 </div>
 <div class="sect4">
-<h5 id="_test_topology_adr_045"><a class="anchor" href="#_test_topology_adr_045"></a><a class="link" href="#_test_topology_adr_045">7.5.2.1. Test topology (<a href="#adr-045">ADR-045</a>)</a></h5>
+<h5 id="_headless_automation_the_lt_cli_suite"><a class="anchor" href="#_headless_automation_the_lt_cli_suite"></a><a class="link" href="#_headless_automation_the_lt_cli_suite">7.5.2.1. Headless Automation: The <code>lt</code> CLI Suite</a></h5>
+<div class="paragraph">
+<p>The <code>lt</code> command-line interface provides predictable, scripted control over server instances, background daemons, and backup verification. Designed for system administrators, cron jobs, and CI/CD pipelines, all commands provide structured human-readable terminal output by default and machine-readable JSON (<code>--json</code>) for automated observability.</p>
+</div>
+<div class="imageblock shot-frame">
+<div class="content">
+<img src="images/deployment/lt-cli-status.svg" alt="lt CLI Terminal Status Output for Little Trotter Services" width="820">
+</div>
+<div class="title">Figure 19. Operational Telemetry: Live Service Health Check (<code>$ lt info --services</code>)</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Service Inspection (<code>lt info --services</code>)</strong>: Directly inspects the native systemd units (<code>caddy</code>, <code>postgresql</code>, <code>rustfs</code>) and the Docker Compose containers for the active instance, reporting uptime, CPU/memory consumption, and loopback port allocation.</p>
+</li>
+<li>
+<p><strong>Pre-Flight &amp; Integrity Checks (<code>lt check</code>)</strong>: Verifies kernel parameters, cgroup v2 limits, filesystem permissions, database page checksums, and S3 bucket connectivity.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock shot-frame">
+<div class="content">
+<img src="images/deployment/lt-backup-status.svg" alt="lt Backup Status Terminal View with PITR Window and Inventory Checks" width="820">
+</div>
+<div class="title">Figure 20. Operational Telemetry: Deterministic Backup Status &amp; Recovery Inspection (<code>$ lt backup status</code>)</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Backup Governance (<code>lt backup status [--instance NAME]</code>)</strong>: Evaluates the complete Backup v5 generation state:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Status lamps: ● green (backed up and verified), ▲ yellow (older than 26 h), ■ red (inventory or verification error), ○ white (never backed up / stopped).</p>
+</li>
+<li>
+<p>Point-in-time recovery (PITR) window: Earliest and latest restorable WAL timestamp.</p>
+</li>
+<li>
+<p>Cryptographic verification: Cross-checks SHA-256 signature chains (<code>PRUEFSUMMEN.txt</code> signed with <code>ssh-keygen -Y</code>).</p>
+</li>
+<li>
+<p>Read-only pickup directory: Confirms Samba export availability on <code>/backups/abholung/</code>.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_interactive_terminal_operations_lhorse_commander_tui"><a class="anchor" href="#_interactive_terminal_operations_lhorse_commander_tui"></a><a class="link" href="#_interactive_terminal_operations_lhorse_commander_tui">7.5.2.2. Interactive Terminal Operations: <code>lhorse</code> Commander TUI</a></h5>
+<div class="paragraph">
+<p>For remote SSH maintenance, headless rescue consoles, and serial terminals, <code>lhorse</code> provides a high-density, keyboard-driven terminal user interface (TUI) built on Go&#8217;s Bubble Tea framework (<code>github.com/charmbracelet/bubbletea</code>).</p>
+</div>
+<div class="imageblock shot-frame">
+<div class="content">
+<img src="images/deployment/lhorse-tui.svg" alt="lhorse Commander TUI Dashboard with Five Operator Boxes" width="820">
+</div>
+<div class="title">Figure 21. Interactive Terminal User Interface: <code>lhorse</code> Commander Dashboard</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Five Operator Boxes</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>1. Backup Box</strong>: Live generation overview, verification timestamps, and immediate backup triggers (<code>b</code>).</p>
+</li>
+<li>
+<p><strong>2. Instances Box</strong>: Instant multi-instance lifecycle controls (<code>start</code>, <code>stop</code>, <code>restart</code>, <code>upgrade</code>) across <code>prod</code>, <code>dev</code>, and <code>demo</code>.</p>
+</li>
+<li>
+<p><strong>3. Lab Box</strong>: Cloned Multipass VM management (<code>lt lab</code>), chaos runners (<code>GANGART</code>), and memory reservation gauges (<code>STALLRUHE</code>).</p>
+</li>
+<li>
+<p><strong>4. System Box</strong>: Host memory arbiter, CPU load averages, disk SMART telemetry, and systemd watchdog health.</p>
+</li>
+<li>
+<p><strong>5. Log Box</strong>: Real-time streaming container and daemon log viewer with instant error filtering.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Accessibility &amp; Serial Resiliency</strong>: Complies with WCAG 2.1 AA color contrast standards and provides a dedicated <code>NO_COLOR=1</code> monochrome mode, ensuring 100% operational usability over bare-metal serial consoles and low-bandwidth emergency links.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_browser_based_observability_lhorse_operations_web_cockpit"><a class="anchor" href="#_browser_based_observability_lhorse_operations_web_cockpit"></a><a class="link" href="#_browser_based_observability_lhorse_operations_web_cockpit">7.5.2.3. Browser-Based Observability: <code>lhorse</code> Operations Web Cockpit</a></h5>
+<div class="paragraph">
+<p>The <code>lhorse</code> Web Cockpit delivers an on-premise, browser-based administrative dashboard served directly by the embedded Go web daemon. It operates with zero external CDN dependencies, integrates natively with Authentik for OIDC authentication, and provides instant visual control over production nodes.</p>
+</div>
+<div class="imageblock shot-frame">
+<div class="content">
+<img src="images/deployment/web-home-dark.png" alt="lhorse Operations Web Cockpit Multi-Instance Dashboard in Dark Mode" width="820">
+</div>
+<div class="title">Figure 22. Operations Web Cockpit: Multi-Instance Overview &amp; Host Telemetry (Dark Mode)</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Multi-Instance Fleet Management</strong>: Visualizes all co-hosted tenant environments (<code>prod</code>, <code>dev</code>, <code>demo</code>) on a single pane of glass, detailing port offsets (<code>8080</code>, <code>18080</code>, <code>28080</code>), memory ceilings (<code>ContainerMemoryLimits</code>), and watchdog restart counters.</p>
+</li>
+<li>
+<p><strong>Interactive Maintenance &amp; Backups</strong>: Enables one-click snapshot generation, maintenance-window locks, and automated pickup directory configuration.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock shot-frame">
+<div class="content">
+<img src="images/deployment/web-backups-light.png" alt="lhorse Web Backup &amp; PITR Cockpit in Light Mode" width="820">
+</div>
+<div class="title">Figure 23. Operations Web Cockpit: Backup &amp; Disaster Recovery Cockpit (Light Mode)</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Point-in-Time Recovery Visualization</strong>: Displays the exact restorable transaction timeline, disk space consumption across 7 daily and 4 weekly archives, and external USB SSD synchronization feedback.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock shot-frame">
+<div class="content">
+<img src="images/deployment/web-command-palette.png" alt="lhorse Web Command Palette Surfacing Exact CLI Equivalents" width="820">
+</div>
+<div class="title">Figure 24. Operations Web Cockpit: Fuzzy Command Palette with CLI Equivalence (<code>Cmd+K</code>)</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Strict CLI Equivalence Guarantee</strong>: To eliminate operational surprises and configuration drift, every action triggered in the Web Cockpit echoes the exact <code>$ lt &#8230;&#8203;</code> command executed on the host. System administrators can seamlessly transition between Web UI, TUI, and shell scripts without learning separate workflows.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_test_topology_adr_045"><a class="anchor" href="#_test_topology_adr_045"></a><a class="link" href="#_test_topology_adr_045">7.5.2.4. Test topology (<a href="#adr-045">ADR-045</a>)</a></h5>
 <div class="ulist">
 <ul>
 <li>
@@ -5385,15 +5648,15 @@ on this single-node deployment, not a zero-downtime swap.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Disaster Recovery</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>lt backup [status|create|verify|sync|restore|share|handover]</code>, <code>lt maintenance [status|unlock]</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">PostgreSQL via pgBackRest on the native server (full backup Sunday, incremental Mon–Sat, WAL archived
-continuously with <code>archive_timeout</code> 60 s, point-in-time recovery, RPO minutes; retention 2 full backups,
+continuously with <code>archive_timeout</code> 60 s, point-in-time recovery; retention 2 full backups,
 about 14 days including incremental and WAL; <code>pgbackrest verify</code> on Sundays). Objects: <code>rclone sync</code> from
 RustFS into a persistent mirror under the backup base, incremental, no nightly full copy. Restic backs up
 the mirror, the pgBackRest repository and the staging area daily; <code>mc</code> is no longer used. Restore:
 <code>restore.sh --pitr --target-time &lt;ISO&gt;</code> or latest. <code>pg_dump</code> exists only inside the 7z
 export archive, openable without special tools. Each nightly run directory is a small sealed record
 (manifest, signed anchor, caddy-data, <code>pgbackrest-info.json</code>). Setup warns when free disk is below
-2.5 times the object volume. Stock check and deep verification on every run, export directory
-(<a href="#_backup_v5">Backup v5</a>). USB SSD copy (7z, 1:1). Traffic light, handover and reboot lock: <a href="#_backup_cockpit">Backup Cockpit</a>.</p></td>
+2.5 times the object volume. Stock check and deep verification run on every backup. The USB SSD holds
+a 1:1 copy of the 7z export. Status, handover and reboot-lock details: <a href="#_backup_cockpit">Backup Cockpit</a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>User &amp; Access Management</strong></p></td>
@@ -5617,7 +5880,7 @@ factors.</p>
 <div class="content">
 <img src="images/money-precision-pipeline.svg" alt="Pipeline showing how Money values keep exact precision from calculation through to PostgreSQL storage">
 </div>
-<div class="title">Figure 19. Architecture Pipeline: Money Precision and Storage</div>
+<div class="title">Figure 25. Architecture Pipeline: Money Precision and Storage</div>
 </div>
 <div class="sect3">
 <h4 id="_two_precision_worlds"><a class="anchor" href="#_two_precision_worlds"></a><a class="link" href="#_two_precision_worlds">8.1.1. Two Precision Worlds</a></h4>
@@ -5926,7 +6189,7 @@ PDF prints it as a second paragraph in the note box; the XML emits it as an addi
 <div class="content">
 <img src="images/b2c-leistungsort-tax-matrix.svg" alt="Matrix showing all four TaxSupplyType modes" width="100%" height="Ship-To BG-13">
 </div>
-<div class="title">Figure 20. TaxSupplyType (4 Modes), Place of Supply (BG-15 / BG-13) and B2C/B2B Rules</div>
+<div class="title">Figure 26. TaxSupplyType (4 Modes), Place of Supply (BG-15 / BG-13) and B2C/B2B Rules</div>
 </div>
 <div class="paragraph">
 <p>Little Trotter X-Invoice separates general services, immovable-property craft work, physical goods
@@ -5999,7 +6262,7 @@ code + city + country) without <code>&#8230;&#8203;</code> truncation.</p>
 <div class="content">
 <img src="images/b2c-recipient-search-and-capture-ui.svg" alt="Diagram showing RecipientView search and type filter" width="100%" height="and DE vs. LU private invoice capture differences">
 </div>
-<div class="title">Figure 21. Private Recipients (B2C): Search Options, 5&#8594;3 Dialog Tabs &amp; DE vs. LU Invoice Capture</div>
+<div class="title">Figure 27. Private Recipients (B2C): Search Options, 5&#8594;3 Dialog Tabs &amp; DE vs. LU Invoice Capture</div>
 </div>
 <div class="paragraph">
 <p><code>RecipientView</code> and <code>RecipientGridComposer</code> (backed by <code>RecipientReadRepositoryImpl</code> and
@@ -6041,7 +6304,7 @@ prohibit VAT ID, custom Leitweg-ID, and Peppol endpoint (<code>RECIPIENT_CONSUME
 <div class="sect4">
 <h5 id="_private_invoice_consumer_vs_business_invoice_business_capture_differences"><a class="anchor" href="#_private_invoice_consumer_vs_business_invoice_business_capture_differences"></a><a class="link" href="#_private_invoice_consumer_vs_business_invoice_business_capture_differences">8.3.1.2. Private Invoice (<code>CONSUMER</code>) vs. Business Invoice (<code>BUSINESS</code>) Capture Differences</a></h5>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 2. UI and Domain Differences Between Business (B2B) and Private (B2C) Invoice Capture</caption>
+<caption class="title">Table 3. UI and Domain Differences Between Business (B2B) and Private (B2C) Invoice Capture</caption>
 <colgroup>
 <col style="width: 25%;">
 <col style="width: 37.5%;">
@@ -6098,7 +6361,7 @@ prohibit VAT ID, custom Leitweg-ID, and Peppol endpoint (<code>RECIPIENT_CONSUME
 </tbody>
 </table>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 3. Synthetic (<code>datagen</code>) Examples: B2C and Place-of-Supply Scenarios</caption>
+<caption class="title">Table 4. Synthetic (<code>datagen</code>) Examples: B2C and Place-of-Supply Scenarios</caption>
 <colgroup>
 <col style="width: 22.2222%;">
 <col style="width: 22.2222%;">
@@ -6160,7 +6423,7 @@ and Factur-X export paths (the Factur-X route is on standby: kept, not developed
 <div class="content">
 <img src="images/pdf-rendering-pipeline.svg" alt="Pipeline from invoice data through the Typst renderer to the validated PDF/A-3b document" width="100%">
 </div>
-<div class="title">Figure 22. PDF Rendering Pipeline</div>
+<div class="title">Figure 28. PDF Rendering Pipeline</div>
 </div>
 <div class="paragraph">
 <p>The visible base invoice document is rendered via <code>BasePdfRendererPort</code> (<code>kotlin-shared</code>) using
@@ -6218,7 +6481,7 @@ reproduction that is never dispatched (<a href="#adr-034">ADR-034</a>).</p>
 <div class="content">
 <img src="images/invoice-page-budget.svg" alt="Page layout of an invoice showing header" width="85%" height="totals and footer areas">
 </div>
-<div class="title">Figure 23. Invoice Layout Flow and Page Structure</div>
+<div class="title">Figure 29. Invoice Layout Flow and Page Structure</div>
 </div>
 <div class="ulist">
 <ul>
@@ -6292,7 +6555,7 @@ than re-implementing the rule.</p>
 <div class="content">
 <img src="images/invoice-state-machine.svg" alt="State diagram of invoice statuses DRAFT" width="IN_REVIEW" height="ISSUED">
 </div>
-<div class="title">Figure 24. Invoice Lifecycle — State Machine</div>
+<div class="title">Figure 30. Invoice Lifecycle — State Machine</div>
 </div>
 <div class="paragraph">
 <p>The legal edges, verified directly against <code>InvoiceStateMachine.kt</code>:</p>
@@ -6355,7 +6618,7 @@ only way to change the status of an invoice that already exists.</p>
 <div class="content">
 <img src="images/quote-state-machine.svg" alt="State diagram of quote statuses DRAFT" width="REVIEW" height="SENT">
 </div>
-<div class="title">Figure 25. Quote Lifecycle — State Machine</div>
+<div class="title">Figure 31. Quote Lifecycle — State Machine</div>
 </div>
 <div class="paragraph">
 <p><code>QuoteStateMachine</code> (<code>quote-core</code>) owns the quote edges: <code>DRAFT</code> → <code>REVIEW</code>/<code>CANCELLED</code>, <code>REVIEW</code> →
@@ -6582,7 +6845,7 @@ border-box layout by default; individual forms control responsive field arrangem
 <div class="content">
 <img src="images/sequence-save-masterdata-aggregate.svg" alt="Sequence diagram of saving a SenderProfile aggregate and reconciling its child registrations in one transaction">
 </div>
-<div class="title">Figure 26. Sequence: Save Master-Data Aggregate and Child Reconciliation (SenderProfile)</div>
+<div class="title">Figure 32. Sequence: Save Master-Data Aggregate and Child Reconciliation (SenderProfile)</div>
 </div>
 <div class="paragraph">
 <p>Domain regression tests protect validation-before-mutation and child identity. PostgreSQL
@@ -7000,7 +7263,7 @@ export that cannot dirty an invoice or abort on one bad row.</p>
 <div class="content">
 <img src="images/caching-layers.svg" alt="Diagram of the Valkey cache layers: payload exchange" width="receipt checksums and application read caches">
 </div>
-<div class="title">Figure 27. Caching Layers</div>
+<div class="title">Figure 33. Caching Layers</div>
 </div>
 <div class="paragraph">
 <p>Valkey is the <strong>one</strong> cache in this system, used for three distinct things: the text-payload
@@ -7028,7 +7291,7 @@ Cache</a> under Messaging.</p>
 <div class="content">
 <img src="images/event-driven-messaging.svg" alt="Diagram of job and result messages flowing between kotlin-invoice and kotlin-xpdf over NATS JetStream">
 </div>
-<div class="title">Figure 28. Event-Driven Core</div>
+<div class="title">Figure 34. Event-Driven Core</div>
 </div>
 <div class="paragraph">
 <p>An <strong>event</strong> in this architecture is a lightweight reference envelope published on NATS JetStream
@@ -7066,7 +7329,7 @@ domain command and result ports; replacing it with another broker is an adapter 
 <div class="content">
 <img src="images/worker-recovery-mechanics.svg" alt="Diagram of the layered recovery mechanisms of the document generation worker">
 </div>
-<div class="title">Figure 29. Worker Recovery Layers</div>
+<div class="title">Figure 35. Worker Recovery Layers</div>
 </div>
 <div class="paragraph">
 <p>The generation pipeline is asynchronous: <code>kotlin-invoice</code> publishes a <code>GenerationJob</code> onto NATS
@@ -7636,7 +7899,7 @@ never has to touch invoice data and vice versa.</p>
 </ol>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 4. Application Roles and Permission Matrix</caption>
+<caption class="title">Table 5. Application Roles and Permission Matrix</caption>
 <colgroup>
 <col style="width: 30%;">
 <col style="width: 10%;">
@@ -7827,10 +8090,9 @@ section (<code>ExportSheetWriter</code>).</p>
 <div class="sect2">
 <h3 id="_test_strategy_and_test_architecture"><a class="anchor" href="#_test_strategy_and_test_architecture"></a><a class="link" href="#_test_strategy_and_test_architecture">8.14. Test Strategy and Test Architecture</a></h3>
 <div class="paragraph">
-<p>Testing is split across the projects in this repository&#8217;s own Maven reactor, plus one browser-E2E
-project in the sibling <code>little-trotter-admin-tools</code> repository (see
-<a href="#_building_block_view">Building Block View</a> for how the two repositories divide the test and
-tooling projects):</p>
+<p>Testing is split across the projects in this repository&#8217;s own Maven reactor, plus browser-driven E2E,
+synthetic <code>datagen</code>, and disposable Multipass lab orchestration in the sibling <code>little-trotter-admin-tools</code>
+repository (see <a href="#_building_block_view">Building Block View</a> for repository boundaries):</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -7847,56 +8109,67 @@ tooling projects):</p>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-invoice</code> (<code>src/test</code>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Unit tests, JPA/Flyway integration tests (Testcontainers PostgreSQL), and headless Vaadin UI
-tests for views, layout, and menu ergonomics</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">JUnit 6 + Testcontainers; Karibu Testing for server-side Vaadin components (<code>*KaribuTest</code>
-naming), no browser involved</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-invoice</code> &amp; 15 sibling sub-modules (<code>src/test</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2,151 Kotlin test classes (<code>17,741</code> JUnit 6 test methods), 36 dedicated ArchUnit suites executing 196 executable rules (<a href="#adr-025">ADR-025</a>, <a href="#adr-027">ADR-027</a>, <a href="#adr-038">ADR-038</a>), and 206 headless Vaadin Karibu &amp; <code>MonkeyRun</code> suites.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JUnit 6 + Testcontainers PostgreSQL 18; Karibu Testing (<code>*KaribuTest</code>) for server-side Vaadin Flow components without a browser.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-e2e-tests</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">System-level integration tests exercising real infrastructure end-to-end (NATS redelivery/dedup,
-S3 round-trips, receipt/print annexes, e-invoice generation) rather than mocked collaborators; also
-carries the Karibu-based monkey suite — seeded random walks (<code>MonkeyRun</code> support
-class) over the invoice, profile, and system views, surfacing states scripted scenarios do not
-think to try</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">JUnit 6 + Testcontainers (<code>PostgresTestResource</code>, <code>NatsTestResource</code>, <code>S3TestResource</code>,
-<code>ValkeyTestResource</code>), test classes suffixed <code>E2EIT</code>; the monkey suite runs as ITs tagged <code>monkey</code>,
-excluded from the default failsafe run</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-e2e-tests</code> &amp; <code>email-e2e-tests</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">System-level integration tests across real PostgreSQL 18, NATS JetStream, RustFS S3, Valkey, Mailpit, Mustang/KoSIT 1.6.3, and pinned veraPDF 1.30.3, plus <code>monkey</code>-tagged randomized UI walks.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JUnit 6 + Testcontainers (<code>*E2EIT</code>), verifying Factur-X / ZUGFeRD XML and PDF/A-3b conformance end-to-end.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>coverage-report</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Aggregates unit, integration, and E2E exec data across all 12 reactor production modules
-(<code>kotlin-shared</code>, <code>kotlin-xpdf</code>, <code>kotlin-invoice</code>, <code>kotlin-ui-components</code>, <code>kotlin-quotation-xml</code>,
-<code>kotlin-email</code>, <code>kotlin-quote</code>, and contract/identity modules) plus <code>kotlin-e2e-tests</code> (&gt; 17,700
-JUnit test methods across 1,895 test classes) into one coverage figure, gated at 90% line / 90%
-branch (<code>jacoco.line.coverage</code>/<code>jacoco.branch.coverage</code> in the root <code>pom.xml</code>) — the UI layer is
-included in this gate, not carved out</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">JaCoCo <code>report-aggregate</code> in the <code>ci/coverage-report</code> module (<code>post-integration-test</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ci/coverage-report</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Aggregates unit, integration, and JVM E2E execution data across all 16 production sub-modules (<code>3,780</code> classes) plus <code>kotlin-e2e-tests</code> (<code>99.42%</code> line / <code>93.18%</code> branch measured, Vaadin UI included without carve-outs).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JaCoCo <code>report-aggregate</code> gated at 90% line / 90% branch (<code>100%/100%</code> class override on <code>Money</code> and tax evaluators), preceded by mandatory <code>ktlint</code>, ratcheting <code>detekt</code>, and <code>sqlfluff</code> linter gates.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>e2e-test-playwright</code> (sibling <code>little-trotter-admin-tools</code> repository)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Browser-driven system E2E against a fully running compose stack; one spec file per work
-package, test titles beginning with the specification&#8217;s scenario ID (e.g. <code>S1</code>, <code>B3</code>, <code>P2</code>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Playwright/TypeScript; a fixture layer (<code>fixtures/i18n.ts</code> reads the real <code>messages.properties</code>
-at run time via <code>GET /api/i18n/{locale}</code> so label assertions never drift from a hand-copied
-string; <code>fixtures/tags.ts</code> gives every run a unique tag so grid assertions can filter a shared,
-persistent dev database) plus an isolated compose stack at <a href="https://localhost:9443" class="bare">https://localhost:9443</a> (<code>make playwright</code>,
-auto-started, fresh database) — the shared dev stack at <a href="https://localhost" class="bare">https://localhost</a> stays available as an alternate
-target</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>e2e-test-playwright</code> &amp; unified ops cockpit (<code>lhorse</code>) / <code>lt lab</code> (sibling repository)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">91 product Playwright spec suites, 16 ops cockpit (<code>lhorse</code>) suites, and disposable <code>lt-golden</code> Multipass VMs running the unified functional, load, and chaos runner (<code>GANGART</code>, <code>H1–H11</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Playwright/TypeScript with runtime <code>GET /api/i18n/de</code> + <code>tools/i18n-static-keys.ts</code> AST preflight, <code>tools/check_flaky.py</code> retry-flake gate, host memory arbitration (<code>STALLRUHE</code> / <code>ram-slot</code>), and public release gating (<code>GESTÜT</code>).</p></td>
 </tr>
 </tbody>
 </table>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+<div class="title">Standalone Companion Specification: Test Strategy, Quality Gates &amp; lhorse Lab</div>
 <div class="paragraph">
-<p>Linter gates run as Maven <code>exec-maven-plugin</code> executions bound ahead of the test phase and are
-mandatory, not advisory: <code>ktlint-check</code> and <code>detekt-check</code> (with a ratcheting baseline —
-<code>detekt-baseline-ratchet.sh</code> — that only ever tightens) cover Kotlin, <code>sqlfluff-check</code> covers SQL
-migrations, plus a config-format check; all four can be bypassed locally only via an explicit
-<code>-DskipLinterGates=true</code> flag, never silently. The sibling repository&#8217;s <code>make playwright
-CMD=check</code> target runs a TypeScript check and a traceability matrix (<code>tools/spec-matrix.ts</code>)
-reporting which specification scenario IDs are implemented, marked <code>fixme</code>, or still open — the
-same scenario-ID convention that makes Playwright and Kotlin E2E test titles traceable back to
-their originating specification without a separate mapping document.</p>
+<p>For the complete engineering and end-user verification architecture, see the dedicated standalone book
+<a href="test-strategy-and-lab.html">Test Strategy, Quality Gates &amp; lhorse Lab</a>, including:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="test-strategy-and-lab.html#_quality_gates_architecture">Defense-in-Depth Quality Gates</a> — all 7 mandatory gates from pre-commit Gitleaks/ratchets through Dagger hermetic gates (<code>FullPipeline</code>, <code>ReleaseGate</code>, <code>PdfaGate</code>, <code>DocsGate</code>, <code>Sbom</code>, <code>Security</code>), SonarQube/Trivy, disposable lab chaos runner (<code>GANGART</code>), and public release gate (<code>GESTÜT</code>).</p>
+</li>
+<li>
+<p><a href="test-strategy-and-lab.html#_money_and_tax_arithmetic">Cent-Exact Money, Allocation &amp; Statutory Tax Arithmetic</a> — two-precision <code>Money</code> (<code>SCALE=2</code> + <code>ACCUMULATION_SCALE=4</code> / <code>SCALE=10</code> largest-remainder allocation), pure <code>TaxRuleResolver</code>, <code>MoneyArchitectureTest</code>, and class-level <code>100%/100%</code> JaCoCo gates.</p>
+</li>
+<li>
+<p><a href="test-strategy-and-lab.html#_archunit_ddd_governance">Executable DDD Governance via ArchUnit</a> — 36 suites and 196 executable rules enforcing tactical &amp; strategic DDD boundaries at compile/test time.</p>
+</li>
+<li>
+<p><a href="test-strategy-and-lab.html#_static_analysis_maintainability_complexity">Static Analysis, Maintainability &amp; Deep JVM Inspection</a> — <code>detekt</code> complexity ratchets, SonarQube CE (<code>Maintainability A</code>, cognitive/cyclomatic complexity), and JetBrains Qodana JVM (<code>0</code> errors across <code>30,046</code> checks).</p>
+</li>
+<li>
+<p><a href="test-strategy-and-lab.html#_playwright_browser_e2e">Deterministic Vaadin 24 &amp; Anti-Drift Browser E2E (Playwright)</a> — 4 Playwright configs, AST <code>i18n-static-keys.ts</code> preflight, Light-DOM <code>fixtures/ui.ts</code> helpers, and <code>PWxxxxx</code> <code>runTag</code> isolation.</p>
+</li>
+<li>
+<p><a href="test-strategy-and-lab.html#_lhorse_and_lt_lab">Disposable Multipass Verification Appliances &amp; Stress/Chaos Load Testing (lhorse &amp; lt lab)</a> — 11 stress profiles, <code>V1–V5</code> cross-session probes, seeded <code>SIGKILL</code>/RustFS chaos (<code>H1–H11</code>), Linux PSI contamination checks, and the English Web &amp; TUI visual tour.</p>
+</li>
+<li>
+<p><a href="test-strategy-and-lab.html#_lhorse_open_source_2028">lhorse 2028 Open-Source Roadmap</a> — the 2026–2028 trajectory toward a 100% Apache-2.0 standalone release.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
 </div>
 </div>
 <div class="sect2">
@@ -8496,10 +8769,39 @@ left untouched; each ADR below cites its source.</p>
 anchors still resolve, so existing references to either keep working.</p>
 </div>
 <div class="paragraph">
-<p>A new ADR uses the sections Status, Context, Decision, Alternatives Considered and Consequences.
-Its Status names the <strong>PO approval (date)</strong> whenever the decision changes what users or recipients
-see in generated output (PDF pages, XML content, mail text); without that entry the change is not
-merged.</p>
+<p>A new ADR uses the following presentation structure, in this order:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><code>== Status</code> — decision state, date, and any required product-owner approval.</p>
+</li>
+<li>
+<p><code>== Context</code> — the problem, forces, and relevant constraints.</p>
+</li>
+<li>
+<p><code>== Decision</code> — the chosen approach and its implementation-relevant boundaries.</p>
+</li>
+<li>
+<p><code>== Alternatives Considered</code> — options considered and why they were rejected; omit only when
+no meaningful alternative was evaluated.</p>
+</li>
+<li>
+<p><code>== Consequences</code> — positive and negative outcomes, with <code>=== Mitigation</code> where needed.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Amendments and topic-specific detail belong under the relevant section as third-level headings;
+they do not replace the five top-level sections. Keep lists and tables for comparable items, use
+AsciiDoc markup consistently, and retain source attribution at the end of the record. Do not
+rewrite historical decision content merely to make every record identical: preserve anchors,
+meaning, and decision history when aligning its structure.</p>
+</div>
+<div class="paragraph">
+<p>Whenever a decision changes what users or recipients see in generated output (PDF pages, XML
+content, mail text), its Status names the <strong>PO approval (date)</strong>; without that entry the change is
+not merged.</p>
 </div>
 <div class="sect2">
 <h3 id="_overview_2"><a class="anchor" href="#_overview_2"></a><a class="link" href="#_overview_2">9.1. Overview</a></h3>
@@ -15082,16 +15384,20 @@ valid and <code>lt user reset-password</code> stays the fallback. No wizard code
 </div>
 <div class="sect3">
 <h4 id="adr-051"><a class="anchor" href="#adr-051"></a><a class="link" href="#adr-051">9.31.20. ADR-051: Private-Customer (B2C) Invoices — PDF-First Dispatch, Optional XML, and Craft-Trade Notice</a></h4>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>Status:</strong> Accepted; PO approval of visible output changes: 2026-11-14 (<code>docs/adr/ADR-002-privatkunden-rechnung-pdf.md</code>, <code>docs/step-test.md</code>).</p>
-</li>
-<li>
-<p><strong>Context:</strong> B2B e-invoices (ZUGFeRD 2.x, Factur-X, XRechnung) require both PDF/A-3 with embedded XML and a separate XML mail attachment. Private customers (<code>CustomerType.CONSUMER</code>) have no legal e-invoicing mandate, often lack B2B identifiers (VAT ID, Leitweg-ID, Peppol endpoint), and expect a readable PDF without unsolicited XML files. At the same time, craft-trade businesses must print the statutory two-year retention notice on private-customer property-work invoices.</p>
-</li>
-<li>
-<p><strong>Decision:</strong></p>
+<div class="sect4">
+<h5 id="_status_49"><a class="anchor" href="#_status_49"></a><a class="link" href="#_status_49">9.31.20.1. Status</a></h5>
+<div class="paragraph">
+<p>Accepted; PO approval of visible output changes: 2026-11-14 (<code>docs/adr/ADR-002-privatkunden-rechnung-pdf.md</code>, <code>docs/step-test.md</code>).</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_context_49"><a class="anchor" href="#_context_49"></a><a class="link" href="#_context_49">9.31.20.2. Context</a></h5>
+<div class="paragraph">
+<p>B2B e-invoices (ZUGFeRD 2.x, Factur-X, XRechnung) require both PDF/A-3 with embedded XML and a separate XML mail attachment. Private customers (<code>CustomerType.CONSUMER</code>) have no legal e-invoicing mandate, often lack B2B identifiers (VAT ID, Leitweg-ID, Peppol endpoint), and expect a readable PDF without unsolicited XML files. At the same time, craft-trade businesses must print the statutory two-year retention notice on private-customer property-work invoices.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_decision_49"><a class="anchor" href="#_decision_49"></a><a class="link" href="#_decision_49">9.31.20.3. Decision</a></h5>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
@@ -15104,32 +15410,36 @@ valid and <code>lt user reset-password</code> stays the fallback. No wizard code
 <p><strong>Domain invariants and sentinel:</strong> <code>BuyerReferenceRequirement</code> supplies the <code>PRIVATKUNDE</code> sentinel for BT-10 when <code>CONSUMER</code> has no buyer reference. <code>Recipient</code> enforces first and last name while prohibiting VAT ID, Leitweg-ID, and Peppol endpoint for <code>CONSUMER</code>. <code>Invoice.reverseCharge</code> is hard-blocked (<code>false</code>) for <code>CONSUMER</code>.</p>
 </li>
 <li>
-<p><strong>Craft-trade notice:</strong> When the wording profile is <code>HANDWERK</code>, the recipient is <code>CONSUMER</code>, and the sender profile switch is on, <code>ConsumerNotePolicy</code> copies the localized private-customer notice into <code>InvoiceTexts</code> (editable in draft, frozen in <code>InvoicePartySnapshot</code> on <code>&#8594; ISSUED</code>, printed in the PDF note box and exported as <code>BT-22</code>).</p>
+<p><strong>Craft-trade notice:</strong> When the wording profile is <code>HANDWERK</code>, the recipient is <code>CONSUMER</code>, and the sender profile switch is on, <code>ConsumerNotePolicy</code> copies the localized private-customer notice into <code>InvoiceTexts</code> (editable in draft, frozen in <code>InvoicePartySnapshot</code> on <code>&#8594; ISSUED</code>, printed in the PDF note box and exported as <code>BT-22</code>).
+== Alternatives Considered
+Suppressing XML generation altogether for B2C (rejected: loses structured archive data when prerequisites are present); forcing both attachments for B2C (rejected: poor recipient experience).</p>
 </li>
 </ol>
 </div>
-</li>
-<li>
-<p><strong>Alternatives Considered:</strong> Suppressing XML generation altogether for B2C (rejected: loses structured archive data when prerequisites are present); forcing both attachments for B2C (rejected: poor recipient experience).</p>
-</li>
-<li>
-<p><strong>Consequences:</strong> Private recipients receive clean PDF invoices without irrelevant XML attachments; B2B behavior remains unchanged; PDF-only fallback guarantees invoice delivery even when B2B identifiers are absent.</p>
-</li>
-</ul>
+</div>
+<div class="sect4">
+<h5 id="_consequences_49"><a class="anchor" href="#_consequences_49"></a><a class="link" href="#_consequences_49">9.31.20.4. Consequences</a></h5>
+<div class="paragraph">
+<p>Private recipients receive clean PDF invoices without irrelevant XML attachments; B2B behavior remains unchanged; PDF-only fallback guarantees invoice delivery even when B2B identifiers are absent.</p>
+</div>
 </div>
 </div>
 <div class="sect3">
 <h4 id="adr-052"><a class="anchor" href="#adr-052"></a><a class="link" href="#adr-052">9.31.21. ADR-052: Place of Supply (<code>WorkSite</code> / BG-15 / BT-70), <code>TaxSupplyType</code> Separation, and Multi-VAT-ID Display for B2C</a></h4>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>Status:</strong> Accepted; PO approval of visible output changes: 2026-11-14 (<code>docs/adr/ADR-003-b2c-leistungsort-ustid-pdf.md</code>) and 2026-11-15 (<code>docs/work-site-delivery-party/spec.md</code>, Option A).</p>
-</li>
-<li>
-<p><strong>Context:</strong> German VAT law distinguishes general services (§ 3a Abs. 1 &amp; 2 UStG), immovable-property craft/construction work (§ 3a Abs. 3 Nr. 1 UStG / Art. 47 MwStSystRL — governed by the physical work site), and cross-border goods deliveries (§ 3c / § 6a UStG — governed by the ship-to address and the 10,000 EUR EU OSS threshold). Previously, B2B and B2C used different work-site UI overlays, cross-border B2C PDFs showed at most one seller VAT ID in <code>pinfoBox</code>, and long work-site names or streets risked truncation in the PDF metadata box.</p>
-</li>
-<li>
-<p><strong>Decision:</strong></p>
+<div class="sect4">
+<h5 id="_status_50"><a class="anchor" href="#_status_50"></a><a class="link" href="#_status_50">9.31.21.1. Status</a></h5>
+<div class="paragraph">
+<p>Accepted; PO approval of visible output changes: 2026-11-14 (<code>docs/adr/ADR-003-b2c-leistungsort-ustid-pdf.md</code>) and 2026-11-15 (<code>docs/work-site-delivery-party/spec.md</code>, Option A).</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_context_50"><a class="anchor" href="#_context_50"></a><a class="link" href="#_context_50">9.31.21.2. Context</a></h5>
+<div class="paragraph">
+<p>German VAT law distinguishes general services (§ 3a Abs. 1 &amp; 2 UStG), immovable-property craft/construction work (§ 3a Abs. 3 Nr. 1 UStG / Art. 47 MwStSystRL — governed by the physical work site), and cross-border goods deliveries (§ 3c / § 6a UStG — governed by the ship-to address and the 10,000 EUR EU OSS threshold). Previously, B2B and B2C used different work-site UI overlays, cross-border B2C PDFs showed at most one seller VAT ID in <code>pinfoBox</code>, and long work-site names or streets risked truncation in the PDF metadata box.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_decision_50"><a class="anchor" href="#_decision_50"></a><a class="link" href="#_decision_50">9.31.21.3. Decision</a></h5>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
@@ -15145,18 +15455,18 @@ valid and <code>lt user reset-password</code> stays the fallback. No wizard code
 <p><strong>Multi-VAT-ID display in B2C cross-border PDFs (<code>pinfoBox</code>):</strong> When <code>CONSUMER</code> has <code>workSiteAddress.country != DE</code> or <code>recipient.country != DE</code>, <code>pinfoBox</code> prints the seller&#8217;s German VAT ID plus deduplicated matching foreign seller registrations for the work-site and recipient countries. B2B EN 16931 single-VAT-ID resolution (<code>BT-31</code>) remains unchanged.</p>
 </li>
 <li>
-<p><strong>On-site B2C foreign registration gate:</strong> <code>TaxRules</code> (<code>TAX.ON_SITE_B2C_REGISTRATION_REQUIRED</code>) blocks finalization when <code>ON_SITE_WORK_OR_ASSEMBLY</code> targets a foreign property for a <code>CONSUMER</code> without a matching foreign seller VAT registration (OSS does not apply to immovable property).</p>
+<p><strong>On-site B2C foreign registration gate:</strong> <code>TaxRules</code> (<code>TAX.ON_SITE_B2C_REGISTRATION_REQUIRED</code>) blocks finalization when <code>ON_SITE_WORK_OR_ASSEMBLY</code> targets a foreign property for a <code>CONSUMER</code> without a matching foreign seller VAT registration (OSS does not apply to immovable property).
+== Alternatives Considered
+Keeping separate B2B/B2C address overlays (rejected: duplicated state and inconsistent persistence); truncating long work-site names in <code>invoiceInfo</code> with <code>fit-line</code> (rejected: hides branch/property identifiers needed for tax audits).</p>
 </li>
 </ol>
 </div>
-</li>
-<li>
-<p><strong>Alternatives Considered:</strong> Keeping separate B2B/B2C address overlays (rejected: duplicated state and inconsistent persistence); truncating long work-site names in <code>invoiceInfo</code> with <code>fit-line</code> (rejected: hides branch/property identifiers needed for tax audits).</p>
-</li>
-<li>
-<p><strong>Consequences:</strong> Cross-border B2B consulting stays one-click Reverse Charge (<code>DOMESTIC_GENERAL</code> default), while craft-trade and distance-sale scenarios enforce legally accurate place-of-supply rules in UI, PDF, and CII XML.</p>
-</li>
-</ul>
+</div>
+<div class="sect4">
+<h5 id="_consequences_50"><a class="anchor" href="#_consequences_50"></a><a class="link" href="#_consequences_50">9.31.21.4. Consequences</a></h5>
+<div class="paragraph">
+<p>Cross-border B2B consulting stays one-click Reverse Charge (<code>DOMESTIC_GENERAL</code> default), while craft-trade and distance-sale scenarios enforce legally accurate place-of-supply rules in UI, PDF, and CII XML.</p>
+</div>
 </div>
 </div>
 </div>
@@ -15179,7 +15489,7 @@ quality gates</strong> rank second because they keep every other goal from silen
 <div class="content">
 <img src="images/quality-tree.svg" alt="Quality tree: six quality goals mapped to attributes and enforcement mechanisms">
 </div>
-<div class="title">Figure 30. Quality Attributes — Little Trotter X-Invoice</div>
+<div class="title">Figure 36. Quality Attributes — Little Trotter X-Invoice</div>
 </div>
 </div>
 <div class="sect2">
@@ -15272,9 +15582,7 @@ rule evaluation) carry a 100%/100% <code>CLASS</code>-level override.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">QS-6</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">UI system correctness (full-stack)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Developer or agent</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The Playwright E2E suite (<code>e2e-test-playwright/</code>, sibling <code>little-trotter-admin-tools</code>
-repository, 91 spec files, 372 browser tests) runs against isolated lab VMs (<code>lt lab</code>) or
-compose stacks on the server or locally.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Playwright E2E suite (<code>116</code> spec files, <code>520</code> browser tests: <code>109</code> suites / <code>470</code> tests in sibling <code>e2e-test-playwright/</code> plus <code>7</code> suites / <code>50</code> tests in <code>kotlin-e2e-tests/playwright/</code>) runs against isolated lab VMs (<code>lt lab</code>) or compose stacks on the server or locally.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Every spec exercises the browser → Vaadin → application → NATS → <code>kotlin-xpdf</code> → RustFS
 chain the way an Office Manager would, using i18n-label-driven selectors.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The full suite passes against isolated lab VMs (<code>lt lab</code>) and compose stacks with zero-skip
@@ -15384,6 +15692,30 @@ issues its fixed-interval poll requests until that narrowing lands.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Issues an invoice and opens its e-mail editor while a bulk of other document jobs is queued.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The interactive document runs in its own lane (subject <code>document-jobs-interactive</code>, consumer <code>kotlin-xpdf-interactive</code>) and does not wait behind the bulk backlog. Limit: at most 10 s from the send action until the document is <code>READY</code>. If the limit is exceeded the editor does not fail: the send button shows "Dokument wird erzeugt &#8230;&#8203;" and the editor opens when the document exists (see <a href="#_open_mail_editor">Open the Invoice E-Mail Editor</a>).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">E2E <code>InvoiceMailLaneIsolationE2EIT</code> creates a bulk of synthetic invoices (default 500, property <code>e2e.bulk.invoices</code>), queues them as bulk jobs, triggers one send action and checks that the interactive document is <code>READY</code> within 10 s. Residual risk and the pending load test on the test host: <a href="#_risks_and_technical_debt">R-13</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-LAB-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Resilience / domain correctness</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Chaos injector (<code>lt lab test start</code> / <code>stress/run.sh</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">During Phase 2 of a unified lab chaos run (<code>GANGART</code>, <code>faults</code> profile), the harness injects seeded <code>SIGKILL</code> + <code>2 s</code> restarts across <code>little-trotter-invoice</code>, <code>kotlin-xpdf</code>, <code>valkey</code>, and <code>nats</code>, graceful <code>postgres</code> fast-restarts, and a <code>20 s</code> <code>rustfs</code> S3 outage under continuous <code>faultsMix</code> load.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Queued rendering and storage tasks recover within <code>&#8656; 90 s</code> container health windows without dropping in-flight jobs, breaking audit linkage, or leaking database locks (<a href="test-strategy-and-lab.html#_stress_and_chaos_load_testing">Test Strategy, Quality Gates &amp; lhorse Lab</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All 11 post-run invariants <code>H1–H11</code> pass deterministically: zero Vaadin/HTTP 5xx outside fault grace (<code>H1</code>), zero unexpected restarts/OOM (<code>H2</code>), zero internal error notifications (<code>H3</code>), passing <code>V1–V4</code> cross-session truths (<code>H4</code>), <code>0</code> non-terminal <code>generation_job</code> rows (<code>H5</code>), gapless UStG § 14 numbers + intact GoBD journal chain + S3 <code>sha256_checksum</code> parity (<code>H6</code>), <code>0</code> Postgres deadlocks/unknown <code>ERROR</code> logs (<code>H7</code>), <code>&lt; 10 s</code> end responsiveness (<code>H8</code>), zero dead core flows (<code>H9</code>), stage error rate <code>&#8656; 5%</code> (<code>H10</code>), and RustFS session recovery <code>&#8656; 60 s</code> (<code>H11</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-LAB-2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Operability / honest reporting</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Operator / CI runner</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A disposable VM lab run (<code>GANGART</code>) starts while host memory headroom is constrained, Linux PSI / foreign host load interferes, or a verifier probe records <code>0</code> samples.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The host memory arbiter (<code>STALLRUHE</code> + <code>ram-slot</code>) enforces machine-wide RAM leases plus live <code>MemAvailable</code> against VM RAM + <code>2 GB</code> host reserve before touching services; <code>report.py</code> and <code>lt lab</code> enforce strict verdict precedence (<code>INVALID-ENV</code> &gt; <code>INVALID-SUITE</code> &gt; <code>RED</code> &gt; <code>NOT PERFORMED</code> &gt; <code>ORANGE</code> &gt; <code>GREEN</code>) plus PSI contamination checks (<a href="test-strategy-and-lab.html#_stress_and_chaos_load_testing">Test Strategy, Quality Gates &amp; lhorse Lab</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Insufficient memory aborts cleanly before launch with an explicit <code>NOT PERFORMED</code> verdict and exact byte counts; PSI/preflight aborts report <code>INVALID-ENV</code> / <code>ENV-CONTAMINATED</code>, <code>0</code>-sample <code>V3</code>/<code>V5</code> probes report <code>INVALID-SUITE</code>, and single-pass <code>--repeat-each 2</code> flakes report <code>ORANGE</code> rather than <code>GREEN</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QS-LAB-3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ergonomics / accessibility</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Operator (Web Cockpit or TUI over SSH/tmux)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An operator runs the unified ops cockpit (<code>lhorse</code>) across Light/Dark themes (<code>LT_THEME</code>), via keyboard-only numeric navigation, or with <code>NO_COLOR=1</code> in a monochrome terminal.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lhorse</code> renders both Web Cockpit and Bubble Tea TUI from one state model with <code>WCAG 2.1 AA</code> contrast, numeric <code>1–6</code> box shortcuts (zero function keys), glyph-backed statuses (<code>● ◐ ▲ ○ ✕ —</code>), and <code>$ lt &#8230;&#8203;</code> command previews (<a href="test-strategy-and-lab.html#_lhorse_and_lt_lab">Test Strategy, Quality Gates &amp; lhorse Lab</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verified by 16 <code>lhorse</code> Playwright E2E spec suites and Go TUI snapshot tests (<code>259</code> Go test files in <code>admin-tools/ui</code>): <code>&gt;= 4.5:1</code> text contrast in Light/Dark modes and 100% operational legibility under <code>NO_COLOR=1</code>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -15945,11 +16277,11 @@ file.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Generated</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">2026-11-26</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-12-01</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Version</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">0.9.80-SNAPSHOT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.9.84-SNAPSHOT</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">License</p></td>
@@ -15989,7 +16321,7 @@ actually models are cross-referenced here rather than repeated: system context i
 <div class="content">
 <img src="images/structurizr-SystemContext-key.svg" alt="System Context notation" width="100%">
 </div>
-<div class="title">Figure 31. System Context elements and notation</div>
+<div class="title">Figure 37. System Context elements and notation</div>
 </div>
 </div>
 <div class="sect2">
@@ -16001,13 +16333,13 @@ actually models are cross-referenced here rather than repeated: system context i
 <div class="content">
 <img src="images/structurizr-Containers-key.svg" alt="Container notation" width="100%">
 </div>
-<div class="title">Figure 32. Container elements and notation</div>
+<div class="title">Figure 38. Container elements and notation</div>
 </div>
 <div class="imageblock text-center">
 <div class="content">
 <img src="images/structurizr-Components-key.svg" alt="Component notation" width="100%">
 </div>
-<div class="title">Figure 33. Component elements and notation</div>
+<div class="title">Figure 39. Component elements and notation</div>
 </div>
 </div>
 <div class="sect2">
@@ -16019,7 +16351,7 @@ actually models are cross-referenced here rather than repeated: system context i
 <div class="content">
 <img src="images/structurizr-ServerDeployment-key.svg" alt="Deployment notation" width="100%">
 </div>
-<div class="title">Figure 34. Deployment elements and notation</div>
+<div class="title">Figure 40. Deployment elements and notation</div>
 </div>
 </div>
 </div>
@@ -16195,8 +16527,8 @@ components.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 0.9.80-SNAPSHOT<br>
-Last updated 2026-11-26 19:19:56 UTC
+Version 0.9.84-SNAPSHOT<br>
+Last updated 2026-12-01 16:02:05 UTC
 </div>
 </div>
 </body>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 620" width="100%" height="auto" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Menlo, Monaco, Consolas, monospace">
+  <defs>
+    <filter id="shadow-cli-backup" x="-5%" y="-5%" width="110%" height="110%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Terminal Window Background with Shadow -->
+  <rect x="20" y="20" width="840" height="580" rx="10" fill="#181825" stroke="#313244" stroke-width="1.5" filter="url(#shadow-cli-backup)"/>
+
+  <!-- Titlebar -->
+  <path d="M 20 30 Q 20 20 30 20 L 850 20 Q 860 20 860 30 L 860 55 L 20 55 Z" fill="#11111b"/>
+  <circle cx="42" cy="37" r="6" fill="#f38ba8"/>
+  <circle cx="62" cy="37" r="6" fill="#f9e2af"/>
+  <circle cx="82" cy="37" r="6" fill="#a6e3a1"/>
+  <text x="440" y="42" fill="#a6adc8" font-size="12" text-anchor="middle" font-weight="500">stefan@trotter-host: ~ (lt backup status)</text>
+
+  <!-- Command prompt line -->
+  <text x="45" y="88" fill="#a6e3a1" font-size="13" font-weight="bold">ops@trotter-server</text>
+  <text x="180" y="88" fill="#89dceb" font-size="13">:</text>
+  <text x="190" y="88" fill="#89b4fa" font-size="13">~</text>
+  <text x="205" y="88" fill="#cdd6f4" font-size="13">$ lt backup status --instance prod</text>
+
+  <!-- Output Header -->
+  <text x="45" y="120" fill="#5C6BC0" font-size="13" font-weight="bold">Sicherungsstatus — Instanz prod</text>
+
+  <!-- Light & Reason -->
+  <text x="45" y="145" fill="#cdd6f4" font-size="12">Status: </text>
+  <rect x="100" y="132" width="55" height="18" rx="3" fill="#2e7d32"/>
+  <text x="127" y="145" fill="#FFFFFF" font-size="11" font-weight="bold" text-anchor="middle">GRÜN</text>
+  <text x="165" y="145" fill="#4CAF50" font-size="12">— Sicherungszustand in Ordnung</text>
+
+  <!-- Runs & Timestamps -->
+  <text x="45" y="175" fill="#a6adc8" font-size="12">Letzter Lauf: ok (14.10.2026 02:41)  ·  Letzter Erfolg: 14.10.2026 02:41  ·  Tiefe Prüfung: 14.10.2026 02:41</text>
+
+  <!-- Steps Block -->
+  <text x="45" y="205" fill="#89b4fa" font-size="12" font-weight="bold">Schritte</text>
+  <text x="65" y="225" fill="#cdd6f4" font-size="11">Bestandsprüfung:        ok (4 s)          Objektspiegel:          ok (45 s)</text>
+  <text x="65" y="243" fill="#cdd6f4" font-size="11">Datenbank (pgBackRest): ok (28 s)         Sicherung (restic):     ok (180 s)</text>
+  <text x="65" y="261" fill="#cdd6f4" font-size="11">Prüfung (verify):       ok (95 s)         Abholverzeichnis:       ok (32 s)</text>
+  <text x="65" y="279" fill="#6c7086" font-size="11">Wartung:                übersprungen (0 s)</text>
+
+  <!-- PITR / DB Info -->
+  <text x="45" y="310" fill="#89b4fa" font-size="12" font-weight="bold">Wiederherstellung &amp; Datenbank</text>
+  <text x="65" y="330" fill="#cdd6f4" font-size="11">Wiederherstellbar ab: 07.10.2026 03:00 bis 14.10.2026 02:40 (pgBackRest: ok)</text>
+  <text x="65" y="348" fill="#a6adc8" font-size="11">Letzte Vollsicherung: 07.10.2026 03:00  ·  Letzte inkrementelle: 14.10.2026 03:00</text>
+  <text x="65" y="366" fill="#a6adc8" font-size="11">Objektspiegel: ok, synchronisiert 14.10.2026 02:45, 1.234 Objekte, 4,1 GB, frei 92,0 GB</text>
+
+  <!-- Generations -->
+  <text x="45" y="398" fill="#89b4fa" font-size="12" font-weight="bold">Generationen</text>
+  <text x="65" y="418" fill="#cdd6f4" font-size="11">täglich:   7 vorhanden, neueste 14.10.2026 02:41, geprüft: ja</text>
+  <text x="65" y="436" fill="#cdd6f4" font-size="11">monatlich: 12 vorhanden, neueste 01.10.2026 03:10, geprüft: ja</text>
+  <text x="65" y="454" fill="#cdd6f4" font-size="11">jährlich:  1 vorhanden, neueste 14.10.2026 02:45, geprüft: ja</text>
+
+  <!-- Storage & Operations -->
+  <text x="45" y="485" fill="#89b4fa" font-size="12" font-weight="bold">Speicher &amp; Betrieb</text>
+  <text x="65" y="505" fill="#cdd6f4" font-size="11">Abholverzeichnis: /backups/little-trotter/prod/abholung — belegt 3,8 GB, frei 92,0 GB</text>
+  <text x="65" y="523" fill="#cdd6f4" font-size="11">Zeitplan:         Sicherung um 02:30 Uhr, geschätzt 384 s, Konflikt: nein, nächster: 15.10. 02:30</text>
+  <text x="65" y="541" fill="#cdd6f4" font-size="11">Betriebsstatus:   Samba an · Sonntagsfenster an · Update-Ring R2 · Reboot-Sperre: keine</text>
+  <text x="65" y="559" fill="#a6adc8" font-size="11">Alarm &amp; Support:  kein offener Alarm · Alert-Mail: 2 Adressen · Support: support@little-trotter.org</text>
+
+  <!-- Prompt cursor -->
+  <text x="45" y="585" fill="#a6e3a1" font-size="13" font-weight="bold">ops@trotter-server</text>
+  <text x="180" y="585" fill="#89dceb" font-size="13">:</text>
+  <text x="190" y="585" fill="#89b4fa" font-size="13">~</text>
+  <text x="205" y="585" fill="#cdd6f4" font-size="13">$ </text>
+  <rect x="220" y="573" width="8" height="15" fill="#f5e0dc"/>
+</svg>

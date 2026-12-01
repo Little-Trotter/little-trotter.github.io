@@ -1101,3 +1101,249 @@ svg text[font-size="20"] {
     background: var(--lt-text-disabled);
   }
 }
+
+/* ==========================================================================
+   Unified Google Bauhaus Brand Bar, Subdoc Navigation & Ergonomics
+   Shared across ALL documentation pages AND architecture canvases.
+   ========================================================================== */
+
+.lt-reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: var(--lt-accent);
+  z-index: 1300;
+  pointer-events: none;
+}
+
+.lt-brand-bar {
+  background: var(--lt-header-bg, #003366);
+  color: var(--lt-header-text, #ffffff);
+  border-bottom: 3px solid var(--lt-accent, #1A73E8);
+  margin: 0 calc(-1 * var(--content-pad, 2rem));
+  padding: 0.75rem var(--content-pad, 2rem);
+}
+
+body.aic-page .lt-brand-bar,
+body.acc-page .lt-brand-bar {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.lt-brand-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: var(--measure, 54rem);
+  margin: 0;
+}
+
+body.aic-page .lt-brand-bar__inner,
+body.acc-page .lt-brand-bar__inner,
+body.aic-page .lt-subnav__inner,
+body.acc-page .lt-subnav__inner {
+  max-width: 1700px;
+}
+
+.lt-brand-bar__logo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.lt-brand-bar__icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+  border-radius: 0;
+}
+
+.lt-brand-bar__text {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.lt-brand-bar__title {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--lt-header-text, #ffffff);
+}
+
+.lt-brand-bar__subtitle {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #c0d8f8;
+  letter-spacing: 0.04em;
+  margin-top: 0.1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .lt-brand-bar__subtitle {
+    color: var(--lt-text-secondary, #BDC1C6);
+  }
+}
+
+.lt-brand-bar__badges {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.lt-brand-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--lt-header-text, #ffffff);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+}
+
+a.lt-brand-badge:hover {
+  background: rgba(255, 255, 255, 0.24);
+  text-decoration: none;
+}
+
+.lt-brand-badge--preview {
+  background: rgba(251, 188, 5, 0.18);
+  border-color: rgba(251, 188, 5, 0.55);
+  color: #FBBC05;
+}
+
+/* ── Unified Subdoc Navigation Strip (Google Bauhaus) ─────────────────── */
+.lt-subnav {
+  background: var(--lt-surface-raised);
+  border-bottom: 1px solid var(--lt-rule);
+  margin: 0 calc(-1 * var(--content-pad, 2rem)) 1.75rem;
+  padding: 0 var(--content-pad, 2rem);
+}
+
+body.aic-page .lt-subnav,
+body.acc-page .lt-subnav {
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: 1rem;
+}
+
+.lt-subnav__inner {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  max-width: var(--measure, 54rem);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.lt-subnav__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--lt-text-secondary) !important;
+  text-decoration: none !important;
+  border-bottom: 3px solid transparent;
+  border-right: 1px solid var(--lt-rule);
+  transition: var(--transition);
+}
+
+.lt-subnav__link:first-child {
+  border-left: 1px solid var(--lt-rule);
+}
+
+.lt-subnav__link:hover,
+.lt-subnav__link:focus-visible {
+  background: var(--lt-hover);
+  color: var(--lt-accent) !important;
+}
+
+.lt-subnav__link.is-active,
+.lt-subnav__link[aria-current="page"] {
+  background: var(--lt-surface);
+  color: var(--lt-text-primary) !important;
+  border-bottom-color: var(--lt-accent);
+}
+
+/* ── Ergonomic Table Row Hover & Back-to-Top Square ───────────────────── */
+table.tableblock tbody tr:hover td.tableblock {
+  background: var(--lt-hover);
+}
+
+.lt-back-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 5rem;
+  z-index: 1200;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lt-surface);
+  color: var(--lt-text-primary);
+  border: 1px solid var(--lt-rule);
+  border-top: 3px solid var(--lt-text-primary);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition);
+}
+
+.lt-back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lt-back-to-top:hover,
+.lt-back-to-top:focus-visible {
+  background: var(--lt-hover);
+  border-top-color: var(--lt-accent);
+  color: var(--lt-accent);
+}
+
+@media (max-width: 768px) {
+  .lt-brand-bar__badges {
+    display: none;
+  }
+  .lt-brand-bar__inner {
+    gap: 0.75rem;
+  }
+  .lt-brand-bar__icon {
+    width: 38px;
+    height: 38px;
+  }
+  .lt-brand-bar__title {
+    font-size: 0.95rem;
+  }
+}
+
+@media print {
+  .lt-brand-bar,
+  .lt-subnav,
+  .lt-reading-progress,
+  .lt-back-to-top {
+    display: none !important;
+  }
+}

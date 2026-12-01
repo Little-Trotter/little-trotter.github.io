@@ -52,13 +52,17 @@
     `;
     document.body.appendChild(link);
 
-    // Executive Brand Header Banner (A-Concept)
+    // Executive Brand Header Banner (Google Bauhaus — shared across all docs & canvases)
     if (!document.querySelector('.lt-brand-bar')) {
+      const rawRev = document.getElementById('revnumber')?.textContent || '';
+      const revClean = rawRev.replace(/^version\s+/i, '').replace(/,\s*$/, '').trim();
+      const revBadge = revClean ? `<span class="lt-brand-badge">v${revClean}</span>` : '';
+
       const brandBar = document.createElement('div');
       brandBar.className = 'lt-brand-bar';
       brandBar.innerHTML = `
         <div class="lt-brand-bar__inner">
-          <a href="index.html" class="lt-brand-bar__logo-link" title="Little Trotter Homepage">
+          <a href="index.html" class="lt-brand-bar__logo-link" title="Little Trotter Documentation Index">
             <img src="images/little-trotter-head-icon.svg" alt="Little Trotter Horse Head Icon" class="lt-brand-bar__icon" />
           </a>
           <div class="lt-brand-bar__text">
@@ -66,17 +70,72 @@
             <div class="lt-brand-bar__subtitle">X-Invoice</div>
           </div>
           <div class="lt-brand-bar__badges">
-            <span class="lt-brand-badge">v0.9.80-SNAPSHOT</span>
+            <a href="index.html" class="lt-brand-badge" title="Documentation Index">Docs Index</a>
+            ${revBadge}
             <span class="lt-brand-badge lt-brand-badge--preview">Developer Preview</span>
           </div>
         </div>
       `;
+
+      const currentFile = path.split('/').pop() || 'index.html';
+      const subnavItems = [
+        ['index.html', 'Hub'],
+        ['arc42-docs.html', 'arc42'],
+        ['test-strategy-and-lab.html', 'Test & Lab'],
+        ['user-guide.html', 'Praxishandbuch'],
+        ['betrieb-und-wirtschaftlichkeit.html', 'Betrieb & TCO'],
+        ['archivierung-und-uebergabe.html', 'Archivierung'],
+        ['architecture-inception-canvas.html', 'Inception Canvas'],
+        ['architecture-communication-canvas.html', 'Comm Canvas'],
+        ['architecture-glossary.html', 'Glossary'],
+        ['logs.html', 'Logs']
+      ];
+      const subnav = document.createElement('nav');
+      subnav.className = 'lt-subnav';
+      subnav.setAttribute('aria-label', 'Documentation sections');
+      subnav.innerHTML = `<div class="lt-subnav__inner">${subnavItems.map(([href, label]) => {
+        const active = currentFile === href;
+        return `<a href="${href}" class="lt-subnav__link${active ? ' is-active' : ''}"${active ? ' aria-current="page"' : ''}>${label}</a>`;
+      }).join('')}</div>`;
+
       const headerEl = document.getElementById('header') || document.body.firstChild;
       if (headerEl && headerEl.parentNode) {
         headerEl.parentNode.insertBefore(brandBar, headerEl);
+        headerEl.parentNode.insertBefore(subnav, headerEl);
       } else {
-        document.body.insertBefore(brandBar, document.body.firstChild);
+        document.body.insertBefore(subnav, document.body.firstChild);
+        document.body.insertBefore(brandBar, subnav);
       }
+    }
+
+    // Reading progress rule & Back-to-Top geometric button
+    if (!document.querySelector('.lt-reading-progress')) {
+      const progress = document.createElement('div');
+      progress.className = 'lt-reading-progress';
+      progress.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(progress);
+
+      const topBtn = document.createElement('button');
+      topBtn.type = 'button';
+      topBtn.className = 'lt-back-to-top';
+      topBtn.setAttribute('aria-label', 'Scroll back to top');
+      topBtn.setAttribute('title', 'Back to top');
+      topBtn.innerHTML = '&uarr;';
+      topBtn.addEventListener('click', () => {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+      document.body.appendChild(topBtn);
+
+      const updateScroll = () => {
+        const docEl = document.documentElement;
+        const max = docEl.scrollHeight - docEl.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        progress.style.width = `${pct.toFixed(1)}%`;
+        topBtn.classList.toggle('is-visible', window.scrollY > 360);
+      };
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
     }
   });
 </script>
@@ -134,6 +193,7 @@
     footer.innerHTML = `
       <div class="disclaimer-links">
         <a href="https://github.com/little-trotter" target="_blank" rel="noopener">&#169; 2026 little-trotter</a>
+        <a href="../index.html">Handbuch-Hub</a>
         <a href="index.html">Documentation Index</a>
       </div>
       <p class="disclaimer-note">
@@ -948,8 +1008,8 @@
 <h1>Betriebsmodelle und Wirtschaftlichkeit: Cloud vs. On-Premise</h1>
 <div class="details">
 <span id="author" class="author">Projektleitung (https://github.com/eifel42[eifel42])</span><br>
-<span id="revnumber">version 0.9.80-SNAPSHOT,</span>
-<span id="revdate">2026-11-26</span>
+<span id="revnumber">version 0.9.84-SNAPSHOT,</span>
+<span id="revdate">2026-12-01</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Inhaltsverzeichnis</div>
@@ -1076,8 +1136,51 @@ Dieser Leitfaden vergleicht für Little Trotter X-Invoice den Betrieb auf einem 
 <div class="paragraph">
 <p>Grundlage: 1.500 Rechnungen pro Jahr, Belege mit der reduzierten Durchschnittsgröße von 2,5 MB je Rechnung, ohne Personalkosten (Begründung im <a href="#anhang">Anhang</a>). Laut Statistischem Bundesamt nutzen 2025 54 % der Unternehmen ab 10 Beschäftigten kostenpflichtige Cloud-Dienste, kleine Unternehmen (10–49 Beschäftigte) zu 51 % <a href="#q1">[Q1]</a>; Rückschlüsse auf die Kosten im Einzelfall erlaubt das nicht. Preise der Cloud-Anbieter können sich ändern (siehe <a href="#realitaetscheck">Preisentwicklung</a>).</p>
 </div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Tabelle 1. Strategische Entscheidungskriterien für C-Level und Betriebsleitung</caption>
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 22.2222%;">
+<col style="width: 33.3333%;">
+<col style="width: 22.2223%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Stakeholder</th>
+<th class="tableblock halign-left valign-top">Messgröße / Fokus</th>
+<th class="tableblock halign-left valign-top">Strategischer Kernvorteil</th>
+<th class="tableblock halign-left valign-top">Messbare Kennzahl / Nachweis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CFO (Finanzvorstand / Finanzen)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="badge-ok">TCO &amp; Amortisation</span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vollständige Amortisation der Gesamthardware bereits im ersten Betriebsjahr; planbare Einmalkosten statt unbegrenzt steigender SaaS-Abonnements.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>&gt; 13.000 € Ersparnis</strong> über 10 Jahre gegenüber Managed Cloud (siehe <a href="#kosten-10-jahre">Kostenvergleich</a>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CIO (IT-Leitung / IT-Sicherheit)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="badge-ok">Datenresilienz &amp; Hoheit</span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sensible Kunden- und Rechnungsdaten verbleiben im eigenen Unternehmensnetzwerk. Keine Abhängigkeit von US-Hyperscalern oder Drittanbieter-Schnittstellen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>100 % Datenhoheit</strong>, 8 Jahre revisionssichere Belegaufbewahrung (siehe <a href="#speicher-belege-co2e">Speicherkonzept</a>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CEO (Geschäftsführung / Inhaber)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="badge-ok">Compliance &amp; Green IT</span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gesetzliche E-Rechnungspflicht (B2B) ohne monatliche Lizenzgebühren erfüllt; quantifizierbare CO₂e-Reduktion im Rahmen betrieblicher Nachhaltigkeitsziele.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Bis zu 60 % CO₂e-Einsparung</strong> durch automatisierte Nachtabschaltung (siehe <a href="#betriebszeit-modelle">Green-IT-Modell</a>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>DevOps / Systemadministration</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="badge-gate">Betriebsstabilität</span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deterministischer 8-Container-Verbund auf Linux-Basis; wartungsarmer Betrieb mit standardisierten Backup-v5-Zyklen und automatisierter Integritätsprüfung.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>&lt; 2 Personentage/Jahr</strong> regulärer Administrationsaufwand (siehe <a href="#aufwandsvergleich">Aufwandsanalyse</a>).</p></td>
+</tr>
+</tbody>
+</table>
 <table class="tableblock frame-all grid-all stretch decision">
-<caption class="title">Tabelle 1. Modell je Ausgangslage</caption>
+<caption class="title">Tabelle 2. Modell je Ausgangslage</caption>
 <colgroup>
 <col style="width: 28.5714%;">
 <col style="width: 28.5714%;">
@@ -1127,7 +1230,7 @@ Dieser Leitfaden vergleicht für Little Trotter X-Invoice den Betrieb auf einem 
 <p>Die Wahl ähnelt der zwischen Eigenheim und Mietwohnung: Keine Variante ist grundsätzlich besser, entscheidend sind Nutzungsdauer, Eigenleistung und Budgetplanung. Die Modelle unterscheiden sich vor allem darin, wem die Hardware gehört und wer den Betrieb verantwortet.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Tabelle 2. Merkmale der drei Betriebsmodelle</caption>
+<caption class="title">Tabelle 3. Merkmale der drei Betriebsmodelle</caption>
 <colgroup>
 <col style="width: 14.2857%;">
 <col style="width: 28.5714%;">
@@ -1282,7 +1385,7 @@ Näherungen für 1.500 Rechnungen pro Jahr, Belege mit der reduzierten Durchschn
 </table>
 </div>
 <table class="tableblock frame-all grid-all stretch kpi">
-<caption class="title">Tabelle 3. Technikkosten ohne Personal, ca.</caption>
+<caption class="title">Tabelle 4. Technikkosten ohne Personal, ca.</caption>
 <colgroup>
 <col style="width: 33.3333%;">
 <col style="width: 22.2222%;">
@@ -1376,7 +1479,7 @@ Näherungen für 1.500 Rechnungen pro Jahr, Belege mit der reduzierten Durchschn
 <p>Wachsend bzw. rückläufig steht für +10 % bzw. −10 % Rechnungen pro Jahr, jeweils Belege mit der reduzierten Durchschnittsgröße von 2,5 MB je Rechnung. Die Werte sind grobe Näherungen (Herleitung im <a href="#anhang">Anhang</a>).</p>
 </div>
 <table class="tableblock frame-all grid-all stretch kpi">
-<caption class="title">Tabelle 4. Kosten nach Volumen, Jahr 1</caption>
+<caption class="title">Tabelle 5. Kosten nach Volumen, Jahr 1</caption>
 <colgroup>
 <col style="width: 40%;">
 <col style="width: 20%;">
@@ -1425,7 +1528,7 @@ Näherungen für 1.500 Rechnungen pro Jahr, Belege mit der reduzierten Durchschn
 </tbody>
 </table>
 <table class="tableblock frame-all grid-all stretch kpi">
-<caption class="title">Tabelle 5. Kosten nach Volumen, 10 Jahre kumuliert</caption>
+<caption class="title">Tabelle 6. Kosten nach Volumen, 10 Jahre kumuliert</caption>
 <colgroup>
 <col style="width: 40%;">
 <col style="width: 20%;">
@@ -1565,7 +1668,7 @@ Näherungen für 1.500 Rechnungen pro Jahr, Belege mit der reduzierten Durchschn
 <p>Aufwand in Personentagen (PT, 1 PT = 8 Stunden). Die Werte basieren auf praktischen Erfahrungswerten aus dem Realbetrieb.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Tabelle 6. Personalaufwand pro Jahr</caption>
+<caption class="title">Tabelle 7. Personalaufwand pro Jahr</caption>
 <colgroup>
 <col style="width: 33.3333%;">
 <col style="width: 22.2222%;">
@@ -1824,7 +1927,7 @@ Die Cloud besitzt spezifische architektonische Vorzüge, die lokal kaum nachzubi
 <p>Beide Betriebswege verbinden systemspezifische Stärken mit Eigenverantwortung. Das tatsächliche Gewicht der Faktoren hängt von der Infrastruktur und den personellen Kompetenzen im Betrieb ab.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Tabelle 7. Sicherheit, Datenschutz und Abhängigkeit im Vergleich</caption>
+<caption class="title">Tabelle 8. Sicherheit, Datenschutz und Abhängigkeit im Vergleich</caption>
 <colgroup>
 <col style="width: 20%;">
 <col style="width: 40%;">
@@ -1903,7 +2006,7 @@ Die Cloud besitzt spezifische architektonische Vorzüge, die lokal kaum nachzubi
 <p>Jedes Modell verbindet eine bestimmte Kostenstruktur mit einem bestimmten Maß an Eigenverantwortung.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch proscons">
-<caption class="title">Tabelle 8. Stärken und Schwächen je Modell</caption>
+<caption class="title">Tabelle 9. Stärken und Schwächen je Modell</caption>
 <colgroup>
 <col style="width: 20%;">
 <col style="width: 40%;">
@@ -1948,7 +2051,7 @@ Die Cloud besitzt spezifische architektonische Vorzüge, die lokal kaum nachzubi
 <p>Als <strong>Hop</strong> gilt ein Übertragungsschritt zwischen zwei Systemen <a href="#q5">[Q5]</a>.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Tabelle 9. Stationen eines Belegs</caption>
+<caption class="title">Tabelle 10. Stationen eines Belegs</caption>
 <colgroup>
 <col style="width: 12.5%;">
 <col style="width: 50%;">
@@ -2012,7 +2115,7 @@ Im laufenden Betrieb liegen deshalb höchstens neun Rechnungsjahrgänge im Prim�
 <p>In der Praxis variieren Rechnungsanhänge erheblich. Um sowohl für den betrieblichen Alltag (z.&#160;B. Handwerksbetrieb, freie Berufe) als auch für anspruchsvolle IT-Planungen (Worst-Case-Stresstest für Datensicherung und Mail-Gateways) verlässliche Orientierung zu bieten, werden drei praxisnahe Belegszenarien unterschieden.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Tabelle 10. Typische Belegszenarien im Vergleich</caption>
+<caption class="title">Tabelle 11. Typische Belegszenarien im Vergleich</caption>
 <colgroup>
 <col style="width: 18.1818%;">
 <col style="width: 18.1818%;">
@@ -2099,7 +2202,7 @@ Im laufenden Betrieb liegen deshalb höchstens neun Rechnungsjahrgänge im Prim�
 </ul>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Tabelle 11. Speicherbedarf im System nach Volumen (8 Jahre rollierender Bestand)</caption>
+<caption class="title">Tabelle 12. Speicherbedarf im System nach Volumen (8 Jahre rollierender Bestand)</caption>
 <colgroup>
 <col style="width: 40%;">
 <col style="width: 20%;">
@@ -2202,7 +2305,7 @@ Weder die Kosten noch die CO₂e-Angaben sind exakte Messwerte oder Festpreise. 
 <p>Basis: 1.500 Rechnungen pro Jahr, Belege mit der reduzierten Durchschnittsgröße von 2,5 MB je Rechnung, 2–3 Sicherungsfassungen im versendenden Betrieb, Löschung nach Ablauf der 8-Jahres-Frist. Über 10 Jahre sind das im versendenden Betrieb ca. 0,37–0,55 TB-Jahre. Ohne Reduktion wären Speicher, Kosten und CO₂e etwa um den Kompressionsfaktor höher (siehe Hinweis <a href="#kompressionsfaktor">Kompressionsfaktor</a>). Rechenweg im <a href="#anhang">Anhang</a>.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Tabelle 12. Speicherkosten der Rechnungs- und Belegdateien im versendenden Betrieb, 10 Jahre</caption>
+<caption class="title">Tabelle 13. Speicherkosten der Rechnungs- und Belegdateien im versendenden Betrieb, 10 Jahre</caption>
 <colgroup>
 <col style="width: 42.8571%;">
 <col style="width: 28.5714%;">
@@ -2255,7 +2358,7 @@ Weder die Kosten noch die CO₂e-Angaben sind exakte Messwerte oder Festpreise. 
 <p>Strom und CO₂e des Betriebs hängen nicht von der Beleggröße ab, nur der Belegspeicher. Dieser ist wie alle Bewertungen für Belege mit der reduzierten Durchschnittsgröße von 2,5 MB je Rechnung gerechnet.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Tabelle 13. Geschätzter Stromverbrauch und CO₂e über 10 Jahre (versendender Betrieb)</caption>
+<caption class="title">Tabelle 14. Geschätzter Stromverbrauch und CO₂e über 10 Jahre (versendender Betrieb)</caption>
 <colgroup>
 <col style="width: 27.2727%;">
 <col style="width: 18.1818%;">
@@ -2302,7 +2405,7 @@ Weder die Kosten noch die CO₂e-Angaben sind exakte Messwerte oder Festpreise. 
 <p>Die Werte des Betriebs gelten unabhängig von der Beleggröße; der Belegspeicher ist mit Ø 2,5 MB je Rechnung gerechnet.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Tabelle 14. Einordnung der CO₂e-Werte über 10 Jahre</caption>
+<caption class="title">Tabelle 15. Einordnung der CO₂e-Werte über 10 Jahre</caption>
 <colgroup>
 <col style="width: 33.3333%;">
 <col style="width: 22.2222%;">
@@ -2391,7 +2494,7 @@ Weder die Kosten noch die CO₂e-Angaben sind exakte Messwerte oder Festpreise. 
 <p>Der On-Premise-Betrieb auf sparsamer Referenzhardware eröffnet die Wahl zwischen durchgehendem 24/7-Dauerbetrieb und einer zeitgesteuerten Nachtabschaltung (bzw. Wochenend-Ruhemodus). Beide Betriebsmodelle verbinden wirtschaftliche und ökologische Vorteile mit spezifischen betrieblichen Kompromissen. Als Referenzsystem dient ein leistungsfähiger 8-Kern-Mini-PC mit ca. 18 W im 24/7-Linux-Mischbetrieb; für kleinere Betriebe stellt ein Einstiegs-Mini-PC mit 8–12 W eine noch sparsamere Option dar.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Tabelle 15. Vergleich: 24/7-Dauerbetrieb vs. Nachtabschaltung</caption>
+<caption class="title">Tabelle 16. Vergleich: 24/7-Dauerbetrieb vs. Nachtabschaltung</caption>
 <colgroup>
 <col style="width: 25%;">
 <col style="width: 37.5%;">
@@ -2679,7 +2782,7 @@ Die reine monetäre Ersparnis durch Nachtabschaltung bei energieeffizienten Mini
 <p>Alle Beträge gelten für Belege mit der reduzierten Durchschnittsgröße von 2,5 MB je Rechnung.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Tabelle 16. Rechenweg 10 Jahre je Modell (<em>F</em> = 11,2034)</caption>
+<caption class="title">Tabelle 17. Rechenweg 10 Jahre je Modell (<em>F</em> = 11,2034)</caption>
 <colgroup>
 <col style="width: 23.0769%;">
 <col style="width: 15.3846%;">
@@ -2769,7 +2872,7 @@ Die reine monetäre Ersparnis durch Nachtabschaltung bei energieeffizienten Mini
 <div class="sect2">
 <h3 id="_eingangswerte_und_herkunft"><a class="anchor" href="#_eingangswerte_und_herkunft"></a><a class="link" href="#_eingangswerte_und_herkunft">9.3. Eingangswerte und Herkunft</a></h3>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Tabelle 17. Eingangswerte und Herkunft</caption>
+<caption class="title">Tabelle 18. Eingangswerte und Herkunft</caption>
 <colgroup>
 <col style="width: 37.5%;">
 <col style="width: 25%;">
@@ -3067,8 +3170,8 @@ Die reine monetäre Ersparnis durch Nachtabschaltung bei energieeffizienten Mini
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 0.9.80-SNAPSHOT<br>
-Last updated 2026-11-26 19:19:56 UTC
+Version 0.9.84-SNAPSHOT<br>
+Last updated 2026-12-01 16:02:05 UTC
 </div>
 </div>
 </body>

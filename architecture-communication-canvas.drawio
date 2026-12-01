@@ -14,7 +14,7 @@
         <mxCell id="title" value="Little Trotter X-Invoice" style="text;html=1;align=left;verticalAlign=bottom;spacing=0;fontSize=22;fontStyle=1;fontColor=#202124;" vertex="1" parent="1">
           <mxGeometry x="72" y="34" width="1178" height="26" as="geometry"/>
         </mxCell>
-        <mxCell id="meta" value="arc42 · v0.9.80-SNAPSHOT" style="text;html=1;align=right;verticalAlign=bottom;spacing=0;fontSize=11;fontColor=#5F6368;" vertex="1" parent="1">
+        <mxCell id="meta" value="arc42 · v0.9.84-SNAPSHOT" style="text;html=1;align=right;verticalAlign=bottom;spacing=0;fontSize=11;fontColor=#5F6368;" vertex="1" parent="1">
           <mxGeometry x="72" y="20" width="1178" height="40" as="geometry"/>
         </mxCell>
         <mxCell id="frame" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#DADCE0;strokeWidth=3;" vertex="1" parent="1">
@@ -50,7 +50,7 @@
         <mxCell id="stakeholders-bar" value="" style="rounded=0;html=1;fillColor=#188038;strokeColor=none;" vertex="1" parent="1">
           <mxGeometry x="40" y="320" width="6" height="220" as="geometry"/>
         </mxCell>
-        <mxCell id="quality" value="&lt;font color=&#x27;#455A64&#x27;&gt;&lt;b style=&#x27;font-size:13px&#x27;&gt;Quality Requirements&lt;/b&gt;&lt;/font&gt;&lt;br&gt;• &lt;b&gt;Norm Conformance&lt;/b&gt;: Validation against KoSIT and veraPDF.&lt;br&gt;• &lt;b&gt;Quality Gates&lt;/b&gt;: Mandatory 90% line and branch JaCoCo test gates across all backend and UI modules.&lt;br&gt;• &lt;b&gt;Comprehensive Coverage&lt;/b&gt;: 1,895 JVM test suites (&gt; 17.7k JUnit checks: unit, Karibu, IT, E2E) plus 91 Playwright E2E spec suites (372 checks).&lt;br&gt;• &lt;b&gt;Resource Thrift&lt;/b&gt;: Small-footprint services optimized for low-power hardware (~128 MiB NATS, lean JVM).&lt;br&gt;• &lt;b&gt;Accessibility &amp; Usability&lt;/b&gt;: ARIA keyboard navigation, dark mode support, and resilient state handling." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=10;fontColor=#202124;fillColor=#FFFFFF;strokeColor=#DADCE0;strokeWidth=2;" vertex="1" parent="1">
+        <mxCell id="quality" value="&lt;font color=&#x27;#455A64&#x27;&gt;&lt;b style=&#x27;font-size:13px&#x27;&gt;Quality Requirements&lt;/b&gt;&lt;/font&gt;&lt;br&gt;• &lt;b&gt;Norm Conformance&lt;/b&gt;: Validation against KoSIT and veraPDF.&lt;br&gt;• &lt;b&gt;Quality Gates&lt;/b&gt;: Mandatory 90% line and branch JaCoCo test gates across all backend and UI modules.&lt;br&gt;• &lt;b&gt;Comprehensive Coverage&lt;/b&gt;: 2,151 JUnit suites (17,741 checks incl. 117 *E2EIT / 450 system E2E tests) plus 116 Playwright E2E spec suites (520 browser checks).&lt;br&gt;• &lt;b&gt;Resource Thrift&lt;/b&gt;: Small-footprint services optimized for low-power hardware (~128 MiB NATS, lean JVM).&lt;br&gt;• &lt;b&gt;Accessibility &amp; Usability&lt;/b&gt;: ARIA keyboard navigation, dark mode support, and resilient state handling." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=10;fontColor=#202124;fillColor=#FFFFFF;strokeColor=#DADCE0;strokeWidth=2;" vertex="1" parent="1">
           <mxGeometry x="340" y="320" width="290" height="220" as="geometry"/>
         </mxCell>
         <mxCell id="quality-bar" value="" style="rounded=0;html=1;fillColor=#455A64;strokeColor=none;" vertex="1" parent="1">

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016 728" width="1016" height="728" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="14">
+<rect width="100%" height="100%" fill="#1e1e1e"/>
+<g transform="translate(4,4)">
+<text x="0.0" y="13" fill="#d4d4d4" xml:space="preserve">lhorse vdev · host · Instance prod                                                                      2026-09-06 12:00</text>
+<text x="0.0" y="31" fill="#d4d4d4" xml:space="preserve">╭──────────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────╮</text>
+<text x="0.0" y="49" fill="#d4d4d4" xml:space="preserve">│2 Lab                     ││test-1015-0930  test                                                                      │</text>
+<text x="0.0" y="67" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="85" fill="#d4d4d4" xml:space="preserve">│    New: Dev              ││VM:            running · 10.0.0.7                                                         │</text>
+<text x="0.0" y="103" fill="#d4d4d4" xml:space="preserve">│    New: VM acceptance    ││Size:          8 CPUs · 16 GB RAM · 80 GB disk                                            │</text>
+<text x="0.0" y="121" fill="#d4d4d4" xml:space="preserve">│▸   ▲ test-1015-0930      ││Run:           running                                                                    │</text>
+<text x="0.0" y="139" fill="#d4d4d4" xml:space="preserve">│    ✕ acc-1014-1800       ││Step:          Load 3/7                                                                   │</text>
+<text x="0.0" y="157" fill="#d4d4d4" xml:space="preserve">│    ● dev-anna            ││Started:       48 minutes ago                                                             │</text>
+<text x="0.0" y="175" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="193" fill="#d4d4d4" xml:space="preserve">│                          ││Enter status · l Links · e Collect · g Delete                                             │</text>
+<text x="0.0" y="211" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="229" fill="#d4d4d4" xml:space="preserve">│                          ││Host: 12 of 30 GB RAM free                                                                │</text>
+<text x="0.0" y="247" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="265" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="283" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="301" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="319" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="337" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="355" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="373" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="391" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="409" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="427" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="445" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="463" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="481" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="499" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="517" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="535" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="553" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="571" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="589" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="607" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="625" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="643" fill="#d4d4d4" xml:space="preserve">│                          ││                                                                                          │</text>
+<text x="0.0" y="661" fill="#d4d4d4" xml:space="preserve">╰──────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────╯</text>
+<text x="0.0" y="679" fill="#d4d4d4" xml:space="preserve"> Logbook: The logbook is still empty — it notes actions and noticed state changes.</text>
+<text x="0.0" y="697" fill="#d4d4d4" xml:space="preserve">$ lt lab status test-1015-0930</text>
+<text x="0.0" y="715" fill="#d4d4d4" xml:space="preserve">↑↓ select · Enter status · n New · l Links · e Collect · g Delete · Esc</text>
+</g>
+</svg>

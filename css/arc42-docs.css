@@ -13,123 +13,9 @@
 
 @import url("arc42-common.css");
 
-/* ==========================================================================
-   Executive Brand Header Bar (Concept A)
-   Integrates the Little Trotter logo and corporate header seamlessly into
-   the top of the documentation pages without figure numbering artifacts.
-   ========================================================================== */
-
-.lt-brand-bar {
-  background: var(--lt-header-bg, #003366);
-  color: var(--lt-header-text, #ffffff);
-  border-bottom: 3px solid var(--lt-accent, #1A73E8);
-  margin: 0 calc(-1 * var(--content-pad, 2rem)) 2rem;
-  padding: 0.75rem var(--content-pad, 2rem);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-}
-
-.lt-brand-bar__inner {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  max-width: var(--measure, 54rem);
-  margin: 0;
-}
-
-/* Blue PNG icon is self-contained — no white wrapper needed. */
-.lt-brand-bar__logo-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  padding: 0;
-  border-radius: 4px;
-  flex-shrink: 0;
-  text-decoration: none;
-  transition: transform 0.15s ease-in-out;
-}
-
-.lt-brand-bar__logo-link:hover {
-  transform: scale(1.03);
-}
-
-.lt-brand-bar__icon {
-  width: 46px;
-  height: 46px;
-  object-fit: contain;
-  display: block;
-  border-radius: 4px;
-}
-
-.lt-brand-bar__text {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-}
-
-.lt-brand-bar__title {
-  font-family: var(--font-sans, system-ui, sans-serif);
-  font-size: 1.1rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: #ffffff;
-}
-
-/* Subtitle is now a block element below title. */
-.lt-brand-bar__subtitle {
-  font-size: 0.8rem;
-  font-weight: 400;
-  color: #c0d8f8;
-  letter-spacing: 0.04em;
-  margin-top: 0.1rem;
-}
-
-.lt-brand-bar__meta {
-  display: none;
-}
-
-.lt-brand-bar__badges {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-left: auto;
-  flex-shrink: 0;
-}
-
-.lt-brand-badge {
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.15);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  letter-spacing: 0.03em;
-}
-
-/* Developer Preview: amber — clearly not "shipped". */
-.lt-brand-badge--preview {
-  background: rgba(251, 188, 5, 0.2);
-  border-color: rgba(251, 188, 5, 0.5);
-  color: #FBBC05;
-}
-
-@media (max-width: 768px) {
-  .lt-brand-bar__badges {
-    display: none;
-  }
-  .lt-brand-bar__inner {
-    gap: 0.75rem;
-  }
-  .lt-brand-bar__icon {
-    width: 38px;
-    height: 38px;
-  }
-  .lt-brand-bar__title {
-    font-size: 0.95rem;
-  }
-}
+/* Brand bar (.lt-brand-bar) and subdoc navigation (.lt-subnav) are defined
+   in arc42-common.css so all documentation pages and canvases share one
+   identical Google Bauhaus header. */
 
 /* ==========================================================================
    Single-header principle: the brand bar is the identity zone.
@@ -289,3 +175,70 @@ table.decision td.tableblock:nth-child(2) { color: var(--lt-accent); font-weight
 
 .ulist.formula-legend li { margin: 0.125rem 0; }
 .ulist.formula-legend li > p { margin: 0; }
+
+/* ==========================================================================
+   Bauhaus Visual Polish: 4th KPI tile, inline semantic pills, shot-frame,
+   and table-totals summary row (Light + Dark mode safe via --lt-* tokens).
+   ========================================================================== */
+
+.ulist.kpi-tiles > ul > li:nth-child(4) { box-shadow: inset 0 4px 0 var(--lt-ok); }
+
+.badge-ok,
+.badge-gate,
+.badge-warn,
+.badge-oss {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+  padding: 1px 7px;
+  border: 1px solid currentColor;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.badge-ok   { color: var(--lt-ok); }
+.badge-gate { color: var(--lt-accent); }
+.badge-warn { color: var(--lt-warn-text, #E65100); }
+.badge-oss  { color: var(--lt-text-primary); }
+
+.imageblock.shot-frame {
+  margin: 1.5rem auto;
+  max-width: 820px;
+}
+
+.imageblock.shot-frame img {
+  border: 1px solid var(--lt-rule);
+  border-top: 3px solid var(--lt-text-primary);
+  box-shadow: none;
+  background: var(--lt-surface);
+  padding: 4px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Portrait invoices and PDF samples: scaled to natural reading proportion (DIN A4) */
+.imageblock img[src*="musterrechnung"],
+.imageblock img[src*="beispiel-rechnung"],
+.imageblock img[src*="-pdf."] {
+  max-width: min(100%, 540px) !important;
+  box-shadow: none;
+  border: 1px solid var(--lt-rule);
+  border-top: 3px solid var(--lt-accent);
+  margin: 0 auto;
+}
+
+/* Diagram max-width restraint to preserve typographic balance */
+.imageblock img[src$=".svg"] {
+  max-width: min(100%, 880px);
+}
+
+.table-totals tr:last-child td.tableblock {
+  border-top: 2px solid var(--lt-text-primary);
+  font-weight: 700;
+  background: var(--lt-surface-raised);
+}

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016 728" width="1016" height="728" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="14">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g transform="translate(4,4)">
+<rect x="8.4" y="144" width="613.2" height="18" fill="#d7d7ff"/>
+<text x="0.0" y="13" fill="#5f5faf" font-weight="bold" xml:space="preserve">lhorse vdev · host</text>
+<text x="151.2" y="13" fill="#585858" xml:space="preserve"> · </text>
+<text x="176.4" y="13" fill="#5f5faf" xml:space="preserve">Instance prod</text>
+<text x="873.6" y="13" fill="#585858" xml:space="preserve">2026-09-06 12:00</text>
+<text x="0.0" y="31" fill="#5f5faf" xml:space="preserve">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</text>
+<text x="0.0" y="49" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="8.4" y="49" fill="#5f5faf" font-weight="bold" xml:space="preserve">Tests</text>
+<text x="999.6" y="49" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="67" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="67" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="85" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="8.4" y="85" fill="#585858" font-weight="bold" xml:space="preserve">Last test</text>
+<text x="999.6" y="85" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="103" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="25.2" y="103" fill="#875f00" xml:space="preserve">▲</text>
+<text x="42.0" y="103" fill="#875f00" xml:space="preserve">ORANGE</text>
+<text x="92.4" y="103" fill="#1e1e1e" xml:space="preserve">  20261017-200000 · Long · 18 areas                                                                         </text>
+<text x="999.6" y="103" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="121" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="121" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="139" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="8.4" y="139" fill="#585858" font-weight="bold" xml:space="preserve">Tests</text>
+<text x="999.6" y="139" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="157" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="8.4" y="157" fill="#1c1c1c" font-weight="bold" xml:space="preserve">▸ [ ] 20261019-090000  [planned]  Quick  start Tue 20.10. 07:30 · 3 areas</text>
+<text x="999.6" y="157" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="175" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="25.2" y="175" fill="#1c1c1c" xml:space="preserve">[ ] nightly  [recurring]  Long  not fired (host was off): Sun 18.10. 20:00 · Mon..Fri 20:00:00 · next Tue 20.10. …</text>
+<text x="999.6" y="175" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="193" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="25.2" y="193" fill="#1c1c1c" xml:space="preserve">[ ] 20261018-200000  [not needed]  Long  not needed — no change since 20261017-200000 · 18 areas</text>
+<text x="999.6" y="193" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="211" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="25.2" y="211" fill="#1c1c1c" xml:space="preserve">[ ] 20261017-200000  [finished]  Long  ORANGE · 18 areas</text>
+<text x="999.6" y="211" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="229" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="25.2" y="229" fill="#1c1c1c" xml:space="preserve">[ ] 20261015-120000  [finished]  Quick  GREEN · 3 areas</text>
+<text x="999.6" y="229" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="247" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="25.2" y="247" fill="#1c1c1c" xml:space="preserve">[ ] 20260929-220000  [old]  full  RED</text>
+<text x="999.6" y="247" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="265" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="265" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="283" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="283" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="301" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="301" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="319" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="319" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="337" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="337" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="355" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="355" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="373" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="373" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="391" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="391" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="409" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="409" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="427" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="427" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="445" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="445" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="463" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="463" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="481" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="481" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="499" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="499" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="517" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="517" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="535" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="535" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="553" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="553" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="571" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="571" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="589" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="589" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="607" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="607" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="625" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="625" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="643" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="643" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="661" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="999.6" y="661" fill="#5f5faf" xml:space="preserve">│</text>
+<text x="0.0" y="679" fill="#5f5faf" xml:space="preserve">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</text>
+<text x="0.0" y="697" fill="#585858" xml:space="preserve"> Logbook: The logbook is still empty — it notes actions and noticed state changes.</text>
+<text x="0.0" y="715" fill="#585858" xml:space="preserve">↑↓ select · Space/x mark · n Start test · t Template · r Re-run failed · z Pause/Resume · g Cancel/Delete · Enter Repor…</text>
+</g>
+</svg>

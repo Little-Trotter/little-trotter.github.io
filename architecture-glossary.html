@@ -52,13 +52,17 @@
     `;
     document.body.appendChild(link);
 
-    // Executive Brand Header Banner (A-Concept)
+    // Executive Brand Header Banner (Google Bauhaus — shared across all docs & canvases)
     if (!document.querySelector('.lt-brand-bar')) {
+      const rawRev = document.getElementById('revnumber')?.textContent || '';
+      const revClean = rawRev.replace(/^version\s+/i, '').replace(/,\s*$/, '').trim();
+      const revBadge = revClean ? `<span class="lt-brand-badge">v${revClean}</span>` : '';
+
       const brandBar = document.createElement('div');
       brandBar.className = 'lt-brand-bar';
       brandBar.innerHTML = `
         <div class="lt-brand-bar__inner">
-          <a href="index.html" class="lt-brand-bar__logo-link" title="Little Trotter Homepage">
+          <a href="index.html" class="lt-brand-bar__logo-link" title="Little Trotter Documentation Index">
             <img src="images/little-trotter-head-icon.svg" alt="Little Trotter Horse Head Icon" class="lt-brand-bar__icon" />
           </a>
           <div class="lt-brand-bar__text">
@@ -66,17 +70,72 @@
             <div class="lt-brand-bar__subtitle">X-Invoice</div>
           </div>
           <div class="lt-brand-bar__badges">
-            <span class="lt-brand-badge">v0.9.80-SNAPSHOT</span>
+            <a href="index.html" class="lt-brand-badge" title="Documentation Index">Docs Index</a>
+            ${revBadge}
             <span class="lt-brand-badge lt-brand-badge--preview">Developer Preview</span>
           </div>
         </div>
       `;
+
+      const currentFile = path.split('/').pop() || 'index.html';
+      const subnavItems = [
+        ['index.html', 'Hub'],
+        ['arc42-docs.html', 'arc42'],
+        ['test-strategy-and-lab.html', 'Test & Lab'],
+        ['user-guide.html', 'Praxishandbuch'],
+        ['betrieb-und-wirtschaftlichkeit.html', 'Betrieb & TCO'],
+        ['archivierung-und-uebergabe.html', 'Archivierung'],
+        ['architecture-inception-canvas.html', 'Inception Canvas'],
+        ['architecture-communication-canvas.html', 'Comm Canvas'],
+        ['architecture-glossary.html', 'Glossary'],
+        ['logs.html', 'Logs']
+      ];
+      const subnav = document.createElement('nav');
+      subnav.className = 'lt-subnav';
+      subnav.setAttribute('aria-label', 'Documentation sections');
+      subnav.innerHTML = `<div class="lt-subnav__inner">${subnavItems.map(([href, label]) => {
+        const active = currentFile === href;
+        return `<a href="${href}" class="lt-subnav__link${active ? ' is-active' : ''}"${active ? ' aria-current="page"' : ''}>${label}</a>`;
+      }).join('')}</div>`;
+
       const headerEl = document.getElementById('header') || document.body.firstChild;
       if (headerEl && headerEl.parentNode) {
         headerEl.parentNode.insertBefore(brandBar, headerEl);
+        headerEl.parentNode.insertBefore(subnav, headerEl);
       } else {
-        document.body.insertBefore(brandBar, document.body.firstChild);
+        document.body.insertBefore(subnav, document.body.firstChild);
+        document.body.insertBefore(brandBar, subnav);
       }
+    }
+
+    // Reading progress rule & Back-to-Top geometric button
+    if (!document.querySelector('.lt-reading-progress')) {
+      const progress = document.createElement('div');
+      progress.className = 'lt-reading-progress';
+      progress.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(progress);
+
+      const topBtn = document.createElement('button');
+      topBtn.type = 'button';
+      topBtn.className = 'lt-back-to-top';
+      topBtn.setAttribute('aria-label', 'Scroll back to top');
+      topBtn.setAttribute('title', 'Back to top');
+      topBtn.innerHTML = '&uarr;';
+      topBtn.addEventListener('click', () => {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+      document.body.appendChild(topBtn);
+
+      const updateScroll = () => {
+        const docEl = document.documentElement;
+        const max = docEl.scrollHeight - docEl.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        progress.style.width = `${pct.toFixed(1)}%`;
+        topBtn.classList.toggle('is-visible', window.scrollY > 360);
+      };
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
     }
   });
 </script>
@@ -134,6 +193,7 @@
     footer.innerHTML = `
       <div class="disclaimer-links">
         <a href="https://github.com/little-trotter" target="_blank" rel="noopener">&#169; 2026 little-trotter</a>
+        <a href="../index.html">Handbuch-Hub</a>
         <a href="index.html">Documentation Index</a>
       </div>
       <p class="disclaimer-note">
@@ -948,8 +1008,8 @@
 <h1>Architecture Glossary: System Design, Standards &amp; Domain Concepts</h1>
 <div class="details">
 <span id="author" class="author">Project Initiator (https://github.com/eifel42[eifel42])</span><br>
-<span id="revnumber">version 0.9.80-SNAPSHOT,</span>
-<span id="revdate">2026-11-26</span>
+<span id="revnumber">version 0.9.84-SNAPSHOT,</span>
+<span id="revdate">2026-12-01</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -1163,8 +1223,8 @@ This document serves as the authoritative technical glossary for the system arch
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 0.9.80-SNAPSHOT<br>
-Last updated 2026-11-26 19:19:56 UTC
+Version 0.9.84-SNAPSHOT<br>
+Last updated 2026-12-01 16:02:05 UTC
 </div>
 </div>
 </body>
