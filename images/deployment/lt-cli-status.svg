@@ -16,10 +16,7 @@
   <text x="440" y="42" fill="#a6adc8" font-size="12" text-anchor="middle" font-weight="500">stefan@trotter-host: ~ (lt CLI)</text>
 
   <!-- Command prompt line -->
-  <text x="45" y="90" fill="#a6e3a1" font-size="13" font-weight="bold">ops@trotter-server</text>
-  <text x="180" y="90" fill="#89dceb" font-size="13">:</text>
-  <text x="190" y="90" fill="#89b4fa" font-size="13">~</text>
-  <text x="205" y="90" fill="#cdd6f4" font-size="13">$ lt info --services</text>
+  <text x="45" y="90" font-size="13"><tspan fill="#a6e3a1" font-weight="bold">ops@trotter-server</tspan><tspan fill="#89dceb">:</tspan><tspan fill="#89b4fa">~</tspan><tspan fill="#cdd6f4"> $ lt info --services</tspan></text>
 
   <!-- Output block -->
   <text x="45" y="125" fill="#5C6BC0" font-size="13" font-weight="bold">Little Trotter Status — Instanz: prod</text>
@@ -62,9 +59,6 @@
   <text x="285" y="355" fill="#a6adc8" font-size="12">0 Fehler, keine Reboot-Sperre (nächster Sonntags-Reboot freigegeben)</text>
 
   <!-- Prompt cursor -->
-  <text x="45" y="395" fill="#a6e3a1" font-size="13" font-weight="bold">ops@trotter-server</text>
-  <text x="180" y="395" fill="#89dceb" font-size="13">:</text>
-  <text x="190" y="395" fill="#89b4fa" font-size="13">~</text>
-  <text x="205" y="395" fill="#cdd6f4" font-size="13">$ </text>
-  <rect x="220" y="383" width="8" height="15" fill="#f5e0dc"/>
+  <text x="45" y="395" font-size="13"><tspan fill="#a6e3a1" font-weight="bold">ops@trotter-server</tspan><tspan fill="#89dceb">:</tspan><tspan fill="#89b4fa">~</tspan><tspan fill="#cdd6f4"> $ </tspan></text>
+  <rect x="232" y="383" width="8" height="15" fill="#f5e0dc"/>
 </svg>

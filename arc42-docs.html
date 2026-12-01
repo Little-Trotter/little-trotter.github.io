@@ -2626,7 +2626,7 @@ render-then-scan round trip)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Browser E2E testing</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Playwright</code> (<code>@playwright/test</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.64.1</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">116 spec suites, 520 browser checks (<code>109</code> suites / <code>470</code> checks in sibling <code>e2e-test-playwright</code> + <code>7</code> suites / <code>50</code> checks in <code>kotlin-e2e-tests/playwright</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">116 spec suites, 530 browser checks (<code>109</code> suites / <code>480</code> checks in sibling <code>e2e-test-playwright</code> + <code>7</code> suites / <code>50</code> checks in <code>kotlin-e2e-tests/playwright</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Metrics</p></td>
@@ -4594,7 +4594,7 @@ both Quarkus services).</p>
 <h4 id="_backup_v5"><a class="anchor" href="#_backup_v5"></a><a class="link" href="#_backup_v5">7.1.1. Backup v5: Pickup Directory, Verification, Sunday Window</a></h4>
 <div class="paragraph">
 <p>Normative for backup behaviour of server instances (<code>prod</code>; isolated stacks: see
-<a href="#_backup_per_installation">Backup per installation</a>); the working specification is <code>docs/betrieb-docs/backup-abholung-generationen.md</code>
+<a href="#_backup_per_installation">Backup per installation</a>); the working specification is <code>docs/betrieb-docs/backup-pickup-generations.md</code>
 (section 14, Rev. 8) in <code>little-trotter-admin-tools</code>. Backups serve recovery, not archiving (no retention or WORM
 guarantee, see above).</p>
 </div>
@@ -4602,7 +4602,7 @@ guarantee, see above).</p>
 <ul>
 <li>
 <p><strong>Read-only export.</strong> Every generation is written finished and verified into one export directory,
-<code>/backups/little-trotter/&lt;instance&gt;/abholung/</code> on disk (internal name), published as the Samba share
+<code>/backups/little-trotter/&lt;instance&gt;/Sicherung/</code> on disk (alongside internal <code>.abholung-state/</code> and <code>.abholung-staging/</code>), published as the Samba share
 <code>sicherung-&lt;instance&gt;</code> (read-only, drive <code>S:</code>, SMB3, one dedicated user): <code>BITTE-LESEN.txt</code>, <code>STATUS.txt</code>,
 <code>PRUEFSUMMEN.txt</code> per folder (signed with <code>ssh-keygen -Y</code>, namespace <code>lt-export</code>), the generated copy scripts,
 <code>Aktuell/</code> (exactly one daily 7z, replaced atomically only after the new archive passed its checks), <code>Monat/</code> (12),
@@ -4666,7 +4666,7 @@ installs) runs after a fully successful backup: <code>VACUUM</code>, bundled
 package upgrades, reboot, start check, at most one automatic second reboot, then alarm. A failed
 backup or verification means no upgrade and no reboot. Daily only security updates
 (<code>unattended-upgrades</code>); kernel, <code>docker-ce</code>, <code>containerd.io</code> and <code>postgresql-*</code> are held back
-and updated only as a bundle in the window. No automatic application image updates (<code>lt update</code>
+and updated only as a bundle in the window. No automatic application image updates (<code>lt upgrade</code>
 with occasion backup only).</p>
 </li>
 <li>
@@ -4805,11 +4805,10 @@ compose directory.</p>
 on other installations it stays a deliberate operator action.</p>
 </li>
 <li>
-<p><strong><code>sudo lt backup handover --instance NAME</code>.</strong> Shows the handover sheet with the archive password
-(7z) and the restic password on the terminal. Root and TTY only; no file is written and no JSON
-output exists. For the customer handover this is superseded by <code>sudo lt handover create</code>
-(<a href="#_customer_installation_steps_11_15_check_and_handover">below</a>), which writes both passwords into
-the KeePass vault; folding <code>lt backup handover</code> into <code>lt handover</code> is decided but not yet done.</p>
+<p><strong><code>sudo lt handover create --out &lt;dir&gt; --instance NAME</code> &amp; <code>lt handover status</code>.</strong> Creates the
+customer handover bundle (encrypted KeePass <code>.kdbx</code> vault holding the 7z archive password,
+restic password, and journald FSS key, plus the key sheet PDF) and reports handover state
+(<a href="#_customer_installation_steps_11_15_check_and_handover">below</a>).</p>
 </li>
 <li>
 <p><strong><code>lt maintenance status|unlock [--instance NAME]</code>.</strong> <code>status</code> shows the Sunday window (last run,
@@ -15582,7 +15581,7 @@ rule evaluation) carry a 100%/100% <code>CLASS</code>-level override.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">QS-6</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">UI system correctness (full-stack)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Developer or agent</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The Playwright E2E suite (<code>116</code> spec files, <code>520</code> browser tests: <code>109</code> suites / <code>470</code> tests in sibling <code>e2e-test-playwright/</code> plus <code>7</code> suites / <code>50</code> tests in <code>kotlin-e2e-tests/playwright/</code>) runs against isolated lab VMs (<code>lt lab</code>) or compose stacks on the server or locally.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Playwright E2E suite (<code>116</code> spec files, <code>530</code> browser tests: <code>109</code> suites / <code>480</code> tests in sibling <code>e2e-test-playwright/</code> plus <code>7</code> suites / <code>50</code> tests in <code>kotlin-e2e-tests/playwright/</code>) runs against isolated lab VMs (<code>lt lab</code>) or compose stacks on the server or locally.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Every spec exercises the browser → Vaadin → application → NATS → <code>kotlin-xpdf</code> → RustFS
 chain the way an Office Manager would, using i18n-label-driven selectors.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The full suite passes against isolated lab VMs (<code>lt lab</code>) and compose stacks with zero-skip
@@ -16528,7 +16527,7 @@ components.</p>
 <div id="footer">
 <div id="footer-text">
 Version 0.9.84-SNAPSHOT<br>
-Last updated 2026-12-01 16:02:05 UTC
+Last updated 2026-12-01 18:41:04 UTC
 </div>
 </div>
 </body>

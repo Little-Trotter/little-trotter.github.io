@@ -53,5 +53,5 @@
   <!-- XML & Mail Footer -->
   <rect x="478" y="348" width="378" height="52" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
   <text x="492" y="368" font-size="11" font-weight="700" fill="#1E3A8A">Strukturierter XML-Export (CII / Factur-X):</text>
-  <text x="492" y="386" font-size="10.5" fill="#334155">ram:ShipToTradeParty → Name (BT-70) + Adresse (BG-15) · Versand: Nur PDF</text>
+  <text x="492" y="386" font-size="9.5" fill="#334155">ram:ShipToTradeParty → Name (BT-70) + Adresse (BG-15) · Versand: Nur PDF</text>
 </svg>

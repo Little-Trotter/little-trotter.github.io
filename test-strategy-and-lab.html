@@ -1039,8 +1039,12 @@
 <ul class="sectlevel2">
 <li><a href="#_money_and_tax_arithmetic">4.1. Cent-Exact Money, Allocation &amp; Statutory Tax Arithmetic</a></li>
 <li><a href="#_scope_boundaries_and_fibu_decoupling">4.2. Regulatory Scope Boundaries &amp; Downstream Accounting (FiBu) Decoupling</a></li>
-<li><a href="#_junit6_test_suite_taxonomy">4.3. JUnit 6 Test Suite Taxonomy (2,151 Classes / 17,741 Methods)</a></li>
-<li><a href="#_system_e2e_inventory">4.4. Containerized System E2E Inventory (<code>117</code> <code>*E2EIT</code> Classes / <code>450</code> Test Methods)</a></li>
+<li><a href="#_junit6_test_suite_taxonomy">4.3. JUnit 6 Test Suite Taxonomy (<code>1,905</code> Classes / <code>17,741</code> Methods Across <code>2,151</code> Source Files)</a></li>
+<li><a href="#_system_e2e_inventory">4.4. Containerized System E2E Inventory (<code>117</code> <code>*E2EIT</code> Classes / <code>417</code> Test Methods)</a>
+<ul class="sectlevel3">
+<li><a href="#_real_container_topology_permitted_test_seams_representative_e2e_chains">4.4.1. Real-Container Topology, Permitted Test Seams &amp; Representative E2E Chains</a></li>
+</ul>
+</li>
 <li><a href="#_archunit_ddd_governance">4.5. Executable Domain-Driven Design (DDD) &amp; Hexagonal Governance via ArchUnit</a></li>
 <li><a href="#_static_analysis_maintainability_complexity">4.6. Static Analysis, Maintainability, Complexity &amp; Deep JVM Inspection</a>
 <ul class="sectlevel3">
@@ -1053,7 +1057,7 @@
 </li>
 <li><a href="#_playwright_browser_e2e">5. Layer 3: Browser-Driven End-to-End Verification &amp; Traceability (Playwright)</a>
 <ul class="sectlevel2">
-<li><a href="#_playwright_suite_inventory_by_functional_domain_116_specs_520_browser_tests">5.1. Playwright Suite Inventory by Functional Domain (<code>116</code> Specs / <code>520</code> Browser Tests)</a></li>
+<li><a href="#_playwright_suite_inventory_by_functional_domain_116_specs_530_browser_tests">5.1. Playwright Suite Inventory by Functional Domain (<code>116</code> Specs / <code>530</code> Browser Tests)</a></li>
 <li><a href="#_engineering_architecture_of_the_browser_harness">5.2. Engineering Architecture of the Browser Harness</a></li>
 </ul>
 </li>
@@ -1098,7 +1102,7 @@ This standalone engineering specification defines the multi-layered verification
 <dl>
 <dt class="hdlist1">AI-Generated &amp; Agent-Maintained Specification (AI-Pair Engineering)</dt>
 <dd>
-<p>Like all documentation and code across the Little Trotter suite, this specification, its PlantUML architecture diagrams, and its verification matrices are co-generated and continuously maintained by AI coding agents under human architectural governance. Zero figures are estimated or hallucinated: every metric (<code>99.42%</code> line / <code>93.18%</code> branch coverage, <code>17,741</code> JUnit 6 methods, <code>196</code> ArchUnit rules, SonarQube/Qodana findings, and <code>H1–H10</code> invariants) is extracted deterministically from reproducible CI and lab build artifacts (<code>ci/coverage-report</code>, SARIF, <code>lt lab</code>) and enforced by the hermetic documentation gate (<code>DocsGate</code>).</p>
+<p>Like all documentation and code across the Little Trotter suite, this specification, its PlantUML architecture diagrams, and its verification matrices are co-generated and continuously maintained by AI coding agents under human architectural governance. Zero figures are estimated or hallucinated: every metric (<code>99.42%</code> line / <code>93.18%</code> branch coverage, <code>17,741</code> JUnit 6 methods, <code>43</code> ArchUnit suites / <code>226</code> <code>@Test</code> rules, SonarQube/Qodana findings, and <code>H1–H11</code> invariants) is extracted deterministically from reproducible CI and lab build artifacts (<code>ci/coverage-report</code>, SARIF, <code>lt lab</code>) and enforced by the hermetic documentation gate (<code>DocsGate</code>).</p>
 </dd>
 <dt class="hdlist1">Synthetic Test Data (<code>datagen</code>)</dt>
 <dd>
@@ -1131,7 +1135,7 @@ This standalone engineering specification defines the multi-layered verification
 </li>
 <li>
 <p><span class="kpi-value">17,741 JUnit · 117 System E2E · 116 Playwright</span>
-<code>2,151</code> JUnit 6 classes (<code>0</code> skips, <code>@Suppress</code> banned), <code>196</code> ArchUnit rules, <code>117</code> <code>*E2EIT</code> classes (<code>450</code> tests), and <code>116</code> Playwright E2E specs (<code>520</code> browser tests).</p>
+<code>1,905</code> JUnit 6 test classes across <code>2,151</code> test source files (<code>0</code> skips, <code>@Suppress</code> banned), <code>43</code> ArchUnit suites (<code>226</code> rules), <code>117</code> <code>*E2EIT</code> classes (<code>417</code> methods), and <code>116</code> Playwright E2E specs (<code>530</code> browser tests).</p>
 </li>
 <li>
 <p><span class="kpi-value">SonarQube Triple 'A' Rating</span>
@@ -1164,37 +1168,37 @@ JetBrains Qodana for JVM deep static inspection passing with <code>0</code> erro
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Lead Test Department / QA</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="badge-ok">Zero Flakiness</span> · <code>Skipped: 0</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">7 Defense-in-Depth Quality Gates. Strict zero-suppression policy (<code>@Suppress</code> and <code>@Disabled</code> prohibited). Real ephemeral Testcontainers for PostgreSQL, NATS JetStream, and RustFS S3.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_gate_2_maven_reactor">Gate 2 (JaCoCo)</a> &amp; <a href="#_layer_3_browser_driven_end_to_end_verification">Gate 4 (Playwright)</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_empirical_coverage_depth">Gate 2 (JaCoCo)</a> &amp; <a href="#_playwright_browser_e2e">Gate 4 (Playwright)</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Chief Technology Officer (CTO)</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="badge-gate">Hexagonal Cleanliness</span> · <code>&lt; 30s</code> Inner Loop</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Hermetic Dagger CI (<code>ci/main.go</code>), ArchUnit port governance banning interface erosion, machine-wide build locks (<code>mvn-exclusive.sh</code>), and dedicated memory slots (<code>ram-slot</code>).</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_executable_domain_driven_design_ddd">ArchUnit Suites</a> &amp; <a href="#_static_analysis_maintainability">Detekt Ratchet</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_archunit_ddd_governance">ArchUnit Suites</a> &amp; <a href="#_static_analysis_maintainability_complexity">Detekt Ratchet</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Chief Financial Officer (CFO)</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="badge-ok">TCO &amp; Cent-Exactness</span> · Break-even &lt; 1 yr</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Mathematical cent-exact <code>Money</code> arithmetic with zero floating-point drift. Mini-PC commodity hardware baseline (&lt; 800 € CAPEX, ~30 €/a OPEX) saving &gt; 15,000 € over 10 years vs. SaaS.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_cent_exact_money_allocation">Money Arithmetics</a> &amp; <a href="betrieb-und-wirtschaftlichkeit.html#auf-einen-blick">TCO Analysis</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_money_and_tax_arithmetic">Money Arithmetics</a> &amp; <a href="betrieb-und-wirtschaftlichkeit.html#auf-einen-blick">TCO Analysis</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Chief Information Officer (CIO)</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="badge-ok">100% Data Sovereignty</span> · 0 Vendor-Lock-in</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">No company or invoice data stored in third-party or US clouds. Strict on-premise execution, 8-year statutory document retention, and containerized deployment on open standards.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_defense_in_depth_quality_gates">Hermetic Gates</a> &amp; <a href="07-deployment.html#_backup_v5">Backup v5 Archival</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_quality_gates_architecture">Hermetic Gates</a> &amp; <a href="07-deployment.html#_backup_v5">Backup v5 Archival</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Chief Executive Officer (CEO)</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="badge-ok">Statutory Compliance</span> · Green IT</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Out-of-the-box legal compliance for EN 16931, ZUGFeRD 2.x, and XRechnung. Measurable ESG contribution via 18 W reference hardware and automated night-quiesce mode.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_regulatory_scope_boundaries">Regulatory Scope</a> &amp; <a href="betrieb-und-wirtschaftlichkeit.html#betriebszeit-modelle">Green IT Analysis</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_scope_boundaries_and_fibu_decoupling">Regulatory Scope</a> &amp; <a href="betrieb-und-wirtschaftlichkeit.html#betriebszeit-modelle">Green IT Analysis</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Lead DevOps &amp; SRE</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="badge-gate">Zero Drift</span> · Fast MTTR</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Deterministic 8-container stack runnable via <code>make dev</code>. Unified CLI (<code>lt check</code>, <code>lt handover</code>) and <code>lhorse</code> operations cockpit with V1–V5 automated health probes.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_layer_4_disposable_multipass_verification_appliances">Disposable Lab (<code>lhorse</code>)</a> &amp; <a href="07-deployment.html">Deployment View</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_lhorse_and_lt_lab">Disposable Lab (<code>lhorse</code>)</a> &amp; <a href="07-deployment.html">Deployment View</a></p></td>
 </tr>
 </tbody>
 </table>
@@ -1257,8 +1261,8 @@ JetBrains Qodana for JVM deep static inspection passing with <code>0</code> erro
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Post-Run Soundness Invariants &amp; Probes</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>H1–H10</code> &amp; <code>V1–V5</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The post-exertion veterinary soundness check: <code>10</code> deterministic post-run invariants (zero OOM, gapless UStG § 14 numbering, intact GoBD SHA-256 chain, S3 parity) and <code>5</code> NATS-to-UI push latency probes.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>H1–H11</code> &amp; <code>V1–V5</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The post-exertion veterinary soundness check: <code>11</code> deterministic post-run invariants (zero OOM, gapless UStG § 14 numbering, intact GoBD SHA-256 chain, S3 parity, and <code>H11</code> 20 s RustFS outage recovery) and <code>5</code> NATS-to-UI push latency probes.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Clean-Room Public Release Gate</strong></p></td>
@@ -1284,27 +1288,27 @@ JetBrains Qodana for JVM deep static inspection passing with <code>0</code> erro
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Architecture &amp; Static Hygiene</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">36 ArchUnit DDD suites executing 196 rules (<a href="arc42-docs.html#adr-025">ADR-025</a>, <a href="arc42-docs.html#adr-027">ADR-027</a>, <a href="arc42-docs.html#adr-038">ADR-038</a>), <code>ktlint</code>, ratcheting <code>detekt</code>, <code>sqlfluff</code>, <code>shellcheck</code>, <code>ruff</code>, <code>yamllint</code>, and <code>go test -race</code> across 259 Go test files.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">43 ArchUnit DDD suites executing 226 <code>@Test</code> rules (<a href="arc42-docs.html#adr-025">ADR-025</a>, <a href="arc42-docs.html#adr-027">ADR-027</a>, <a href="arc42-docs.html#adr-038">ADR-038</a>), <code>ktlint</code>, ratcheting <code>detekt</code>, <code>sqlfluff</code>, <code>shellcheck</code>, <code>ruff</code>, <code>yamllint</code>, and <code>go test -race</code> across 261 Go test files.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Clean domain boundaries prevent shortcut regressions from corrupting legal state transitions, tax rules, or backup tooling.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Layer 1: Unit, Karibu &amp; Monkey</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">2,151 Kotlin test classes (<code>17,741</code> JUnit 6 test methods), 206 headless Vaadin Karibu &amp; seeded <code>MonkeyRun</code> suites, enforced by an aggregate 90% line / 90% branch JaCoCo gate (<code>100%/100%</code> class override on <code>Money</code> and tax-rule evaluators).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1,905 executable Kotlin test classes (<code>2,151</code> test source files, <code>17,741</code> JUnit 6 methods), <code>202</code> headless Vaadin Karibu (<code>*KaribuTest.kt</code>, <code>2,607</code> methods) &amp; seeded <code>MonkeyRun</code> suites, enforced by an aggregate 90% line / 90% branch JaCoCo gate (<code>100%/100%</code> class override on <code>Money</code> and tax-rule evaluators).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">100% exact <code>Money</code> cent and VAT arithmetic with zero rounding drift; randomized UI state walks catch edge interactions before any user clicks them.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Layer 2: Real-Infra System E2E</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>117</code> <code>*E2EIT</code> classes (<code>450</code> test methods) across <code>kotlin-e2e-tests</code> (<code>110</code> / <code>405</code>), <code>email-e2e-tests</code> (<code>5</code> / <code>35</code>), and <code>kotlin-invoice</code> (<code>2</code> / <code>10</code>) with Testcontainers (PostgreSQL 18, NATS JetStream, RustFS S3, Valkey, Mailpit), Mustang/KoSIT 1.6.3 XML validation, and pinned veraPDF 1.30.3 PDF/A-3b conformance.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>117</code> <code>*E2EIT</code> classes (<code>417</code> <code>@Test</code>/<code>@ParameterizedTest</code> methods) across <code>kotlin-e2e-tests</code> (<code>110</code> / <code>383</code>), <code>email-e2e-tests</code> (<code>5</code> / <code>25</code>), and <code>kotlin-invoice</code> (<code>2</code> / <code>9</code>) with Testcontainers (PostgreSQL 18, NATS JetStream, RustFS S3, Valkey, Mailpit), Mustang/KoSIT 1.6.3 XML validation, and pinned veraPDF 1.30.3 PDF/A-3b conformance.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Every issued invoice and cancellation satisfies UStG § 14 and EN 16931 Factur-X / ZUGFeRD standards and archives cleanly for long-term tax audits.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Layer 3: Browser System E2E</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>116</code> Playwright spec suites (<code>520</code> browser <code>test()</code> cases): <code>109</code> suites (<code>470</code> tests) in <code>e2e-test-playwright</code> (<code>91</code> product + <code>16</code> <code>lhorse</code> ops cockpit + <code>2</code> stress/verdict) plus <code>7</code> in-repo suites (<code>50</code> tests) in <code>kotlin-e2e-tests/playwright</code> against real Authentik OIDC sessions and runtime <code>GET /api/i18n/{locale}</code> labels.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>116</code> Playwright spec suites (<code>530</code> browser <code>test()</code> cases): <code>109</code> suites (<code>480</code> tests) in <code>e2e-test-playwright</code> (<code>91</code> product + <code>16</code> <code>lhorse</code> ops cockpit + <code>2</code> stress/verdict) plus <code>7</code> in-repo suites (<code>50</code> tests) in <code>kotlin-e2e-tests/playwright</code> against real Authentik OIDC sessions and runtime <code>GET /api/i18n/{locale}</code> labels.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Every business workflow—quotes, invoices, B2C place-of-supply, cancellations, e-mail dispatch, and emergency restores—works end-to-end in a real browser exactly as specified.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Layer 4: Disposable Chaos Lab (<code>GANGART</code>)</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Cloned Multipass VMs (<code>lt lab</code>, <a href="arc42-docs.html#adr-045">ADR-045</a>) running the two-phase functional, load (<code>smoke</code>, <code>standard-10g</code>, <code>standard-16g</code>), and fault-injection runner (<code>GANGART</code>) plus <code>H1–H10</code> post-run invariants under host memory arbitration (<code>STALLRUHE</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cloned Multipass VMs (<code>lt lab</code>, <a href="arc42-docs.html#adr-045">ADR-045</a>) running the two-phase functional, load (<code>smoke</code>, <code>standard-10g</code>, <code>standard-16g</code>), and fault-injection runner (<code>GANGART</code>) plus <code>H1–H11</code> post-run invariants under host memory arbitration (<code>STALLRUHE</code>).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Proven resilience against power cuts, storage drops, and mid-render crashes—preserving gapless invoice numbering and an intact GoBD SHA-256 audit chain.</p></td>
 </tr>
 </tbody>
@@ -1313,7 +1317,7 @@ JetBrains Qodana for JVM deep static inspection passing with <code>0</code> erro
 <div class="sect2">
 <h3 id="_empirical_coverage_depth"><a class="anchor" href="#_empirical_coverage_depth"></a><a class="link" href="#_empirical_coverage_depth">1.3. Empirical Coverage Depth &amp; Test Suite Inventory (Line &amp; Branch)</a></h3>
 <div class="paragraph">
-<p>The Maven reactor enforces a hard <code>90.0%</code> line and <code>90.0%</code> branch coverage minimum, with <code>100% / 100%</code> class-level overrides for <code>Money</code> and tax-rule evaluators. Measured aggregate coverage reaches <code>99.42%</code> line (<code>80,277 / 80,743</code> executable lines) and <code>93.18%</code> branch (<code>26,084 / 27,993</code> branches) across <code>3,780</code> production classes—including the entire Vaadin UI layer without carve-outs. Across the full-stack verification layers, <code>117</code> JVM <code>*E2EIT</code> classes (<code>450</code> test methods) exercise real containerized infrastructure, complemented by <code>259</code> Go <code>-race</code> test files in <code>admin-tools/ui</code> and <code>116</code> Playwright E2E spec suites (<code>520</code> browser <code>test()</code> cases: <code>91</code> product + <code>16</code> <code>lhorse</code> cockpit + <code>2</code> stress/verdict suites in <code>little-trotter-admin-tools/e2e-test-playwright</code>, plus <code>7</code> in-repo B2C/tax-steering suites in <code>kotlin-e2e-tests/playwright</code>).</p>
+<p>The Maven reactor enforces a hard <code>90.0%</code> line and <code>90.0%</code> branch coverage minimum, with <code>100% / 100%</code> class-level overrides for <code>Money</code> and tax-rule evaluators. Measured aggregate coverage reaches <code>99.42%</code> line (<code>80,277 / 80,743</code> executable lines) and <code>93.18%</code> branch (<code>26,084 / 27,993</code> branches) across <code>3,780</code> production classes—including the entire Vaadin UI layer without carve-outs. Across the full-stack verification layers, <code>117</code> JVM <code>*E2EIT</code> classes (<code>417</code> <code>@Test</code>/<code>@ParameterizedTest</code> methods) exercise real containerized infrastructure, complemented by <code>261</code> Go <code>-race</code> test files in <code>admin-tools/ui</code> and <code>116</code> Playwright E2E spec suites (<code>530</code> browser <code>test()</code> cases: <code>91</code> product + <code>16</code> <code>lhorse</code> cockpit + <code>2</code> stress/verdict suites in <code>little-trotter-admin-tools/e2e-test-playwright</code>, plus <code>7</code> in-repo B2C/tax-steering suites in <code>kotlin-e2e-tests/playwright</code>).</p>
 </div>
 <table class="tableblock frame-all grid-all stretch kpi table-totals">
 <caption class="title">Table 4. Empirical JaCoCo Aggregate Coverage &amp; JUnit 6 Test Suite Inventory (<code>ci/coverage-report</code>)</caption>
@@ -1418,7 +1422,7 @@ JetBrains Qodana for JVM deep static inspection passing with <code>0</code> erro
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>26,084 / 27,993</code></strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="badge-ok">93.18%</span> <span class="badge-gate">Gate &gt;= 90%</span></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>37,556</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>2,151</code> classes / <code>17,741</code> methods</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>2,151</code> test files (<code>1,905</code> test classes / <code>17,741</code> methods)</strong></p></td>
 </tr>
 </tbody>
 </table>
@@ -1524,7 +1528,7 @@ The architectural overview in <a href="arc42-docs.html#_quality_assurance_strate
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Gate 2</strong><br>
 <span class="badge-ok">99.42% / 93.18%</span></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Maven Reactor &amp; Aggregate Coverage (<code>90/90</code> + <code>100/100</code>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">36 ArchUnit DDD suites executing 196 executable rules (<a href="arc42-docs.html#adr-025">ADR-025</a>, <a href="arc42-docs.html#adr-027">ADR-027</a>, <a href="arc42-docs.html#adr-038">ADR-038</a>); 2,151 Kotlin test classes (<code>17,741</code> JUnit 6 methods); Karibu &amp; Testcontainers E2E; <code>ci/coverage-report</code> (<code>jacoco:report-aggregate</code>) at 90% line/branch including Vaadin UI + <code>100%/100%</code> class overrides on <code>Money</code> and tax evaluators.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>43</code> ArchUnit DDD suites executing <code>226</code> <code>@Test</code> rules (<a href="arc42-docs.html#adr-025">ADR-025</a>, <a href="arc42-docs.html#adr-027">ADR-027</a>, <a href="arc42-docs.html#adr-038">ADR-038</a>); <code>1,905</code> Kotlin test classes across <code>2,151</code> test source files (<code>17,741</code> JUnit 6 methods); Karibu &amp; Testcontainers E2E; <code>ci/coverage-report</code> (<code>jacoco:report-aggregate</code>) at 90% line/branch including Vaadin UI + <code>100%/100%</code> class overrides on <code>Money</code> and tax evaluators.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Eliminates architectural erosion, unguarded UI regressions, and cent-rounding or VAT calculation defects on legal invoices.</p></td>
 </tr>
 <tr>
@@ -1538,7 +1542,7 @@ The architectural overview in <a href="arc42-docs.html#_quality_assurance_strate
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Gate 4</strong><br>
 <span class="badge-gate">ANTI-DRIFT E2E</span></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Browser E2E &amp; Anti-Drift Specification Gate</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>npm run tsc --noEmit</code> + TypeScript AST check (<code>tools/i18n-static-keys.ts</code>); <code>116</code> Playwright suites (<code>520</code> browser tests: <code>91</code> product, <code>16</code> <code>lhorse</code>, <code>2</code> stress/verdict in <code>e2e-test-playwright</code> + <code>7</code> in-repo <code>kotlin-e2e-tests/playwright</code> suites; <code>0</code> active <code>test.fixme</code>); <code>await-demo-documents.sh</code> S3 SHA-256 baseline convergence; live <code>GET /api/i18n/de</code>; <code>tools/check_flaky.py</code> retry-flake gate.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>npm run tsc --noEmit</code> + TypeScript AST check (<code>tools/i18n-static-keys.ts</code>); <code>116</code> Playwright suites (<code>530</code> browser tests: <code>91</code> product, <code>16</code> <code>lhorse</code>, <code>2</code> stress/verdict in <code>e2e-test-playwright</code> + <code>7</code> in-repo <code>kotlin-e2e-tests/playwright</code> suites; <code>0</code> active <code>test.fixme</code>, <code>3</code> explicit opt-in environment guards); <code>await-demo-documents.sh</code> S3 SHA-256 baseline convergence; live <code>GET /api/i18n/de</code>; <code>tools/check_flaky.py</code> retry-flake gate.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Guarantees every specified customer and operator workflow is implemented, tested end-to-end, and never silently dropped or masked by retry flakes.</p></td>
 </tr>
 <tr>
@@ -1597,7 +1601,7 @@ The architectural overview in <a href="arc42-docs.html#_quality_assurance_strate
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Complete In-Memory Unit Suite</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1–2 min</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>make test-fast</code>: Runs all 2,151 Kotlin test classes (<code>17,741</code> JUnit 6 methods) across all 16 sub-modules in-memory, skipping container spin-ups.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>make test-fast</code>: Runs unit and Karibu suites across all 16 sub-modules in-memory (<code>1,499</code> classes / <code>15,615</code> <code>@Test</code> methods), skipping container spin-ups.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Hermetic CI &amp; Integration Gate (<code>Outer Gate</code>)</strong></p></td>
@@ -1607,7 +1611,7 @@ The architectural overview in <a href="arc42-docs.html#_quality_assurance_strate
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Browser E2E System Traceability (<code>Outer Gate</code>)</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>10–18 min</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>make playwright</code>: <code>116</code> Playwright E2E suites (<code>520</code> browser tests) running per-area isolation (<code>tools/run-areas.sh</code>) and blob-merged reporting against live OIDC sessions.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>make playwright</code>: <code>116</code> Playwright E2E suites (<code>530</code> browser tests) running per-area isolation (<code>tools/run-areas.sh</code>) and blob-merged reporting against live OIDC sessions.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Disposable VM Chaos Lab (<code>Release Gate</code>)</strong></p></td>
@@ -1620,13 +1624,13 @@ The architectural overview in <a href="arc42-docs.html#_quality_assurance_strate
 <div class="sect2">
 <h3 id="_gate_1_pre_commit_multi_language_static_ratchets"><a class="anchor" href="#_gate_1_pre_commit_multi_language_static_ratchets"></a><a class="link" href="#_gate_1_pre_commit_multi_language_static_ratchets">2.2. Gate 1: Pre-Commit &amp; Multi-Language Static Ratchets</a></h3>
 <div class="paragraph">
-<p>Gate 1 enforces pre-commit integrity via <code>.githooks</code> staged Gitleaks to block <code>lt-mail-smtp-password</code> leaks and <code>.age</code> private keys. Maven pre-test linters execute <code>ktlint</code>, <code>sqlfluff</code> on migrations, and <code>detekt.yml</code> (<code>build.maxIssues: 0</code>) paired with a monotonic <code>detekt-baseline-ratchet.sh</code> where <code>12</code> of <code>18</code> modules stand at <code>0</code> baseline entries; local bypasses require explicit <code>-DskipLinterGates=true</code>. In parallel, <code>make lint</code> in <code>little-trotter-admin-tools</code> runs <code>shellcheck -x</code>, <code>ruff check</code>, <code>ruff format</code>, <code>yamllint</code>, and <code>check_i18n_keys.py</code> for 100% <code>de</code>/<code>en</code> parity, while Go components pass <code>go vet</code> and <code>go test -race</code> across 259 files.</p>
+<p>Gate 1 enforces pre-commit integrity via <code>.githooks</code> staged Gitleaks to block <code>lt-mail-smtp-password</code> leaks and <code>.age</code> private keys. Maven pre-test linters execute <code>ktlint</code>, <code>sqlfluff</code> on migrations, and <code>detekt.yml</code> (<code>build.maxIssues: 0</code>) paired with a monotonic <code>detekt-baseline-ratchet.sh</code> where <code>12</code> of <code>18</code> modules stand at <code>0</code> baseline entries; local bypasses require explicit <code>-DskipLinterGates=true</code>. In parallel, <code>make lint</code> in <code>little-trotter-admin-tools</code> runs <code>shellcheck -x</code>, <code>ruff check</code>, <code>ruff format</code>, <code>yamllint</code>, and <code>check_i18n_keys.py</code> for 100% <code>de</code>/<code>en</code> parity, while Go components pass <code>go vet</code> and <code>go test -race</code> across <code>261</code> test files.</p>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_gate_2_maven_reactor_aggregate_coverage_9090_100100"><a class="anchor" href="#_gate_2_maven_reactor_aggregate_coverage_9090_100100"></a><a class="link" href="#_gate_2_maven_reactor_aggregate_coverage_9090_100100">2.3. Gate 2: Maven Reactor &amp; Aggregate Coverage (<code>90/90</code> + <code>100/100</code>)</a></h3>
 <div class="paragraph">
-<p>Gate 2 executes <code>36</code> dedicated ArchUnit suites running <code>196</code> executable rules (<code>ADR-025</code>, <code>ADR-027</code>, <code>ADR-038</code>), prohibiting CDI field injection and mandating integer JPA enum converters. The reactor compiles 2,151 Kotlin test classes containing <code>17,741</code> JUnit 6 methods alongside headless Karibu UI and Testcontainers system E2E suites. In <code>post-integration-test</code>, <code>ci/coverage-report</code> runs <code>jacoco:report-aggregate</code>, enforcing <code>90%</code> line and branch coverage across all <code>16</code> production sub-modules (<code>3,780</code> classes, <code>99.42%</code> line / <code>93.18%</code> branch measured), including the Vaadin UI layer, plus <code>100%</code> line and branch class-level overrides on <code>Money</code> and tax-rule evaluators.</p>
+<p>Gate 2 executes <code>43</code> dedicated ArchUnit suites running <code>226</code> executable <code>@Test</code> rules (<code>ADR-025</code>, <code>ADR-027</code>, <code>ADR-038</code>), prohibiting CDI field injection and mandating integer JPA enum converters. The reactor compiles <code>1,905</code> Kotlin test classes across <code>2,151</code> test source files containing <code>17,741</code> JUnit 6 methods alongside headless Karibu UI and Testcontainers system E2E suites. In <code>post-integration-test</code>, <code>ci/coverage-report</code> runs <code>jacoco:report-aggregate</code>, enforcing <code>90%</code> line and branch coverage across all <code>16</code> production sub-modules (<code>3,780</code> classes, <code>99.42%</code> line / <code>93.18%</code> branch measured), including the Vaadin UI layer, plus <code>100%</code> line and branch class-level overrides on <code>Money</code> and tax-rule evaluators.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1641,7 +1645,7 @@ The architectural overview in <a href="arc42-docs.html#_quality_assurance_strate
 <div class="sect2">
 <h3 id="_gate_4_browser_e2e_anti_drift_specification_gate"><a class="anchor" href="#_gate_4_browser_e2e_anti_drift_specification_gate"></a><a class="link" href="#_gate_4_browser_e2e_anti_drift_specification_gate">2.5. Gate 4: Browser E2E &amp; Anti-Drift Specification Gate</a></h3>
 <div class="paragraph">
-<p>Gate 4 executes browser verification via <code>make playwright CMD=check</code>, running TypeScript compilation (<code>tsc --noEmit</code>) and the AST scanner <code>tools/i18n-static-keys.ts</code> against the live <code>GET /api/i18n/de</code> cache. Across both repositories, <code>116</code> Playwright spec suites (<code>520</code> browser <code>test()</code> cases: <code>91</code> product, <code>16</code> <code>lhorse</code>, and <code>2</code> stress/verdict suites in <code>e2e-test-playwright</code> plus <code>7</code> B2C/tax-steering suites in <code>kotlin-e2e-tests/playwright</code>) execute with <code>0</code> active <code>test.fixme</code> entries. In parallel, <code>tools/check_flaky.py</code> enforces a zero-tolerance policy against retry flakes: tests that only pass on retry fail the build immediately.</p>
+<p>Gate 4 executes browser verification via <code>make playwright CMD=check</code>, running TypeScript compilation (<code>tsc --noEmit</code>) and the AST scanner <code>tools/i18n-static-keys.ts</code> against the live <code>GET /api/i18n/de</code> cache. Across both repositories, <code>116</code> Playwright spec suites (<code>530</code> browser <code>test()</code> cases: <code>91</code> product, <code>16</code> <code>lhorse</code>, and <code>2</code> stress/verdict suites in <code>e2e-test-playwright</code> plus <code>7</code> B2C/tax-steering suites in <code>kotlin-e2e-tests/playwright</code>) execute with <code>0</code> active <code>test.fixme</code> entries (<code>3</code> explicit opt-in environment guards for <code>PW_MONKEY</code>, <code>PW_VIES_STUB</code>, and empty stress profiles). In parallel, <code>tools/check_flaky.py</code> enforces a zero-tolerance policy against retry flakes: tests that only pass on retry fail the build immediately.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1703,17 +1707,17 @@ The architectural overview in <a href="arc42-docs.html#_quality_assurance_strate
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-invoice</code> &amp; 15 sibling sub-modules (<code>src/test</code>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">2,151 Kotlin test classes (<code>17,741</code> JUnit 6 test methods across all 16 production sub-modules), including 36 ArchUnit DDD suites (<code>196</code> executable rules) and 206 headless Vaadin Karibu &amp; <code>MonkeyRun</code> suites.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1,905</code> executable Kotlin test classes across <code>2,151</code> test source files (<code>17,741</code> JUnit 6 test methods across all 16 production sub-modules), including <code>43</code> ArchUnit DDD suites (<code>226</code> <code>@Test</code> rules), <code>202</code> headless Vaadin Karibu (<code>*KaribuTest.kt</code>, <code>2,607</code> methods) &amp; seeded <code>MonkeyRun</code> suites, and <code>246</code> module integration suites (<code>*IT.kt</code>, <code>1,483</code> methods).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">JUnit 6, ArchUnit (<a href="arc42-docs.html#adr-025">ADR-025</a>, <a href="arc42-docs.html#adr-027">ADR-027</a>, <a href="arc42-docs.html#adr-038">ADR-038</a>, integer-code JPA enum converters, zero CDI field injection), Karibu Testing (<code>*KaribuTest</code>), and Testcontainers PostgreSQL 18.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-e2e-tests</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>110</code> <code>*E2EIT</code> classes (<code>405</code> test methods across <code>15</code> domain packages) exercising real cross-module flows—invoice lifecycle, NATS deduplication and redelivery, RustFS S3 receipt normalization and byte round-trips, Factur-X XML generation, quote-to-invoice handover, and <code>monkey</code>-tagged randomized UI state walks.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>110</code> <code>*E2EIT</code> classes (<code>383</code> <code>@Test</code>/<code>@ParameterizedTest</code> methods across <code>15</code> domain packages) exercising real cross-module flows—invoice lifecycle, NATS deduplication and redelivery, RustFS S3 receipt normalization and byte round-trips, Factur-X XML generation, quote-to-invoice handover, and <code>monkey</code>-tagged randomized UI state walks.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">JUnit 6 + Testcontainers (<code>PostgresTestResource</code>, <code>NatsTestResource</code>, <code>S3TestResource</code>, <code>ValkeyTestResource</code>), embedded Mustang/KoSIT 1.6.3 validator, and pinned veraPDF 1.30.3 PDF/A-3b checks (<code>*E2EIT</code>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>email-e2e-tests</code> &amp; <code>kotlin-invoice</code> System E2E</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>7</code> <code>*E2EIT</code> classes (<code>45</code> test methods): <code>5</code> classes (<code>35</code> methods) in <code>email-e2e-tests</code> verifying the deployable <code>email-app</code> container (Mailpit SMTP/MIME, OIDC auth, archive handover, attachment budgets) plus <code>2</code> classes (<code>10</code> methods) in <code>kotlin-invoice</code> (<code>B2bInvoiceE2EIT</code>, <code>InvoiceCancellationE2EIT</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>7</code> <code>*E2EIT</code> classes (<code>34</code> test methods): <code>5</code> classes (<code>25</code> methods) in <code>email-e2e-tests</code> verifying the deployable <code>email-app</code> container (Mailpit SMTP/MIME, OIDC auth, archive handover, attachment budgets) plus <code>2</code> classes (<code>9</code> methods) in <code>kotlin-invoice</code> (<code>B2bInvoiceE2EIT</code>, <code>InvoiceCancellationE2EIT</code>).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Active default Maven reactor profile with Testcontainers Mailpit (<code>email-app</code> graded independently) and full-pipeline PDF/XML verification.</p></td>
 </tr>
 <tr>
@@ -1724,7 +1728,7 @@ The architectural overview in <a href="arc42-docs.html#_quality_assurance_strate
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Build-Time Linters &amp; Go Suite</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Mandatory pre-test static gates in both repositories: Kotlin formatting and complexity, SQL migrations, shell automation, Python <code>datagen</code>/tooling, YAML manifests, and the Go operator suite.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ktlint</code>, ratcheting <code>detekt</code> (<code>detekt-baseline-ratchet.sh</code>, <code>12/18</code> modules at <code>0</code>), <code>sqlfluff</code>, <code>shellcheck</code>, <code>ruff</code>, <code>yamllint</code>, and <code>go test -race</code> across 259 Go test files in <code>admin-tools/ui</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ktlint</code>, ratcheting <code>detekt</code> (<code>detekt-baseline-ratchet.sh</code>, <code>12/18</code> modules at <code>0</code>), <code>sqlfluff</code>, <code>shellcheck</code>, <code>ruff</code>, <code>yamllint</code>, and <code>go test -race</code> across <code>261</code> Go test files in <code>admin-tools/ui</code>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1836,61 +1840,79 @@ The architectural overview in <a href="arc42-docs.html#_quality_assurance_strate
 </div>
 </div>
 <div class="sect2">
-<h3 id="_junit6_test_suite_taxonomy"><a class="anchor" href="#_junit6_test_suite_taxonomy"></a><a class="link" href="#_junit6_test_suite_taxonomy">4.3. JUnit 6 Test Suite Taxonomy (2,151 Classes / 17,741 Methods)</a></h3>
+<h3 id="_junit6_test_suite_taxonomy"><a class="anchor" href="#_junit6_test_suite_taxonomy"></a><a class="link" href="#_junit6_test_suite_taxonomy">4.3. JUnit 6 Test Suite Taxonomy (<code>1,905</code> Classes / <code>17,741</code> Methods Across <code>2,151</code> Source Files)</a></h3>
 <div class="paragraph">
-<p>The 2,151 JUnit 6 test classes (<code>17,741</code> test methods) partition responsibilities cleanly without duplicate mocking across four distinct verification tiers. Each tier targets a specific failure mode—isolated financial arithmetic, compile-time architectural boundaries, server-side UI state transitions, and live infrastructure integration—eliminating blind spots between unit tests and full browser runs.</p>
+<p>The <code>2,151</code> Kotlin test source files partition cleanly into <code>1,905</code> executable JUnit 6 classes (<code>17,741</code> <code>@Test</code>/<code>@ParameterizedTest</code> methods) plus <code>246</code> shared fixture, Testcontainer resource, and support files without duplicate mocking across five verification tiers. Each tier targets a specific failure mode—isolated financial arithmetic, compile-time architectural boundaries, server-side UI state transitions, persistence/adapter contracts, and live infrastructure integration—eliminating blind spots between unit tests and full browser runs.</p>
 </div>
-<table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 8. JUnit 6 Suite Partitioning Across Domain, Architecture, Headless UI, and Containerized Infrastructure</caption>
+<table class="tableblock frame-all grid-all stretch kpi table-totals">
+<caption class="title">Table 8. JUnit 6 Suite Partitioning Across Domain, Architecture, Headless UI, Integration, and Containerized E2E</caption>
 <colgroup>
-<col style="width: 22.2222%;">
-<col style="width: 11.1111%;">
-<col style="width: 33.3333%;">
-<col style="width: 33.3334%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 30%;">
+<col style="width: 30%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Suite Tier</th>
-<th class="tableblock halign-left valign-top">Scale</th>
+<th class="tableblock halign-left valign-top">Scale (<code>2,151</code> <code>.kt</code> Files)</th>
 <th class="tableblock halign-left valign-top">Target Components &amp; Scope</th>
 <th class="tableblock halign-left valign-top">Compliance &amp; Engineering Guarantee</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Pure Domain &amp; Property / Parameterized Suites</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1,777</code> classes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Pure Domain &amp; Unit Suites (<code>*Test.kt</code>)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1,297</code> classes / <code>13,008</code> methods</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@Test</code> &amp; <code>@ParameterizedTest</code> matrices across <code>Money</code>, EN 16931 <code>B2bTerm</code> bindings, UStG § 14 / EU Reverse-Charge / B2C place-of-supply tax evaluators (<code>100%/100%</code> class gate).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zero cent-rounding drift and exhaustive verification of every statutory VAT rule and invoice field binding.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Hexagonal Boundary &amp; DDD Convention Suites</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>36</code> classes (<code>196</code> rules)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Built on <code>kotlin-architecture-rules</code> (<a href="arc42-docs.html#adr-038">ADR-038</a>) spanning <code>kotlin-invoice</code>, <code>kotlin-shared</code>, <code>kotlin-xpdf</code>, <code>kotlin-email</code>, and <code>kotlin-quote</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>43</code> classes / <code>226</code> <code>@Test</code> rules</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Built on <code>kotlin-architecture-rules</code> (<a href="arc42-docs.html#adr-038">ADR-038</a>) spanning <code>kotlin-invoice</code>, <code>kotlin-shared</code>, <code>kotlin-xpdf</code>, <code>kotlin-email</code>, <code>kotlin-quote</code>, and <code>kotlin-ui-components</code> (<code>+1</code> shared helper <code>ProductionClasses.kt</code>).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Enforces port naming, aggregate command boundaries (<a href="arc42-docs.html#adr-025">ADR-025</a>, <a href="arc42-docs.html#adr-027">ADR-027</a>), JPA integer enum converters, and zero CDI field injection.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Server-Side Vaadin UI Suites</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>206</code> classes</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>*KaribuTest</code> &amp; <code>*CoverageKaribuTest</code> plus seeded <code>MonkeyRun</code> suites driving dialogs, grids, keyboard shortcuts, and validation panels without browser startup overhead.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Reaches <code>99.28%</code> line / <code>92.90%</code> branch coverage inside <code>kotlin-invoice</code> while catching randomized UI state crashes early.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Server-Side Vaadin UI Suites (<code>*KaribuTest.kt</code>)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>202</code> classes / <code>2,607</code> methods</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>*KaribuTest</code> &amp; <code>*CoverageKaribuTest</code> driving dialogs, grids, keyboard shortcuts, and validation panels without browser startup overhead.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reaches <code>99.28%</code> line / <code>92.90%</code> branch coverage inside <code>kotlin-invoice</code> while validating UI bindings deterministically.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Containerized Infrastructure E2E Suites</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>117</code> <code>*E2EIT</code> classes (<code>450</code> methods)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-e2e-tests</code> (<code>110</code> classes / <code>405</code> methods + <code>15</code> support/wiring classes), <code>email-e2e-tests</code> (<code>5</code> / <code>35</code>), and <code>kotlin-invoice</code> (<code>2</code> / <code>10</code>) running against real PostgreSQL 18, NATS JetStream, RustFS S3, Valkey, Mailpit, Mustang/KoSIT 1.6.3, and veraPDF 1.30.3.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Adapter &amp; Persistence Integration Suites (<code>*IT.kt</code>)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>246</code> classes / <code>1,483</code> methods</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Module-level <code>*IT.kt</code> suites verifying Quarkus CDI wiring, Flyway baseline schema migrations, JPA queries, NATS adapters, and RustFS storage contracts against Testcontainers.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Guarantees persistence, serialization, and migration correctness before cross-module E2E runs.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Containerized Infrastructure E2E Suites (<code>*E2EIT.kt</code>)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>117</code> classes / <code>417</code> methods</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-e2e-tests</code> (<code>110</code> classes / <code>383</code> methods), <code>email-e2e-tests</code> (<code>5</code> / <code>25</code>), and <code>kotlin-invoice</code> (<code>2</code> / <code>9</code>) running against real PostgreSQL 18, NATS JetStream, RustFS S3, Valkey, Mailpit, Mustang/KoSIT 1.6.3, and veraPDF 1.30.3.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Eliminates mock illusions on transactional outbox delivery, S3 receipt persistence, SMTP dispatch, and PDF/A-3b validation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Shared Test Harnesses, Builders &amp; Fixtures</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>246</code> support <code>.kt</code> files</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Testcontainers resource managers, synthetic <code>datagen</code> builders, <code>MonkeyRun</code> walkers, and module test utilities (<code>0</code> direct <code>@Test</code> annotations).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enforces DRY test setup and strictly synthetic test data across all 16 sub-modules.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Total JVM Test Tree</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>1,905</code> executable classes (<code>2,151</code> files) / <code>17,741</code> methods</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>All <code>16</code> production sub-modules + <code>kotlin-e2e-tests</code> + <code>kotlin-architecture-rules</code> + <code>ci</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>0</code> skipped tests, <code>0</code> <code>@Suppress</code> annotations, deterministic CI parity</strong></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="sect2">
-<h3 id="_system_e2e_inventory"><a class="anchor" href="#_system_e2e_inventory"></a><a class="link" href="#_system_e2e_inventory">4.4. Containerized System E2E Inventory (<code>117</code> <code>*E2EIT</code> Classes / <code>450</code> Test Methods)</a></h3>
+<h3 id="_system_e2e_inventory"><a class="anchor" href="#_system_e2e_inventory"></a><a class="link" href="#_system_e2e_inventory">4.4. Containerized System E2E Inventory (<code>117</code> <code>*E2EIT</code> Classes / <code>417</code> Test Methods)</a></h3>
 <div class="paragraph">
-<p>While unit and Karibu tests validate isolated business rules and single-view behavior, the <code>117</code> <code>*E2EIT</code> system E2E suites (<code>450</code> <code>@Test</code> / <code>@ParameterizedTest</code> methods) verify the complete multi-container backend pipeline—from Quarkus REST/Vaadin boundaries through PostgreSQL 18, NATS JetStream, RustFS S3, Valkey, and Mailpit to Mustang/KoSIT 1.6.3 XML and veraPDF 1.30.3 PDF/A-3b validation. In addition, <code>247</code> non-E2E <code>*IT.kt</code> suites test individual persistence, Flyway baseline, and adapter contracts against Testcontainers.</p>
+<p>While unit and Karibu tests validate isolated business rules and single-view behavior, the <code>117</code> <code>*E2EIT</code> system E2E suites (<code>417</code> <code>@Test</code> / <code>@ParameterizedTest</code> methods, expanding further across parameterized tax/fixture matrices at runtime) verify the complete multi-container backend pipeline—from Quarkus REST/Vaadin boundaries through PostgreSQL 18, NATS JetStream, RustFS S3, Valkey, and Mailpit to Mustang/KoSIT 1.6.3 XML and veraPDF 1.30.3 PDF/A-3b validation. In addition, <code>246</code> non-E2E <code>*IT.kt</code> suites (<code>1,483</code> methods) test individual persistence, Flyway baseline, and adapter contracts against Testcontainers.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch kpi table-totals">
-<caption class="title">Table 9. System E2E Test Suite Inventory (<code>117</code> <code>*E2EIT</code> Classes / <code>450</code> Test Methods Across 3 Modules)</caption>
+<caption class="title">Table 9. System E2E Test Suite Inventory (<code>117</code> <code>*E2EIT</code> Classes / <code>417</code> Test Methods Across 3 Modules)</caption>
 <colgroup>
 <col style="width: 25%;">
 <col style="width: 12.5%;">
@@ -1921,13 +1943,13 @@ The architectural overview in <a href="arc42-docs.html#_quality_assurance_strate
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-e2e-tests/masterdata</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>11</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>40</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>36</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Sender/recipient CRUD, B2C private-customer defaults, customer article numbers, VIES VAT ID checks, and search/sorting invariants.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-e2e-tests/quote</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>10</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>25</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>15</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Quote lifecycle, article search, customer replica catch-up after module outage, NATS outage resilience during order-to-invoice conversion, duplicate delivery, large attachments, and mail dispatch.</p></td>
 </tr>
 <tr>
@@ -1939,14 +1961,14 @@ The architectural overview in <a href="arc42-docs.html#_quality_assurance_strate
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-e2e-tests/einvoice</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>24</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>23</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Factur-X / ZUGFeRD 2.x generation, EN 16931 BT-19 and credit-note conformance, KoSIT 1.6.3 report checks, invoice-date send gates, and send completion.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-e2e-tests/profile</code> &amp; <code>referencedata</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>39</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">B2B profile edge cases (<code>4</code> classes / <code>24</code> methods) and reference-data B2B field offer surfaces / travel-rate country search (<code>2</code> classes / <code>15</code> methods).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>35</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B2B profile edge cases (<code>4</code> classes / <code>20</code> methods) and reference-data B2B field offer surfaces / travel-rate country search (<code>2</code> classes / <code>15</code> methods).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-e2e-tests/trip</code></p></td>
@@ -1957,49 +1979,146 @@ The architectural overview in <a href="arc42-docs.html#_quality_assurance_strate
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-e2e-tests/monkey</code> &amp; <code>stress</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>4</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>14</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Seeded <code>monkey</code>-tagged randomized UI state walks (<code>3</code> classes / <code>13</code> methods) and <code>ConcurrentCrudStressE2EIT</code> 100-thread optimistic-lock storm (<code>1</code> class / <code>1</code> method).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>13</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Seeded <code>monkey</code>-tagged randomized UI state walks (<code>3</code> classes / <code>12</code> methods) and <code>ConcurrentCrudStressE2EIT</code> 100-thread optimistic-lock storm (<code>1</code> class / <code>1</code> method).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-e2e-tests/mail</code>, <code>journal</code>, <code>settings</code>, <code>thirdcountry</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>16</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Invoice mail lane isolation &amp; dispatch (<code>2</code> / <code>5</code>), audit journal (<code>1</code> / <code>5</code>), feature settings (<code>1</code> / <code>4</code>), and third-country IT consulting (<code>1</code> / <code>2</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>14</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Invoice mail lane isolation &amp; dispatch (<code>2</code> / <code>3</code>), audit journal (<code>1</code> / <code>5</code>), feature settings (<code>1</code> / <code>4</code>), and third-country IT consulting (<code>1</code> / <code>2</code>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-email/email-e2e-tests</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>35</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>25</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Deployable <code>email-app</code> SCS API levels, root-path routing, OIDC auth, attachment size budgets, and archive SMTP handover (<code>Mailpit</code>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>kotlin-invoice</code> (<code>system/</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>2</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>9</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Core B2B invoice (<code>B2bInvoiceE2EIT</code>) and cancellation (<code>InvoiceCancellationE2EIT</code>) end-to-end flows.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Total System E2E (<code>*E2EIT</code>)</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>117</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>450</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>417</code></strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>100% real-container execution (PostgreSQL 18, NATS JetStream, RustFS S3, Valkey, Mailpit, KoSIT 1.6.3, veraPDF 1.30.3)</strong></p></td>
 </tr>
 </tbody>
 </table>
+<div class="sect3">
+<h4 id="_real_container_topology_permitted_test_seams_representative_e2e_chains"><a class="anchor" href="#_real_container_topology_permitted_test_seams_representative_e2e_chains"></a><a class="link" href="#_real_container_topology_permitted_test_seams_representative_e2e_chains">4.4.1. Real-Container Topology, Permitted Test Seams &amp; Representative E2E Chains</a></h4>
+<div class="paragraph">
+<p>System E2E suites run against genuine containerized dependencies—never mocked repositories, in-memory H2 databases, or fake S3 stubs. External third-party borders are substituted exclusively at three documented seams:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 10. Real-Container Topology &amp; Documented E2E Test Seams</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 37.5%;">
+<col style="width: 37.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Infrastructure Layer</th>
+<th class="tableblock halign-left valign-top">Real Container / Engine Executed</th>
+<th class="tableblock halign-left valign-top">Permitted Test Seam (If Any)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PostgreSQL 18 (<code>PostgresTestResource</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Real PostgreSQL 18 instance initialized from clean Flyway greenfield DDL (<code>V1<em>baseline_schema.sql</code>) and seed (<code>V2</em>baseline_seed.sql</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deterministic <code>TimeSource</code> injected for date-rollover and overdue-date scenarios.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Messaging (<code>NatsTestResource</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Real NATS JetStream broker handling durable outbox streams, consumer acks, redelivery backoff, and dead-letter routing.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None — real broker pauses and restart scenarios are executed directly.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Object Storage &amp; Cache (<code>S3TestResource</code>, <code>ValkeyTestResource</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Real RustFS S3-compatible object store and Valkey cluster verifying byte-identical storage, SHA-256 checksums, and cache invalidation.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None — real multi-megabyte PDF uploads and key isolation are tested end-to-end.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Document &amp; Norm Engines (<code>kotlin-xpdf</code> + <code>verapdf</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Real Typst PDF/A-3b rendering, Mustang 2.25.0 XML embedding, Factur-X 1.09.2 / ZUGFeRD 2.5.2 Schematron, KoSIT 1.6.3 validator, and veraPDF 1.30.3.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional oMLX LLM check (<code>MlxClient</code>) is mocked in automated E2E suites.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mail &amp; External VAT Border (<code>Mailpit</code>, VIES)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Real <code>email-app</code> SCS + Mailpit SMTP/REST sink verifying MIME structure, attachment limits, and operator archive tarballs.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Local VIES HTTP stub replaces external EU Commission VIES calls (<code>VatIdVies*</code>).</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 11. Representative End-to-End Verification Chains (<code>*E2EIT</code>)</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Verification Domain</th>
+<th class="tableblock halign-left valign-top">Representative <code>*E2EIT</code> Suites</th>
+<th class="tableblock halign-left valign-top">End-to-End Chain &amp; Hard Assertions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Normative E-Invoice &amp; Credit-Note Conformance</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EInvoiceGenerationE2EIT</code>, <code>ZugferdCreditNoteConformanceE2EIT</code>, <code>Bt19EndToEndE2EIT</code>, <code>SellerPhoneKositReportE2EIT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Drives invoice finalization (<code>DRAFT</code> &#8594; <code>IN_REVIEW</code> &#8594; <code>ISSUED</code>), triggers NATS render job, persists PDF/A-3b + embedded Factur-X CII XML to RustFS, and asserts zero XSD, Factur-X Schematron, KoSIT 1.6.3, and veraPDF 1.30.3 errors.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Async NATS JetStream Outbox &amp; Recovery</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>14</code> suites in <code>kotlin-e2e-tests/nats</code> (<code>JetStreamStreamProvisioning*</code>, <code>OutboxWorker*</code>, <code>PoisonDlq*</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verifies transactional outbox publication, consumer deduplication under duplicate deliveries, poison-message routing to DLQ, stale-dispatch recovery after worker crash, and live print-job status propagation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>RustFS S3 Receipts &amp; Size Budgets</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>10</code> suites in <code>kotlin-e2e-tests/receipts</code> (<code>47</code> methods, boundary PDFs)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uploads <code>0.5</code> / <code>1.0</code> / <code>1.5 MiB</code> synthetic receipts, verifies RustFS bucket isolation and SHA-256 persistence, tests detach/delete guards on finalized invoices, and asserts receipt annex merging on cancellations (<code>384</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cross-SCS Boundaries (<code>quote-app</code> &amp; <code>email-app</code>)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>10</code> quote suites + <code>5</code> <code>email-e2e-tests</code> (<code>MailApiLevelE2EIT</code>, <code>MailAuthE2EIT</code>, <code>MailArchiveHandoverE2EIT</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verifies master-data replica catch-up after <code>quote-app</code> outage, NATS outage resilience during quote-to-invoice conversion, <code>email-app</code> OIDC auth, root-path routing, attachment size caps, and Ed25519-signed archive handover packages.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Optimistic-Lock Concurrency &amp; Monkey Walks</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ConcurrentCrudStressE2EIT</code> + <code>3</code> <code>monkey</code> suites (<code>12</code> methods)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Spawns a 100-thread optimistic-lock contention storm verifying strict version enforcement without lost updates, alongside deterministic seeded <code>monkey</code> UI state walks verifying zero unhandled exceptions.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Isolated Execution &amp; Build Lock Recipe</strong>: All reactor E2E runs execute through <code>ci/scripts/dev/mvn-exclusive.sh</code> (machine-wide lock + <code>ram-slot</code> memory lease) using per-worktree <code>LT_RUN_ID</code> isolation (tagging ephemeral E2E images <code>:e2e-&lt;id&gt;</code> and writing <code>de.littletrotter</code> SNAPSHOTs to <code>~/.m2-runs/&lt;id&gt;</code> via <code>-Dmaven.repo.local.tail</code>). Targeted <code>@Nested</code> classes always include a trailing wildcard (<code>-Dtest=&lt;Class&gt;*</code>) so Failsafe executes nested test groups.</p>
+</li>
+</ul>
+</div>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_archunit_ddd_governance"><a class="anchor" href="#_archunit_ddd_governance"></a><a class="link" href="#_archunit_ddd_governance">4.5. Executable Domain-Driven Design (DDD) &amp; Hexagonal Governance via ArchUnit</a></h3>
 <div class="paragraph">
-<p>Prose architecture rules erode under deadline pressure, whereas <code>36</code> dedicated ArchUnit suites execute <code>196</code> executable rules across <code>6</code> modules (<code>kotlin-architecture-rules</code> under <a href="arc42-docs.html#adr-038">ADR-038</a>, <code>kotlin-invoice</code>, <code>kotlin-shared</code>, <code>kotlin-xpdf</code>, <code>kotlin-email</code>, and <code>kotlin-quote</code>) to make DDD violations a hard <code>mvn test</code> failure. This enforcement directly safeguards legal invariants—such as preventing any UI view from mutating an <code>ISSUED</code> invoice&#8217;s <code>status</code> outside <code>InvoiceStateMachine</code> or corrupting <code>Money</code> rounding—providing deterministic compliance for both architects and business stakeholders.</p>
+<p>Prose architecture rules erode under deadline pressure, whereas <code>43</code> dedicated ArchUnit suites execute <code>226</code> <code>@Test</code> rules across <code>6</code> modules (<code>kotlin-architecture-rules</code> under <a href="arc42-docs.html#adr-038">ADR-038</a>, <code>kotlin-invoice</code>, <code>kotlin-shared</code>, <code>kotlin-xpdf</code>, <code>kotlin-email</code>, <code>kotlin-quote</code>, and <code>kotlin-ui-components</code>) to make DDD violations a hard <code>mvn test</code> failure. This enforcement directly safeguards legal invariants—such as preventing any UI view from mutating an <code>ISSUED</code> invoice&#8217;s <code>status</code> outside <code>InvoiceStateMachine</code> or corrupting <code>Money</code> rounding—providing deterministic compliance for both architects and business stakeholders.</p>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="images/archunit-ddd-boundaries.svg" alt="ArchUnit executable DDD governance: 36 test suites and 196 rules guarding aggregates, commands, value objects, transactions, and bounded-context ACLs">
+<img src="images/archunit-ddd-boundaries.svg" alt="ArchUnit executable DDD governance: 43 test suites and 226 rules guarding aggregates, commands, value objects, transactions, and bounded-context ACLs">
 </div>
-<div class="title">Figure 9. Executable DDD &amp; Hexagonal Governance Boundaries Enforced by 36 ArchUnit Suites (196 Rules)</div>
+<div class="title">Figure 9. Executable DDD &amp; Hexagonal Governance Boundaries Enforced by 43 ArchUnit Suites (226 <code>@Test</code> Rules)</div>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 10. 7-Dimension Tactical &amp; Strategic DDD ArchUnit Rule Matrix (36 Suites / 196 Rules)</caption>
+<caption class="title">Table 12. 7-Dimension Tactical &amp; Strategic DDD ArchUnit Rule Matrix (43 Suites / 226 <code>@Test</code> Rules)</caption>
 <colgroup>
 <col style="width: 25%;">
 <col style="width: 37.5%;">
@@ -2101,7 +2220,7 @@ Monotonic <code>detekt-baseline-ratchet.sh</code> leaves only <code>111</code> l
 <div class="title">Figure 10. SonarQube CE Project Overview, Maintainability, Duplication &amp; Complexity Telemetry (<code>sonar.muli.lan</code>)</div>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 11. SonarQube CE Verified Telemetry &amp; Complexity Gate Thresholds (<code>little-trotter-invoice</code>)</caption>
+<caption class="title">Table 13. SonarQube CE Verified Telemetry &amp; Complexity Gate Thresholds (<code>little-trotter-invoice</code>)</caption>
 <colgroup>
 <col style="width: 25%;">
 <col style="width: 25%;">
@@ -2162,7 +2281,7 @@ Monotonic <code>detekt-baseline-ratchet.sh</code> leaves only <code>111</code> l
 <div class="title">Figure 11. JetBrains Qodana for JVM Deep Static Inspection &amp; License Audit (<code>little-trotter-invoice</code>)</div>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 12. Empirical Qodana SARIF Findings &amp; Surgical Exclusion Policy (<code>30,046</code> Reference Checks)</caption>
+<caption class="title">Table 14. Empirical Qodana SARIF Findings &amp; Surgical Exclusion Policy (<code>30,046</code> Reference Checks)</caption>
 <colgroup>
 <col style="width: 25%;">
 <col style="width: 25%;">
@@ -2206,13 +2325,13 @@ Monotonic <code>detekt-baseline-ratchet.sh</code> leaves only <code>111</code> l
 <h2 id="_playwright_browser_e2e"><a class="anchor" href="#_playwright_browser_e2e"></a><a class="link" href="#_playwright_browser_e2e">5. Layer 3: Browser-Driven End-to-End Verification &amp; Traceability (Playwright)</a></h2>
 <div class="sectionbody">
 <div class="paragraph lead">
-<p>Browser verification spans <code>116</code> Playwright (<code>@playwright/test</code>) spec suites executing <code>520</code> individual <code>test()</code> cases in real Chromium against the full containerized stack: <code>109</code> suites (<code>470</code> tests) in the sibling <code>little-trotter-admin-tools/e2e-test-playwright</code> module (<code>91</code> product suites, <code>16</code> <code>lhorse</code> operations cockpit suites, and <code>2</code> multi-session stress/verdict suites) plus <code>7</code> in-repo suites (<code>50</code> tests) in <code>kotlin-e2e-tests/playwright</code> focused on B2C invoicing, service-location (<code>Baustelle</code>) place-of-supply rules, and EU tax steering. Execution enforces zero active <code>test.fixme</code> calls and strict retry-flake rejection via <code>tools/check_flaky.py</code>. Pre-launch convergence occurs when <code>await-demo-documents.sh</code> and <code>document_baseline.py</code> align PostgreSQL <code>generation_job</code> state with RustFS S3 SHA-256 parity. Concurrently, <code>global-setup.ts</code> retrieves <code>GET /api/i18n/de</code> and executes the TypeScript AST scanner <code>tools/i18n-static-keys.ts</code> to fail pre-flight on missing translation keys.</p>
+<p>Browser verification spans <code>116</code> Playwright (<code>@playwright/test</code>) spec suites executing <code>530</code> individual <code>test()</code> cases in real Chromium against the full containerized stack: <code>109</code> suites (<code>480</code> tests) in the sibling <code>little-trotter-admin-tools/e2e-test-playwright</code> module (<code>91</code> product suites, <code>16</code> <code>lhorse</code> operations cockpit suites, and <code>2</code> multi-session stress/verdict suites) plus <code>7</code> in-repo suites (<code>50</code> tests) in <code>kotlin-e2e-tests/playwright</code> focused on B2C invoicing, service-location (<code>Baustelle</code>) place-of-supply rules, and EU tax steering. Execution enforces <code>0</code> active <code>test.fixme</code> calls (retaining only <code>3</code> explicit opt-in environment guards for <code>PW_MONKEY</code>, <code>PW_VIES_STUB</code>, and empty stress configurations) and strict retry-flake rejection via <code>tools/check_flaky.py</code>. Pre-launch convergence occurs when <code>await-demo-documents.sh</code> and <code>document_baseline.py</code> align PostgreSQL <code>generation_job</code> state with RustFS S3 SHA-256 parity. Concurrently, <code>global-setup.ts</code> retrieves <code>GET /api/i18n/de</code> and executes the TypeScript AST scanner <code>tools/i18n-static-keys.ts</code> to fail pre-flight on missing translation keys.</p>
 </div>
 <div class="ulist kpi-tiles">
 <ul>
 <li>
-<p><span class="kpi-value">116 Playwright Specs · 520 Tests</span>
-<code>109</code> suites (<code>470</code> tests) in <code>e2e-test-playwright</code> + <code>7</code> in-repo suites (<code>50</code> tests) in <code>kotlin-e2e-tests/playwright</code>.</p>
+<p><span class="kpi-value">116 Playwright Specs · 530 Tests</span>
+<code>109</code> suites (<code>480</code> tests) in <code>e2e-test-playwright</code> + <code>7</code> in-repo suites (<code>50</code> tests) in <code>kotlin-e2e-tests/playwright</code>.</p>
 </li>
 <li>
 <p><span class="kpi-value">98 Product · 16 Ops · 2 Stress</span>
@@ -2235,12 +2354,12 @@ Shared <code>fixtures/</code> layer for Vaadin 24 Light-DOM sync, OIDC sessions,
 <div class="title">Figure 12. Sequence Diagram: Deterministic Playwright E2E Execution Flow</div>
 </div>
 <div class="sect2">
-<h3 id="_playwright_suite_inventory_by_functional_domain_116_specs_520_browser_tests"><a class="anchor" href="#_playwright_suite_inventory_by_functional_domain_116_specs_520_browser_tests"></a><a class="link" href="#_playwright_suite_inventory_by_functional_domain_116_specs_520_browser_tests">5.1. Playwright Suite Inventory by Functional Domain (<code>116</code> Specs / <code>520</code> Browser Tests)</a></h3>
+<h3 id="_playwright_suite_inventory_by_functional_domain_116_specs_530_browser_tests"><a class="anchor" href="#_playwright_suite_inventory_by_functional_domain_116_specs_530_browser_tests"></a><a class="link" href="#_playwright_suite_inventory_by_functional_domain_116_specs_530_browser_tests">5.1. Playwright Suite Inventory by Functional Domain (<code>116</code> Specs / <code>530</code> Browser Tests)</a></h3>
 <div class="paragraph">
 <p>Tests are partitioned into isolated functional areas (<code>tools/run-areas.sh</code>) so a failure in one domain cannot cascade into or exhaust the execution budget of sibling areas. Each area executes as its own <code>playwright test</code> process emitting a binary blob (<code>PW_BLOB=1</code>), which <code>playwright merge-reports</code> consolidates into a single HTML and JSON verdict.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch kpi table-totals">
-<caption class="title">Table 13. Playwright E2E Suite Inventory Across Product, Operations Cockpit, Stress &amp; In-Repo Suites</caption>
+<caption class="title">Table 15. Playwright E2E Suite Inventory Across Product, Operations Cockpit, Stress &amp; In-Repo Suites</caption>
 <colgroup>
 <col style="width: 20%;">
 <col style="width: 20%;">
@@ -2269,7 +2388,7 @@ Shared <code>fixtures/</code> layer for Vaadin 24 Light-DOM sync, OIDC sessions,
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>lhorse</code> (Ops Cockpit)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>e2e-test-playwright/lhorse/</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>16</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>99</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>101</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Unified operations cockpit Web UI: system status, live watch, backup schedules/stacks/restores, instance/user creation, <code>STALLRUHE</code> memory arbiter, <code>STRIEGEL</code> hygiene, mail/check panels, and i18n parity.</p></td>
 </tr>
 <tr>
@@ -2325,22 +2444,22 @@ Shared <code>fixtures/</code> layer for Vaadin 24 Light-DOM sync, OIDC sessions,
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>concurrency</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>e2e-test-playwright/tests/concurrency/</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>2</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>11</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>17</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Multi-browser optimistic locking (<code>two-user-conflicts.spec.ts</code>) and three-role article chain updates (<code>three-role-article-chain.spec.ts</code>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>auth</code>, <code>demo</code>, <code>diagnosis</code>, <code>monkey</code>, <code>smoke</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>e2e-test-playwright/tests/</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>12</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Authentik OIDC header budget (<code>3</code>), demo issued documents (<code>4</code>, gated by <code>PW_DEMO</code>), Chrome job diagnostics (<code>3</code>), randomized UI monkey walk (<code>1</code>, gated by <code>PW_MONKEY</code>), and stack smoke (<code>1</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>13</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Authentik OIDC header budget (<code>3</code>), demo issued documents (<code>4</code>, gated by <code>PW_DEMO</code>), Chrome job diagnostics (<code>3</code>), randomized UI monkey walk (<code>2</code>, gated by <code>PW_MONKEY</code>), and stack smoke (<code>1</code>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>stress</code> &amp; <code>verdict</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>e2e-test-playwright/stress/</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>2</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>7</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Multi-session concurrent load driver (<code>sessions.spec.ts</code>) and offline <code>verifier.verdict.spec.ts</code> checks.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>8</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Multi-session concurrent load driver (<code>sessions.spec.ts</code>, <code>3</code> cases) and offline <code>verifier.verdict.spec.ts</code> checks (<code>5</code> cases).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>in-repo</code> (B2C &amp; Tax Steering)</p></td>
@@ -2353,8 +2472,8 @@ Shared <code>fixtures/</code> layer for Vaadin 24 Light-DOM sync, OIDC sessions,
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Total Playwright E2E</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Both Repositories</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>116</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>520</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>109</code> suites (<code>470</code> tests) in <code>e2e-test-playwright</code> + <code>7</code> suites (<code>50</code> tests) in <code>kotlin-e2e-tests/playwright</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>530</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>109</code> suites (<code>480</code> tests) in <code>e2e-test-playwright</code> + <code>7</code> suites (<code>50</code> tests) in <code>kotlin-e2e-tests/playwright</code></strong></p></td>
 </tr>
 </tbody>
 </table>
@@ -2365,7 +2484,7 @@ Shared <code>fixtures/</code> layer for Vaadin 24 Light-DOM sync, OIDC sessions,
 <p>The test harness eliminates non-deterministic browser behavior through four specialized configurations, <code>17</code> reusable domain fixture modules, and four synchronized architectural pillars:</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 14. Four Specialized Playwright Configurations and Scopes</caption>
+<caption class="title">Table 16. Four Specialized Playwright Configurations and Scopes</caption>
 <colgroup>
 <col style="width: 25%;">
 <col style="width: 25%;">
@@ -2425,6 +2544,55 @@ Shared <code>fixtures/</code> layer for Vaadin 24 Light-DOM sync, OIDC sessions,
 </li>
 </ol>
 </div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 17. Browser E2E Execution Modes &amp; Invocation Commands</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 37.5%;">
+<col style="width: 37.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Execution Mode</th>
+<th class="tableblock halign-left valign-top">Command / Trigger</th>
+<th class="tableblock halign-left valign-top">Target Scope &amp; Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Full Sharded Product Suite</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>make -C scripts playwright</code> (<code>tools/run-areas.sh</code> + <code>PW_BLOB=1</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Runs all <code>91</code> product areas in isolated <code>playwright test</code> processes against <code>STACK=e2e</code> and merges blob reports via <code>playwright merge-reports</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Change-Scoped Area Run</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lt lab test start --variant quick</code> (<code>e2e-test-playwright/areas.tsv</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maps changed repository paths to affected Playwright functional areas plus <code>smoke</code> for fast <code>~60 min</code> pre-release verification.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Operations Cockpit (<code>lhorse</code>)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>npx playwright test --config=playwright.lhorse.config.ts</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exercises all <code>16</code> <code>lhorse</code> admin UI specs (<code>101</code> tests) against <code>127.0.0.1:9330</code> with injected forward-auth headers (<code>X-Authentik-*</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>In-Repo B2C &amp; Place-of-Supply</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cd kotlin-e2e-tests/playwright &amp;&amp; npx playwright test</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Runs <code>7</code> product-coupled specs (<code>50</code> tests) covering B2C <code>CONSUMER</code> flows, <code>Baustelle</code> service-location rules, and EU tax steering.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Opt-In Extended &amp; Offline Checks</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PW_MONKEY=1</code>, <code>PW_DEMO=1</code>, <code>playwright.offline.config.ts</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Activates randomized UI monkey walks (<code>2</code> tests), demo-document baseline assertions (<code>4</code> tests), and offline verifier verdict specs (<code>5</code> tests).</p></td>
+</tr>
+</tbody>
+</table>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Diagnostic &amp; Failure Artifacts</strong>: Every failed browser test records a full Playwright trace archive (<code>trace.zip</code>), DOM failure screenshot, and retry video, consolidated by <code>tools/summarize-run.py</code> into a deterministic pass/flake report. <code>tools/check_flaky.py</code> fails the build whenever any test passes only on retry, while <code>document_baseline.py --verify-s3</code> confirms PostgreSQL/RustFS convergence before browser sessions begin.</p>
+</li>
+</ul>
+</div>
 </div>
 </div>
 </div>
@@ -2445,7 +2613,7 @@ Shared <code>fixtures/</code> layer for Vaadin 24 Light-DOM sync, OIDC sessions,
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="images/sequence-lhorse-gangart-lab-run.svg" alt="Sequence diagram: Two-phase lab test lifecycle (GANGART) from ops cockpit (lhorse) preset through host memory arbitration (STALLRUHE), functional E2E, chaos faults, and H1-H10 endchecks">
+<img src="images/sequence-lhorse-gangart-lab-run.svg" alt="Sequence diagram: Two-phase lab test lifecycle (GANGART) from ops cockpit (lhorse) preset through host memory arbitration (STALLRUHE), functional E2E, chaos faults, and H1-H11 endchecks">
 </div>
 <div class="title">Figure 14. Sequence Diagram: Two-Phase Disposable Lab &amp; Chaos Lifecycle (<code>GANGART</code>)</div>
 </div>
@@ -2481,7 +2649,7 @@ Shared <code>fixtures/</code> layer for Vaadin 24 Light-DOM sync, OIDC sessions,
 <p>The stress harness simulates realistic office multi-tenancy and aggressive infrastructure outages through parameterized profiles, synthetic actor roles, and live invariant monitoring.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 15. Master Stress &amp; Load Testing Profiles (<code>e2e-test-playwright/stress/run.sh</code>)</caption>
+<caption class="title">Table 18. Master Stress &amp; Load Testing Profiles (<code>e2e-test-playwright/stress/run.sh</code>)</caption>
 <colgroup>
 <col style="width: 25%;">
 <col style="width: 12.5%;">
@@ -2536,7 +2704,7 @@ Shared <code>fixtures/</code> layer for Vaadin 24 Light-DOM sync, OIDC sessions,
 </tbody>
 </table>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 16. Five Real-Time Cross-Session Verifier Probes (<code>V1–V5</code>)</caption>
+<caption class="title">Table 19. Five Real-Time Cross-Session Verifier Probes (<code>V1–V5</code>)</caption>
 <colgroup>
 <col style="width: 12.5%;">
 <col style="width: 25%;">
@@ -2578,7 +2746,7 @@ Shared <code>fixtures/</code> layer for Vaadin 24 Light-DOM sync, OIDC sessions,
 </tbody>
 </table>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 17. The 11 Hard Post-Run Invariants (<code>H1–H11</code>) Verified After Every Lab Chaos Run (<code>GANGART</code>)</caption>
+<caption class="title">Table 20. The 11 Hard Post-Run Invariants (<code>H1–H11</code>) Verified After Every Lab Chaos Run (<code>GANGART</code>)</caption>
 <colgroup>
 <col style="width: 12.5%;">
 <col style="width: 25%;">
@@ -2808,7 +2976,7 @@ Shared <code>fixtures/</code> layer for Vaadin 24 Light-DOM sync, OIDC sessions,
 <p>The unified operations cockpit (<code>lhorse</code>) and its <code>lt</code> operational core follow a three-stage roadmap to full open-source release: internal operational hardening in 2026, extraction of a pluggable <code>lt.yaml</code> stack manifest SPI in 2027, and a standalone Apache License 2.0 release in 2028 matching <code>little-trotter-invoice</code>.</p>
 </div>
 <div class="paragraph">
-<p>For engineering teams, the release packages a single static Go binary—combining a zero-CDN web dashboard and Bubble Tea TUI—with zero runtime dependency management. Multipass CoW lab cloning, host memory arbitration (<code>ram-slot</code> / <code>STALLRUHE</code>), and the <code>H1–H10</code> post-run chaos verification suite (<code>GANGART</code>) generalize cleanly to any self-hosted Linux and Docker Compose stack. For small businesses and operators, open-source governance secures long-term digital sovereignty: customer data stays under local control, backup and point-in-time recovery workflows remain auditable for statutory retention periods, and operational security is peer-reviewable without vendor lock-in.</p>
+<p>For engineering teams, the release packages a single static Go binary—combining a zero-CDN web dashboard and Bubble Tea TUI—with zero runtime dependency management. Multipass CoW lab cloning, host memory arbitration (<code>ram-slot</code> / <code>STALLRUHE</code>), and the <code>H1–H11</code> post-run chaos verification suite (<code>GANGART</code>) generalize cleanly to any self-hosted Linux and Docker Compose stack. For small businesses and operators, open-source governance secures long-term digital sovereignty: customer data stays under local control, backup and point-in-time recovery workflows remain auditable for statutory retention periods, and operational security is peer-reviewable without vendor lock-in.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -2817,7 +2985,7 @@ Shared <code>fixtures/</code> layer for Vaadin 24 Light-DOM sync, OIDC sessions,
 <div class="title">Figure 21. Roadmap: From Internal Operator Hardening (2026) to 100% Apache-2.0 Open Source Release of the Ops Cockpit (<code>lhorse</code>, 2028)</div>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 18. 2026–2028 Open-Source Readiness Matrix for the Ops Cockpit (<code>lhorse</code>) and <code>lt</code> Core</caption>
+<caption class="title">Table 21. 2026–2028 Open-Source Readiness Matrix for the Ops Cockpit (<code>lhorse</code>) and <code>lt</code> Core</caption>
 <colgroup>
 <col style="width: 11.1111%;">
 <col style="width: 22.2222%;">
@@ -2837,7 +3005,7 @@ Shared <code>fixtures/</code> layer for Vaadin 24 Light-DOM sync, OIDC sessions,
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>2026</strong><br>
 <span class="badge-ok">ACTIVE</span></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Internal Operator Hardening</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Single static Go binary driving both Bubble Tea TUI and zero-CDN Web Cockpit (<code>WCAG 2.1 AA</code>, <code>NO_COLOR=1</code>, glyphs <code>● ◐ ▲ ○ ✕ —</code>), <code>lt lab</code> Multipass CoW cloning, host memory arbitration (<code>ram-slot</code> / <code>STALLRUHE</code>), and disposable VM chaos verification (<code>GANGART</code>, <code>H1–H10</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Single static Go binary driving both Bubble Tea TUI and zero-CDN Web Cockpit (<code>WCAG 2.1 AA</code>, <code>NO_COLOR=1</code>, glyphs <code>● ◐ ▲ ○ ✕ —</code>), <code>lt lab</code> Multipass CoW cloning, host memory arbitration (<code>ram-slot</code> / <code>STALLRUHE</code>), and disposable VM chaos verification (<code>GANGART</code>, <code>H1–H11</code>).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Battle-tested daily on real backup/restore drills, customer handover packaging, and overnight chaos runs before external release.</p></td>
 </tr>
 <tr>
@@ -2897,7 +3065,7 @@ file.</p>
 <div id="footer">
 <div id="footer-text">
 Version 0.9.84-SNAPSHOT<br>
-Last updated 2026-12-01 16:02:05 UTC
+Last updated 2026-12-01 18:41:04 UTC
 </div>
 </div>
 </body>

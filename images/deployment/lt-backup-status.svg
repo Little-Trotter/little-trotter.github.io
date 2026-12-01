@@ -16,10 +16,7 @@
   <text x="440" y="42" fill="#a6adc8" font-size="12" text-anchor="middle" font-weight="500">stefan@trotter-host: ~ (lt backup status)</text>
 
   <!-- Command prompt line -->
-  <text x="45" y="88" fill="#a6e3a1" font-size="13" font-weight="bold">ops@trotter-server</text>
-  <text x="180" y="88" fill="#89dceb" font-size="13">:</text>
-  <text x="190" y="88" fill="#89b4fa" font-size="13">~</text>
-  <text x="205" y="88" fill="#cdd6f4" font-size="13">$ lt backup status --instance prod</text>
+  <text x="45" y="88" font-size="13"><tspan fill="#a6e3a1" font-weight="bold">ops@trotter-server</tspan><tspan fill="#89dceb">:</tspan><tspan fill="#89b4fa">~</tspan><tspan fill="#cdd6f4"> $ lt backup status --instance prod</tspan></text>
 
   <!-- Output Header -->
   <text x="45" y="120" fill="#5C6BC0" font-size="13" font-weight="bold">Sicherungsstatus — Instanz prod</text>
@@ -60,9 +57,6 @@
   <text x="65" y="559" fill="#a6adc8" font-size="11">Alarm &amp; Support:  kein offener Alarm · Alert-Mail: 2 Adressen · Support: support@little-trotter.org</text>
 
   <!-- Prompt cursor -->
-  <text x="45" y="585" fill="#a6e3a1" font-size="13" font-weight="bold">ops@trotter-server</text>
-  <text x="180" y="585" fill="#89dceb" font-size="13">:</text>
-  <text x="190" y="585" fill="#89b4fa" font-size="13">~</text>
-  <text x="205" y="585" fill="#cdd6f4" font-size="13">$ </text>
-  <rect x="220" y="573" width="8" height="15" fill="#f5e0dc"/>
+  <text x="45" y="585" font-size="13"><tspan fill="#a6e3a1" font-weight="bold">ops@trotter-server</tspan><tspan fill="#89dceb">:</tspan><tspan fill="#89b4fa">~</tspan><tspan fill="#cdd6f4"> $ </tspan></text>
+  <rect x="232" y="573" width="8" height="15" fill="#f5e0dc"/>
 </svg>

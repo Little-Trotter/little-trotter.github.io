@@ -70,10 +70,10 @@
   <text x="678" y="195" font-size="10.5" fill="#1E293B">• WorkSite (BG-15 / BT-70) open &amp; prefilled</text>
 
   <text x="678" y="218" font-size="11" font-weight="700" fill="#1E3A8A">TaxSupplyType (4 Modes) &amp; Notice:</text>
-  <text x="678" y="235" font-size="10.5" fill="#1E293B">• DOMESTIC_GENERAL | ON_SITE_WORK_OR_ASSEMBLY</text>
-  <text x="678" y="251" font-size="10.5" fill="#1E293B">• EU_DISTANCE_SALE | EU_ELECTRONIC_SERVICES</text>
-  <text x="678" y="267" font-size="10.5" fill="#0F766E">• HANDWERK: auto 2-yr ConsumerNotePolicy</text>
-  <text x="678" y="283" font-size="10.5" fill="#B91C1C">• Gate: TAX.ON_SITE_B2C_REGISTRATION_REQUIRED</text>
+  <text x="678" y="235" font-size="9.5" fill="#1E293B">• DOMESTIC_GENERAL | ON_SITE_WORK_OR_ASSEMBLY</text>
+  <text x="678" y="251" font-size="9.5" fill="#1E293B">• EU_DISTANCE_SALE | EU_ELECTRONIC_SERVICES</text>
+  <text x="678" y="267" font-size="10" fill="#0F766E">• HANDWERK: auto 2-yr ConsumerNotePolicy</text>
+  <text x="678" y="283" font-size="9.5" fill="#B91C1C">• Gate: TAX.ON_SITE_B2C_REGISTRATION_REQUIRED</text>
   <text x="678" y="299" font-size="10" fill="#475569">  blocks foreign property without local VAT ID</text>
 
   <!-- Connector Stage 3 down to Stage 4 -->
